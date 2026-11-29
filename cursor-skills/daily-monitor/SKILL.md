@@ -31,7 +31,7 @@ This skill is generated from `skills/daily-monitor.md` so Claude Code, Codex, an
 - 当前流程已移除 CNINFO/HKEX/SEC 公告采集、正文抽取、DeepSeek 判断、研报完整性检查和事件监控；暂不建立独立公告页面。
 - 保留已有公告游标、待处理文档、事件及研究缺口状态；本流程仅更新 `price_states`、行情源健康度与运行日期。
 - 行情源失败时仍生成 `DEGRADED` 报告；只对价格状态变化及行情首次故障、恢复产生通知事项，持续状态不重复通知。
-- Python 刷新命令本身不提交、不推送、不发送通知。GitHub Actions 与 `scripts/run-daily-monitor-local.sh` 使用现有发布流程提交机器产物后，由 Pages 展示 latest。
+- Python 刷新命令本身不提交、不推送、不发送通知。定时监控与 `scripts/run-daily-monitor-local.sh` 提交机器产物，Pages 在部署时重新取价。
 - 自动运行时间以 `.github/workflows/daily-monitor.yml` 和本机 launchd 配置为准。
 - `reports/trigger-scan/` 为历史归档；过去的合并日报保留，Pages 活动入口仍钉 `reports/daily-monitor/daily-monitor-latest.md`。
 
@@ -71,10 +71,10 @@ python3 tools/daily_monitor.py \
 - 先按 P0 → P1 → P2 → 未评级排序。已达到价格条件的 P0 按距边界百分比从大到小排列；尚未达到条件的 P1/P2 分别从小到大排列，让最接近价格区间的标的优先显示。缺失距离排同级末尾，距离相同再按名称、事项标题和唯一标识稳定排序。
 - 距离统一为 `abs(现价 - 触发边界) / 触发边界`；`below` 取上限，区间取上界，仅有下限时取下限。P0 也显示百分比；排序使用未四舍五入的数值。
 
-## 提交前自动刷新
+## 推送后自动刷新
 
-每个新 clone 执行一次 `bash scripts/install-git-hooks.sh`，启用版本化 `.githooks/pre-commit`。此后本地每次正常 `git commit` 都先联网刷新腾讯 / Yahoo Finance 行情，并将 latest Markdown/JSON 和当日 Markdown 三个文件暂存进本次提交；推送到 main 后由现有 Pages workflow 发布。
+每次有新提交推送到 `main`，GitHub Pages 构建先按该次推送的 `data/triggers.json` 查询所有已登记的行情代码，再部署更新后的价格日报。也可以手动运行 Pages 工作流刷新。页面刷新产物仅用于该次构建，Git 中的日报由定时或主动刷新流程更新。
 
-提交前刷新使用正式状态的临时副本，不改正式 `data/monitoring-state.json`，不发送通知，以保留定时监控的通知基线。行情缺失时允许提交标注 `DEGRADED` 的报告；程序执行或暂存失败时阻止提交。监控配置和代码有未暂存改动时，先完整暂存相关文件再提交。该刷新只暂存本次生成的三个日报文件。
+Pages 取价使用监控状态的临时副本，保留定时监控的通知基线。行情缺失时可部署标注 `DEGRADED` 的报告；监控程序无法生成报告时，本次部署失败。每个新 clone 可运行 `bash scripts/install-git-hooks.sh`，启用本地提交和推送前的离线校验。
 
 监控结果用于学习和研究，不构成投资建议。

@@ -390,7 +390,7 @@ cd ai-berkshire
 $investment-research 腾讯
 ```
 
-### 4. 每日监控与提交前刷新
+### 4. 每日监控与推送后刷新
 
 [每日监控](reports/daily-monitor/daily-monitor-latest.md) 展示全部已登记标的，按 P0 → P1 → P2 排序。已达到价格条件的 P0 内部按距触发边界百分比从大到小排列，尚未达到条件的 P1/P2 内部从小到大排列，方便优先关注接近价格区间的标的；没有价格区间的标的标为未评级，放在末尾。
 
@@ -398,13 +398,13 @@ $investment-research 腾讯
 
 A股、港股、美股、韩股和日股沿用腾讯行情；法国、英国、瑞典、荷兰、德国、澳大利亚和台湾接入 Yahoo Finance 本地市场行情。页面显示币种、行情时间和来源，GBp 为便士，行情可能延迟；不自动换汇。代码登记方式见 [行情市场与计价](skills/daily-monitor.md#行情市场与计价)。
 
-每个新 clone 执行一次，启用提交前自动刷新：
+每个新 clone 可执行一次，启用本地提交和推送前的离线校验。
 
 ```bash
 bash scripts/install-git-hooks.sh
 ```
 
-此后本地每次正常 `git commit` 都会联网刷新行情，并自动暂存最新日报和当日日报；推送到 main 后，GitHub Pages 自动发布。刷新使用临时状态，保留定时监控的通知基线，不发送通知。行情缺失时报告标为 `DEGRADED`；程序失败会阻止提交。详细规则见 [每日监控工作流](skills/daily-monitor.md)。
+每次有新提交推送到 `main`，GitHub Pages 都会重新查询所有已登记的行情代码，并部署更新后的价格页。页面取价使用临时状态，保留定时监控的通知基线。行情缺失时页面标为 `DEGRADED`。页面刷新产物仅用于当前部署，Git 中的日报由定时或主动刷新流程更新。详细规则见 [每日监控工作流](skills/daily-monitor.md)。
 
 ---
 
