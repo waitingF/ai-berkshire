@@ -7708,12 +7708,46 @@
       "codes": {
         "US": "usGWRE"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/晨星深度低估/Guidewire-宽护城河-低估61%/研究报告.md（2026-05-19）；仅回填原文，不视为今日重研或最新推荐。 未提取明确可执行的同市场价带，仅展示行情；不将场景估值、目标价或PE/PS阈值直接转成买入价格。",
+      "source": "价格依据 reports/Guidewire/Guidewire-research-20261129.md（2026-11-29重研，FY2026财报、11月27日收盘及hyperexponential收购协议）。更新此前仅展示行情的登记。五月研究保留作历史对照。",
       "links": [
+        "reports/Guidewire/Guidewire-research-20261129.md",
         "reports/晨星深度低估/Guidewire-宽护城河-低估61%/研究报告.md"
       ],
-      "zones": [],
-      "events": []
+      "zones": [
+        {
+          "label": "条件首仓复核（80–105美元，低于80先排查）",
+          "dir": "range",
+          "low": 80,
+          "high": 105,
+          "market": "US",
+          "action": "评估首仓",
+          "note": "有机ARR增长至少15%，滚动扣股权激励FCF为正且同比改善，交割后广义净负债未明显偏离基础模拟。低于80美元先核对核心客户流失、重大实施事故及现金恶化。"
+        },
+        {
+          "label": "估值警戒线",
+          "dir": "above",
+          "low": 175,
+          "market": "US",
+          "action": "回避新仓，复核超配",
+          "note": "105美元以上至175美元以下观望。175美元起复核估值与仓位。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-12-04",
+          "type": "财报",
+          "label": "FY2027 Q1 财报复查（北京时间）",
+          "note": "北京时间12月4日06:00电话会（美东12月3日17:00）。核对首季收入、订阅、有机ARR、全年并表增量和资金条款。",
+          "market": "US"
+        },
+        {
+          "date": "2027-01-31",
+          "type": "复检",
+          "label": "hyperexponential 预计交割财季期末",
+          "note": "公司预计于FY2027 Q2内交割。按截至该期末披露复查交割、债务与现金支出。",
+          "market": "US"
+        }
+      ]
     },
     {
       "id": "IBKR",
@@ -7814,12 +7848,59 @@
       "codes": {
         "US": "usJHX"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/晨星深度低估/James_Hardie-宽护城河-低估51%/研究报告.md（2026-05-19）；仅回填原文，不视为今日重研或最新推荐。 未提取明确可执行的同市场价带，仅展示行情；不将场景估值、目标价或PE/PS阈值直接转成买入价格。",
+      "source": "价格依据 reports/James Hardie/James Hardie-research-20261129.md（2026-11-29重研，FY27 Q2及11月27日纽约收盘价）。更新此前仅展示行情的登记，五月报告保留为历史对照。",
       "links": [
+        "reports/James Hardie/James Hardie-research-20261129.md",
         "reports/晨星深度低估/James_Hardie-宽护城河-低估51%/研究报告.md"
       ],
-      "zones": [],
-      "events": []
+      "zones": [
+        {
+          "label": "条件买入评估",
+          "dir": "below",
+          "high": 21,
+          "market": "US",
+          "action": "评估分批首仓",
+          "note": "21美元及以下。先确认FY27 FCF达到公司目标、欧洲交割款实际用于偿债、Siding & Trim未触及毛利与动销红线。"
+        },
+        {
+          "label": "估值警戒线",
+          "dir": "above",
+          "low": 30,
+          "market": "US",
+          "action": "回避新增，复核超配",
+          "note": "超过21美元且低于30美元观望。30美元及以上复核估值与超限仓位。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-11-30",
+          "type": "复检",
+          "label": "澳洲 Raeken 案调解",
+          "note": "FY27 Q2 10-Q披露的预定日期，人工复核实际进展。",
+          "market": "US"
+        },
+        {
+          "date": "2027-02-15",
+          "type": "复检",
+          "label": "澳洲 Raeken 案排期庭审",
+          "note": "FY27 Q2 10-Q披露的排期，先核对是否因调解或程序变更而调整。",
+          "market": "US"
+        },
+        {
+          "date": "2027-03-31",
+          "type": "复检",
+          "label": "FY27 年结经营复核",
+          "note": "研究复核日，等待正式披露确认全年现金流指引是否达成。",
+          "market": "US"
+        },
+        {
+          "date": "2027-09-30",
+          "type": "复检",
+          "label": "FY28 Q2 期末去杠杆复核",
+          "note": "对照低于2倍净杠杆目标、连续季度毛利和终端动销，并核对滚动经营性FCF。",
+          "market": "US"
+        }
+      ]
     },
     {
       "id": "LPL金融",

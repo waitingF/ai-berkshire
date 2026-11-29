@@ -1,6 +1,6 @@
 # 每日监控 · 价格监控
 
-**数据截止时间**：2026-11-29 19:22:47（Asia/Shanghai）
+**数据截止时间**：2026-11-29 22:25:45（Asia/Shanghai）
 **运行状态**：OK
 **摘要**：P0 0 · P1 2 · 新增价格 2 · 异常 0
 **数据源状态**：quotes=OK
@@ -150,6 +150,7 @@
 | P2 | [Microsoft](../%E5%BE%AE%E8%BD%AF/%E5%BE%AE%E8%BD%AF-research-20261031.md) | 2026-10-31 | US | 有条件研究首笔评估带 | [330.00, 360.00] | 492.85 | 36.9% | FAR | USD |
 | P2 | [澜起科技](../%E6%BE%9C%E8%B5%B7%E7%A7%91%E6%8A%80/%E6%BE%9C%E8%B5%B7%E7%A7%91%E6%8A%80-research-20261119.md) | 2026-11-19 | A | A股条件式研究评估带 | [95.00, 105.00] | 144.50 | 37.6% | FAR | CNY |
 | P2 | [汇川技术](../%E6%B1%87%E5%B7%9D%E6%8A%80%E6%9C%AF/%E6%B1%87%E5%B7%9D%E6%8A%80%E6%9C%AF-research-20261126.md) | 2026-11-26 | A | 研究性分批评估带 | [36.00, 40.00] | 55.20 | 38.0% | FAR | CNY |
+| P2 | [James Hardie](../James%20Hardie/James%20Hardie-research-20261129.md) | 2026-11-29 | US | 条件买入评估 | ≤ 21.00 | 29.04 | 38.3% | FAR | USD |
 | P2 | [德明利](../%E5%BE%B7%E6%98%8E%E5%88%A9/%E5%BE%B7%E6%98%8E%E5%88%A9-research-20261118.md) | 2026-11-18 | A | 常态盈利重估后的条件研究带 | [110.00, 125.00] | 173.43 | 38.7% | FAR | CNY |
 | P2 | [小米集团](../%E5%B0%8F%E7%B1%B3/%E5%B0%8F%E7%B1%B3-research-20261124.md) | 2026-11-24 | H | 条件式研究评估带 | [18.00, 20.00] | 27.80 | 39.0% | FAR | HKD |
 | P2 | [春风动力](../chunfeng-dongli-603129-investment-research-20260624.md) | 2026-06-24 | A | 原报告条件研究复核带 | [200.00, 220.00] | 307.00 | 39.5% | FAR | CNY |
@@ -163,6 +164,7 @@
 | P2 | [三环集团](../%E4%B8%89%E7%8E%AF%E9%9B%86%E5%9B%A2/%E4%B8%89%E7%8E%AF%E9%9B%86%E5%9B%A2-research-20261114.md) | 2026-11-14 | A | 有条件小仓分批评估带（替代旧70–85元带） | [47.00, 52.00] | 74.05 | 42.4% | FAR | CNY |
 | P2 | [西部数据（Western Digital）](../%E5%AD%98%E5%82%A8%E5%8D%8A%E5%AF%BC%E4%BD%93/Western%20Digital-research-20261128.md) | 2026-11-28 | US | 条件式分批复核带 | [175.00, 205.00] | 292.11 | 42.5% | FAR | USD |
 | P2 | [Tractor Supply](../%E6%99%A8%E6%98%9F%E6%B7%B1%E5%BA%A6%E4%BD%8E%E4%BC%B0/Tractor_Supply-%E5%AE%BD%E6%8A%A4%E5%9F%8E%E6%B2%B3-%E4%BD%8E%E4%BC%B051%25/%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.md) | 2026-05-19 | US | 原报告条件研究复核带 | [25.00, 28.00] | 40.01 | 42.9% | FAR | USD |
+| P2 | [Guidewire](../Guidewire/Guidewire-research-20261129.md) | 2026-11-29 | US | 条件首仓复核（80–105美元，低于80先排查） | [80.00, 105.00] | 150.71 | 43.5% | FAR | USD |
 | P2 | [Northrop Grumman](../Northrop%20Grumman/Northrop-Grumman-research-20261125.md) | 2026-11-25 | US | 研究性分批评估带 | [360.00, 390.00] | 561.47 | 44.0% | FAR | USD |
 | P2 | [拓荆科技（拓荆科技股份有限公司；Piotech Inc.）](../%E6%8B%93%E8%8D%86%E7%A7%91%E6%8A%80/%E6%8B%93%E8%8D%86%E7%A7%91%E6%8A%80-research-20261126.md) | 2026-11-26 | A | 分层研究带（上档330—380条件首笔／下档250—300分批） | [250.00, 380.00] | 547.37 | 44.0% | FAR | CNY |
 | P2 | [中国平安](../%E4%B8%AD%E5%9B%BD%E5%B9%B3%E5%AE%89/%E4%B8%AD%E5%9B%BD%E5%B9%B3%E5%AE%89-research-20261031.md) | 2026-10-31 | A | 有条件股利安全边际复核带 | [35.00, 38.00] | 55.01 | 44.8% | FAR | CNY |
@@ -219,8 +221,6 @@
 | - | [BNP Paribas](../BNP-Paribas-income-investment-20260715.md) | 2026-07-15 | FR | 未登记价格区间 | - | 91.92 | - | 未登记价格区间 | EUR |
 | - | [Chemring](../chemring-group-deep-dive.md) | 2026-06-04 | UK | 未登记价格区间 | - | 568.00 | - | 未登记价格区间 | GBp |
 | - | [Elekta](../Elekta/Elekta-investment-research-20260817.md) | 2026-08-17 | SE | 未登记价格区间 | - | 61.90 | - | 未登记价格区间 | SEK |
-| - | [Guidewire](../%E6%99%A8%E6%98%9F%E6%B7%B1%E5%BA%A6%E4%BD%8E%E4%BC%B0/Guidewire-%E5%AE%BD%E6%8A%A4%E5%9F%8E%E6%B2%B3-%E4%BD%8E%E4%BC%B061%25/%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.md) | 2026-05-19 | US | 未登记价格区间 | - | 150.71 | - | 未登记价格区间 | USD |
-| - | [James Hardie](../%E6%99%A8%E6%98%9F%E6%B7%B1%E5%BA%A6%E4%BD%8E%E4%BC%B0/James_Hardie-%E5%AE%BD%E6%8A%A4%E5%9F%8E%E6%B2%B3-%E4%BD%8E%E4%BC%B051%25/%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.md) | 2026-05-19 | US | 未登记价格区间 | - | 29.04 | - | 未登记价格区间 | USD |
 | - | [LPL金融](../%E6%99%A8%E6%98%9F%E6%B7%B1%E5%BA%A6%E4%BD%8E%E4%BC%B0/LPL%E9%87%91%E8%9E%8D-%E5%AE%BD%E6%8A%A4%E5%9F%8E%E6%B2%B3-%E4%BD%8E%E4%BC%B083%25/%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.md) | 2026-05-19 | US | 未登记价格区间 | - | 278.77 | - | 未登记价格区间 | USD |
 | - | [MarketAxess](../%E6%99%A8%E6%98%9F%E6%B7%B1%E5%BA%A6%E4%BD%8E%E4%BC%B0/MarketAxess-%E5%AE%BD%E6%8A%A4%E5%9F%8E%E6%B2%B3-%E4%BD%8E%E4%BC%B077%25/%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.md) | 2026-05-19 | US | 未登记价格区间 | - | 165.49 | - | 未登记价格区间 | USD |
 | - | [NuScale Power](../NuScale/NuScale-research-20260708.md) | 2026-07-08 | US | 未登记价格区间 | - | 3.48 | - | 未登记价格区间 | USD |
