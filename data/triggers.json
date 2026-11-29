@@ -7576,12 +7576,66 @@
       "codes": {
         "US": "usFICO"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/晨星深度低估/FICO-宽护城河-低估71%/研究报告.md（2026-05-19）；仅回填原文，不视为今日重研或最新推荐。 未提取明确可执行的同市场价带，仅展示行情；不将场景估值、目标价或PE/PS阈值直接转成买入价格。",
+      "source": "2026-11-29 FICO 精简研究 reports/FICO/FICO-research-20261129.md；更新 2026-05-19 晨星专题登记口径。NYSE 普通股，单位美元。",
       "links": [
+        "reports/FICO/FICO-research-20261129.md",
         "reports/晨星深度低估/FICO-宽护城河-低估71%/研究报告.md"
       ],
-      "zones": [],
-      "events": []
+      "zones": [
+        {
+          "label": "有条件分批买入评估线",
+          "dir": "below",
+          "high": 630,
+          "market": "US",
+          "action": "分批评估",
+          "note": "限竞争全面推广后连续两个披露期的按揭评分收入经市场量调整后未继续恶化，且净债务/过去十二个月FCF低于4.5倍；否则观望。"
+        },
+        {
+          "label": "估值复核线",
+          "dir": "above",
+          "low": 840,
+          "market": "US",
+          "action": "回避新仓，复核减仓",
+          "note": "若中性盈利假设未上调，持仓复核至组合1%以内。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-01-01",
+          "type": "复检",
+          "label": "FHA 开放新评分模型",
+          "note": "查 FHA 新案号是否按指引接收 FICO 10T 和 VantageScore 4.0，以及实际报价和交付。",
+          "market": "US"
+        },
+        {
+          "date": "2027-02-15",
+          "type": "复检",
+          "label": "FY2027 首次财报复检",
+          "note": "研究自设日期。核对按揭评分量价、诉讼、净债务与过去十二个月 FCF。财报日期依公司公告。",
+          "market": "US"
+        },
+        {
+          "date": "2027-12-31",
+          "type": "复检",
+          "label": "FHFA FICO 10T 试点复检",
+          "note": "月末人工复检。核对 FHFA 路线图中 2027 年 12 月试点交付里程碑。",
+          "market": "US"
+        },
+        {
+          "date": "2028-04-30",
+          "type": "复检",
+          "label": "FHFA FICO 10T 有限开放复检",
+          "note": "月末人工复检。核对有限开放与实际采用情况，时间以 FHFA 最新公告为准。",
+          "market": "US"
+        },
+        {
+          "date": "2028-09-30",
+          "type": "复检",
+          "label": "FHFA FICO 10T 广泛开放复检",
+          "note": "月末人工复检。核对广泛开放、Classic FICO 退出与实际贷款定价模型。",
+          "market": "US"
+        }
+      ]
     },
     {
       "id": "Fiserv",
@@ -7590,12 +7644,38 @@
       "codes": {
         "US": "usFISV"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/晨星深度低估/Fiserv-窄护城河-低估103%/研究报告.md（2026-05-19）；仅回填原文，不视为今日重研或最新推荐。 未提取明确可执行的同市场价带，仅展示行情；不将场景估值、目标价或PE/PS阈值直接转成买入价格。",
+      "source": "2026-11-29 Fiserv 精简研究 reports/Fiserv/Fiserv-research-20261129.md；更新 2026-05-19 晨星专题登记口径。纳斯达克普通股，单位美元。",
       "links": [
+        "reports/Fiserv/Fiserv-research-20261129.md",
         "reports/晨星深度低估/Fiserv-窄护城河-低估103%/研究报告.md"
       ],
-      "zones": [],
-      "events": []
+      "zones": [
+        {
+          "label": "有条件分批买入评估线",
+          "dir": "below",
+          "high": 53,
+          "market": "US",
+          "action": "分批评估",
+          "note": "两分部有机营收连续两个季度同比非负、最近十二个月未调整 FCF 达 35 亿美元且同口径净债务环比下降后才评估首笔仓位，否则观望。"
+        },
+        {
+          "label": "估值复核线",
+          "dir": "above",
+          "low": 75,
+          "market": "US",
+          "action": "回避新增，复核仓位",
+          "note": "按中性盈利情景复核，仅为估值警戒。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-03-01",
+          "type": "复检",
+          "label": "2026 年报与现金修复复检",
+          "note": "研究自设日期。按年报或第四季度正式披露核对 Clover 收入与处理量、分部有机收入、未调整 FCF 和净债务。",
+          "market": "US"
+        }
+      ]
     },
     {
       "id": "GE Vernova",
