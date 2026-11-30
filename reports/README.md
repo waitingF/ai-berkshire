@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2190 份报告** · **203 家公司** · **28 个专题** · 最近更新 2026-11-28
+**2218 份报告** · **220 家公司** · **28 个专题** · 最近更新 2026-11-30
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,46 +14,46 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-11-30 | [飞利浦（NYSE: PHG）研究报告](飞利浦/飞利浦-research-20261130.md) | 飞利浦 | 研究 |
+| 2026-11-30 | [康宁（GLW）研究报告](康宁/康宁-research-20261130.md) | 康宁 | 研究 |
+| 2026-11-30 | [标的触发监控日报](trigger-scan/trigger-scan-latest.md) | trigger-scan | 研究 |
+| 2026-11-30 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
+| 2026-11-30 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261130.md) | daily-monitor | 研究 |
+| 2026-11-30 | [Veeva Systems（VEEV）投资研究：一门好生意，一个不便宜的价格](Veeva/Veeva-research-20261130.md) | Veeva | 研究 |
+| 2026-11-30 | [ServiceNow（NOW）研究报告](ServiceNow/ServiceNow-research-20261130.md) | ServiceNow | 研究 |
+| 2026-11-30 | [RELX（LSE: REL / NYSE: RELX）研究报告](RELX/RELX-research-20261130.md) | RELX | 研究 |
+| 2026-11-30 | [NuScale Power（NYSE: SMR）研究报告](NuScale/NuScale-research-20261130.md) | NuScale | 研究 |
+| 2026-11-30 | [丹纳赫（Danaher，NYSE: DHR）投资研究——四大师框架](Danaher/Danaher-research-20261130.md) | Danaher | 研究 |
+| 2026-11-30 | [Almonty Industries（NASDAQ: ALM）研究报告](Almonty-Industries/Almonty-Industries-research-20261130.md) | Almonty-Industries | 研究 |
+| 2026-11-29 | [德福科技（301511.SZ）研究报告](德福科技/德福科技-research-20261129.md) | 德福科技 | 研究 |
+| 2026-11-29 | [崇达技术（002815.SZ）研究报告](崇达技术/崇达技术-research-20261129.md) | 崇达技术 | 研究 |
+| 2026-11-29 | [宇树科技（688836.SH）研究报告](宇树科技/宇树科技-research-20261129.md) | 宇树科技 | 研究 |
+| 2026-11-29 | [世运电路（603920.SH）研究报告](世运电路/世运电路-research-20261129.md) | 世运电路 | 研究 |
+| 2026-11-29 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261129.md) | daily-monitor | 研究 |
+| 2026-11-29 | [PayPal（NASDAQ: PYPL）研究报告](PayPal/PayPal-research-20261129.md) | PayPal | 研究 |
+| 2026-11-29 | [MarketAxess（MKTX）研究报告](MarketAxess/MarketAxess-research-20261129.md) | MarketAxess | 研究 |
+| 2026-11-29 | [LPL Financial（NASDAQ: LPLA）研究报告](LPL金融/LPL金融-research-20261129.md) | LPL金融 | 研究 |
+| 2026-11-29 | [James Hardie（JHX）研究报告](James%20Hardie/James%20Hardie-research-20261129.md) | James Hardie | 研究 |
+| 2026-11-29 | [Guidewire（NYSE: GWRE）研究报告](Guidewire/Guidewire-research-20261129.md) | Guidewire | 研究 |
+| 2026-11-29 | [Fiserv（FISV）研究报告](Fiserv/Fiserv-research-20261129.md) | Fiserv | 研究 |
+| 2026-11-29 | [费埃哲（FICO）研究报告](FICO/FICO-research-20261129.md) | FICO | 研究 |
+| 2026-11-29 | [Equifax（EFX）研究报告](Equifax/Equifax-research-20261129.md) | Equifax | 研究 |
+| 2026-11-29 | [洛阳钼业（603993.SH）研究报告](CMOC/CMOC-research-20261129.md) | CMOC | 研究 |
+| 2026-11-28 | [紫金矿业（601899.SH）研究报告](紫金矿业/紫金矿业-research-20261128.md) | 紫金矿业 | 研究 |
 | 2026-11-28 | [百度投资研究：AI收入接棒，现金回报尚未接棒](百度-deepseek分析/百度-research-20261128.md) | 百度 | 研究 |
 | 2026-11-28 | [标的跟踪表](标的跟踪表.md) | 综合与横评 | 研究 |
-| 2026-11-28 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
-| 2026-11-28 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261128.md) | daily-monitor | 研究 |
+| 2026-11-28 | [恒瑞医药（600276.SH）研究报告](恒瑞医药/恒瑞医药-research-20261128.md) | 恒瑞医药 | 研究 |
+| 2026-11-28 | [西部数据（NASDAQ: WDC）研究报告](存储半导体/Western%20Digital-research-20261128.md) | 存储半导体 | 研究 |
+| 2026-11-28 | [天数智芯（09903.HK）研究报告](天数智芯/天数智芯-research-20261128.md) | 天数智芯 | 研究 |
 | 2026-11-28 | [Marvell Technology（MRVL）研究报告](Marvell/Marvell-research-20261128.md) | Marvell | 研究 |
 | 2026-11-28 | [盈透证券（IBKR）研究报告](IBKR/IBKR-research-20261128.md) | IBKR | 研究 |
 | 2026-11-27 | [重点标的看板](重点标的看板.md) | 综合与横评 | 研究 |
 | 2026-11-27 | [贵州茅台（600519.SH）研究报告](茅台/贵州茅台-research-20261127.md) | 茅台 | 研究 |
 | 2026-11-27 | [哔哩哔哩（BILI / 09626.HK）研究报告](哔哩哔哩/哔哩哔哩-research-20261127.md) | 哔哩哔哩 | 研究 |
-| 2026-11-27 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261127.md) | daily-monitor | 研究 |
 | 2026-11-26 | [长光辰芯（03277.HK）研究报告](长光辰芯/长光辰芯-research-20261126.md) | 长光辰芯 | 研究 |
 | 2026-11-26 | [汇川技术（300124.SZ）研究报告](汇川技术/汇川技术-research-20261126.md) | 汇川技术 | 研究 |
 | 2026-11-26 | [永新股份（002014.SZ）投资研究报告（2026 年度更新）](永新股份-deepseek分析/永新股份-research-20261126.md) | 永新股份 | 研究 |
 | 2026-11-26 | [杭叉集团（603298.SH）研究报告：Q3 利润转负与“轮胎敞口”被看见](杭叉集团/杭叉集团-research-20261126.md) | 杭叉集团 | 研究 |
-| 2026-11-26 | [拓荆科技（688072.SH）管理层、股东结构、资本市场行为与市场情绪](拓荆科技/拓荆科技-治理与市场-20261126.md) | 拓荆科技 | 研究 |
-| 2026-11-26 | [拓荆科技（688072.SH）投资研究：四大师框架综合分析](拓荆科技/拓荆科技-research-20261126.md) | 拓荆科技 | 研究 |
-| 2026-11-26 | [安克创新（300866.SZ / 00668.HK）研究报告](安克创新/安克创新-research-20261126.md) | 安克创新 | 研究 |
-| 2026-11-26 | [圣邦股份（300661.SZ / 03661.HK）投资研究报告](圣邦股份/圣邦股份-research-20261126.md) | 圣邦股份 | 研究 |
-| 2026-11-26 | [标的触发监控日报](trigger-scan/trigger-scan-latest.md) | trigger-scan | 研究 |
-| 2026-11-26 | [标的触发监控日报](trigger-scan/trigger-scan-20261126.md) | trigger-scan | 研究 |
-| 2026-11-26 | [Palantir（PLTR）研究报告](Palantir/Palantir-research-20261126.md) | Palantir | 研究 |
-| 2026-11-26 | [ADP（NASDAQ:ADP）研究报告](ADP/ADP-research-20261126.md) | ADP | 研究 |
-| 2026-11-25 | [雅克科技（002409.SZ）研究报告](雅克科技/雅克科技-research-20261125.md) | 雅克科技 | 研究 |
-| 2026-11-25 | [群核科技计算与交叉验证记录](群核科技/群核科技-validation-20261125.md) | 群核科技 | 研究 |
-| 2026-11-25 | [群核科技（00068.HK）研究报告](群核科技/群核科技-research-20261125.md) | 群核科技 | 研究 |
-| 2026-11-25 | [海尔智家（600690.SH / 06690.HK）研究报告](海尔智家-deepseek分析/海尔智家-research-20261125.md) | 海尔智家 | 研究 |
-| 2026-11-25 | [晶合集成（688249.SH／02249.HK）研究报告](晶合集成/晶合集成-research-20261125.md) | 晶合集成 | 研究 |
-| 2026-11-25 | [搜狐（SOHU）研究报告](搜狐/搜狐-research-20261125.md) | 搜狐 | 研究 |
-| 2026-11-25 | [建滔积层板（01888.HK）研究报告](建滔积层板/建滔积层板-research-20261125.md) | 建滔积层板 | 研究 |
-| 2026-11-25 | [富途（NASDAQ:FUTU）研究报告](富途/富途-research-20261125.md) | 富途 | 研究 |
-| 2026-11-25 | [国电南瑞（600406.SH）研究报告](国电南瑞/国电南瑞-research-20261125.md) | 国电南瑞 | 研究 |
-| 2026-11-25 | [北京君正（300223.SZ / 03223.HK）研究报告](北京君正/北京君正-research-20261125.md) | 北京君正 | 研究 |
-| 2026-11-25 | [云迹科技（02670.HK）研究报告](云迹科技/云迹科技-research-20261125.md) | 云迹科技 | 研究 |
-| 2026-11-25 | [中际旭创关键数据交叉验证记录](中际旭创/中际旭创-validation-20261125.md) | 中际旭创 | 研究 |
-| 2026-11-25 | [中际旭创（300308.SZ／03308.HK）研究报告](中际旭创/中际旭创-research-20261125.md) | 中际旭创 | 研究 |
-| 2026-11-25 | [中国广核（003816.SZ / 01816.HK）研究报告](中国广核/中国广核-research-20261125.md) | 中国广核 | 研究 |
-| 2026-11-25 | [Progressive 研究验证记录](Progressive/Progressive-validation-20261125.md) | Progressive | 研究 |
-| 2026-11-25 | [Progressive（PGR）研究报告](Progressive/Progressive-research-20261125.md) | Progressive | 研究 |
-| 2026-11-25 | [Planet Labs PBC（PL）研究报告](Planet%20Labs/Planet%20Labs-research-20261125.md) | Planet Labs | 研究 |
-| 2026-11-25 | [Northrop Grumman 计算与验证底稿](Northrop%20Grumman/Northrop-Grumman-validation-20261125.md) | Northrop Grumman | 研究 |
 
 ---
 
@@ -278,9 +278,11 @@
 </details>
 
 <details markdown="1">
-<summary><b>daily-monitor</b> · 70 份 · 最近 2026-11-28</summary>
+<summary><b>daily-monitor</b> · 72 份 · 最近 2026-11-30</summary>
 
-- `2026-11-28` [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) — 研究
+- `2026-11-30` [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) — 研究
+- `2026-11-30` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261130.md) — 研究
+- `2026-11-29` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261129.md) — 研究
 - `2026-11-28` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261128.md) — 研究
 - `2026-11-27` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261127.md) — 研究
 - `2026-11-26` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261126.md) — 研究
@@ -1466,9 +1468,9 @@
 </details>
 
 <details markdown="1">
-<summary><b>trigger-scan</b> · 11 份 · 最近 2026-11-26</summary>
+<summary><b>trigger-scan</b> · 11 份 · 最近 2026-11-30</summary>
 
-- `2026-11-26` [标的触发监控日报](trigger-scan/trigger-scan-latest.md) — 研究
+- `2026-11-30` [标的触发监控日报](trigger-scan/trigger-scan-latest.md) — 研究
 - `2026-11-26` [标的触发监控日报](trigger-scan/trigger-scan-20261126.md) — 研究
 - `2026-09-01` [标的触发监控日报](trigger-scan/trigger-scan-20260901.md) — 研究
 - `2026-08-31` [标的触发监控日报](trigger-scan/trigger-scan-20260831.md) — 研究
@@ -1959,6 +1961,22 @@
 </details>
 
 <details markdown="1">
+<summary><b>宇树科技</b> · 6 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [宇树科技（688836.SH）研究报告](宇树科技/宇树科技-research-20261129.md) — 研究
+
+*《看懂宇树科技》*
+
+- `2026-07-13` [行业与竞争——一场刚开始的淘汰赛](宇树科技/《看懂宇树科技》/03-行业与竞争-一场刚开始的淘汰赛.md) — 深度系列
+- `2026-05-22` [风险与判断——420 亿估值买到的是什么](宇树科技/《看懂宇树科技》/04-风险与判断-420亿估值买到的是什么.md) — 深度系列
+- `2026-05-22` [开篇——中国机器人赛道的一号种子选手](宇树科技/《看懂宇树科技》/01-开篇-中国机器人赛道的一号种子选手.md) — 深度系列
+- `2026-05-22` [产品与技术——硬件一流的"成本杀手"](宇树科技/《看懂宇树科技》/02-产品与技术-硬件一流的成本杀手.md) — 深度系列
+
+- `2026-04-10` [宇树科技（Unitree Robotics）深度研究报告](宇树科技/宇树科技-研究报告-20260410.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>宇视科技</b> · 6 份 · 最近 2026-05-22</summary>
 
 
@@ -2017,21 +2035,6 @@
 - `2026-09-12` [哔哩哔哩（BILI / 9626.HK）投资论文](哔哩哔哩/哔哩哔哩-thesis.md) — 研究
 - `2026-09-12` [哔哩哔哩（BILI / 9626.HK）2026Q2 财报精读](哔哩哔哩/哔哩哔哩-earnings-2026Q2.md) — 财报
 - `2026-08-03` [哔哩哔哩（BILI / 9626.HK）研究报告](哔哩哔哩/哔哩哔哩-research-20260803.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>宇树科技</b> · 5 份 · 最近 2026-07-13</summary>
-
-
-*《看懂宇树科技》*
-
-- `2026-07-13` [行业与竞争——一场刚开始的淘汰赛](宇树科技/《看懂宇树科技》/03-行业与竞争-一场刚开始的淘汰赛.md) — 深度系列
-- `2026-05-22` [风险与判断——420 亿估值买到的是什么](宇树科技/《看懂宇树科技》/04-风险与判断-420亿估值买到的是什么.md) — 深度系列
-- `2026-05-22` [开篇——中国机器人赛道的一号种子选手](宇树科技/《看懂宇树科技》/01-开篇-中国机器人赛道的一号种子选手.md) — 深度系列
-- `2026-05-22` [产品与技术——硬件一流的"成本杀手"](宇树科技/《看懂宇树科技》/02-产品与技术-硬件一流的成本杀手.md) — 深度系列
-
-- `2026-04-10` [宇树科技（Unitree Robotics）深度研究报告](宇树科技/宇树科技-研究报告-20260410.md) — 研究
 
 </details>
 
@@ -2106,6 +2109,20 @@
 - `2026-06-27` [长江电力（600900.SH）投资研究报告](长江电力/长江电力投资研究报告.md) — 研究
 - `2026-06-27` [长江电力（600900.SH）投资研究报告](长江电力/长江电力投资研究报告-20260627.md) — 研究
 - `2026-06-24` [长江电力（600900.SH）四大师综合投资研究报告](长江电力/Yangtze-Power-research-20260624.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>PayPal</b> · 4 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [PayPal（NASDAQ: PYPL）研究报告](PayPal/PayPal-research-20261129.md) — 研究
+- `2026-06-08` [PayPal vs 蚂蚁集团：两大支付巨头的异同](PayPal/PayPal-vs-蚂蚁集团-对比分析-20260608.md) — 横评对比
+
+*《看懂PayPal》*
+
+- `2026-06-07` [PayPal：8倍市盈率的支付巨头，是捡便宜还是接飞刀？](PayPal/《看懂PayPal》/01-PayPal-8倍PE的支付巨头是捡便宜还是接飞刀.md) — 深度系列
+
+- `2026-06-07` [PayPal（PYPL）深度研究报告](PayPal/PayPal-深度研究报告-20260607.md) — 深度系列
 
 </details>
 
@@ -2269,19 +2286,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>PayPal</b> · 3 份 · 最近 2026-06-08</summary>
-
-- `2026-06-08` [PayPal vs 蚂蚁集团：两大支付巨头的异同](PayPal/PayPal-vs-蚂蚁集团-对比分析-20260608.md) — 横评对比
-
-*《看懂PayPal》*
-
-- `2026-06-07` [PayPal：8倍市盈率的支付巨头，是捡便宜还是接飞刀？](PayPal/《看懂PayPal》/01-PayPal-8倍PE的支付巨头是捡便宜还是接飞刀.md) — 深度系列
-
-- `2026-06-07` [PayPal（PYPL）深度研究报告](PayPal/PayPal-深度研究报告-20260607.md) — 深度系列
-
-</details>
-
-<details markdown="1">
 <summary><b>RKLB</b> · 3 份 · 最近 2026-10-31</summary>
 
 - `2026-10-31` [Rocket Lab Corporation（NASDAQ:RKLB）研究报告](RKLB/RKLB-research-20261031.md) — 研究
@@ -2406,6 +2410,14 @@
 </details>
 
 <details markdown="1">
+<summary><b>CMOC</b> · 2 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [洛阳钼业（603993.SH）研究报告](CMOC/CMOC-research-20261129.md) — 研究
+- `2026-06-23` [洛阳钼业（CMOC）投资研究报告](CMOC/CMOC-research-20260623.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Credo</b> · 2 份 · 最近 2026-11-12</summary>
 
 - `2026-11-12` [Credo Technology（CRDO）研究报告](Credo/Credo-research-20261112.md) — 研究
@@ -2426,6 +2438,14 @@
 
 - `2026-11-25` [诺斯罗普·格鲁曼（NOC）研究报告](Northrop%20Grumman/Northrop-Grumman-research-20261125.md) — 研究
 - `2026-11-25` [Northrop Grumman 计算与验证底稿](Northrop%20Grumman/Northrop-Grumman-validation-20261125.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>NuScale</b> · 2 份 · 最近 2026-11-30</summary>
+
+- `2026-11-30` [NuScale Power（NYSE: SMR）研究报告](NuScale/NuScale-research-20261130.md) — 研究
+- `2026-07-08` [NuScale Power（NYSE: SMR）投资研究报告](NuScale/NuScale-research-20260708.md) — 研究
 
 </details>
 
@@ -2458,6 +2478,14 @@
 
 - `2026-11-12` [Solid Power（NASDAQ:SLDP）研究报告](SLDP/SLDP-research-20261112.md) — 研究
 - `2026-08-05` [Solid Power（NASDAQ:SLDP）投资研究](SLDP/SLDP-research-20260805.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>ServiceNow</b> · 2 份 · 最近 2026-11-30</summary>
+
+- `2026-11-30` [ServiceNow（NOW）研究报告](ServiceNow/ServiceNow-research-20261130.md) — 研究
+- `2026-07-29` [ServiceNow（NYSE: NOW）投资研究](ServiceNow/ServiceNow-research-20260729.md) — 研究
 
 </details>
 
@@ -2526,10 +2554,26 @@
 </details>
 
 <details markdown="1">
+<summary><b>天数智芯</b> · 2 份 · 最近 2026-11-28</summary>
+
+- `2026-11-28` [天数智芯（09903.HK）研究报告](天数智芯/天数智芯-research-20261128.md) — 研究
+- `2026-07-10` [天数智芯（09903.HK）投资研究报告](天数智芯/天数智芯-research-20260710.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>天齐锂业</b> · 2 份 · 最近 2026-11-14</summary>
 
 - `2026-11-14` [天齐锂业（002466.SZ / 09696.HK）研究报告](天齐锂业/天齐锂业-research-20261114.md) — 研究
 - `2026-08-03` [天齐锂业（002466.SZ）研究报告](天齐锂业/天齐锂业-research-20260803.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>康宁</b> · 2 份 · 最近 2026-11-30</summary>
+
+- `2026-11-30` [康宁（GLW）研究报告](康宁/康宁-research-20261130.md) — 研究
+- `2026-07-16` [康宁（NYSE: GLW）投资研究报告](康宁/康宁-research-20260716.md) — 研究
 
 </details>
 
@@ -2629,6 +2673,13 @@
 </details>
 
 <details markdown="1">
+<summary><b>Almonty-Industries</b> · 1 份 · 最近 2026-11-30</summary>
+
+- `2026-11-30` [Almonty Industries（NASDAQ: ALM）研究报告](Almonty-Industries/Almonty-Industries-research-20261130.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>A股</b> · 1 份 · 最近 2026-07-18</summary>
 
 - `2026-07-18` [A股新闻脉搏：上周暴跌归因与机会线索](A股/A股-news-20260718.md) — 研究
@@ -2643,9 +2694,9 @@
 </details>
 
 <details markdown="1">
-<summary><b>CMOC</b> · 1 份 · 最近 2026-06-23</summary>
+<summary><b>Danaher</b> · 1 份 · 最近 2026-11-30</summary>
 
-- `2026-06-23` [洛阳钼业（CMOC）投资研究报告](CMOC/CMOC-research-20260623.md) — 研究
+- `2026-11-30` [丹纳赫（Danaher，NYSE: DHR）投资研究——四大师框架](Danaher/Danaher-research-20261130.md) — 研究
 
 </details>
 
@@ -2657,6 +2708,27 @@
 </details>
 
 <details markdown="1">
+<summary><b>Equifax</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [Equifax（EFX）研究报告](Equifax/Equifax-research-20261129.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>FICO</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [费埃哲（FICO）研究报告](FICO/FICO-research-20261129.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Fiserv</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [Fiserv（FISV）研究报告](Fiserv/Fiserv-research-20261129.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>GE Vernova</b> · 1 份 · 最近 2026-06-23</summary>
 
 - `2026-06-23` [GE Vernova（GEV）投资研究报告](GE%20Vernova/GEV-research-20260623.md) — 研究
@@ -2664,9 +2736,37 @@
 </details>
 
 <details markdown="1">
+<summary><b>Guidewire</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [Guidewire（NYSE: GWRE）研究报告](Guidewire/Guidewire-research-20261129.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>IBM</b> · 1 份 · 最近 2026-07-14</summary>
 
 - `2026-07-14` [IBM（NYSE: IBM）投资研究报告](IBM/IBM-research-20260714.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>James Hardie</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [James Hardie（JHX）研究报告](James%20Hardie/James%20Hardie-research-20261129.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>LPL金融</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [LPL Financial（NASDAQ: LPLA）研究报告](LPL金融/LPL金融-research-20261129.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>MarketAxess</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [MarketAxess（MKTX）研究报告](MarketAxess/MarketAxess-research-20261129.md) — 研究
 
 </details>
 
@@ -2699,13 +2799,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>NuScale</b> · 1 份 · 最近 2026-07-08</summary>
-
-- `2026-07-08` [NuScale Power（NYSE: SMR）投资研究报告](NuScale/NuScale-research-20260708.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>Procure Space ETF</b> · 1 份 · 最近 2026-11-18</summary>
 
 - `2026-11-18` [Procure Space ETF（UFO）研究报告](Procure%20Space%20ETF/Procure%20Space%20ETF-research-20261118.md) — 研究
@@ -2713,9 +2806,16 @@
 </details>
 
 <details markdown="1">
-<summary><b>ServiceNow</b> · 1 份 · 最近 2026-07-29</summary>
+<summary><b>RELX</b> · 1 份 · 最近 2026-11-30</summary>
 
-- `2026-07-29` [ServiceNow（NYSE: NOW）投资研究](ServiceNow/ServiceNow-research-20260729.md) — 研究
+- `2026-11-30` [RELX（LSE: REL / NYSE: RELX）研究报告](RELX/RELX-research-20261130.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Veeva</b> · 1 份 · 最近 2026-11-30</summary>
+
+- `2026-11-30` [Veeva Systems（VEEV）投资研究：一门好生意，一个不便宜的价格](Veeva/Veeva-research-20261130.md) — 研究
 
 </details>
 
@@ -2737,6 +2837,13 @@
 <summary><b>三花智控</b> · 1 份 · 最近 2026-07-06</summary>
 
 - `2026-07-06` [三花智控（002050.SZ）投资研究报告](三花智控/三花智控-research-20260706.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>世运电路</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [世运电路（603920.SH）研究报告](世运电路/世运电路-research-20261129.md) — 研究
 
 </details>
 
@@ -2888,13 +2995,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>天数智芯</b> · 1 份 · 最近 2026-07-10</summary>
-
-- `2026-07-10` [天数智芯（09903.HK）投资研究报告](天数智芯/天数智芯-research-20260710.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>富途</b> · 1 份 · 最近 2026-11-25</summary>
 
 - `2026-11-25` [富途（NASDAQ:FUTU）研究报告](富途/富途-research-20261125.md) — 研究
@@ -2905,6 +3005,13 @@
 <summary><b>小红书</b> · 1 份 · 最近 2026-07-17</summary>
 
 - `2026-07-17` [小红书劳动纠纷与 IPO 受阻公案：多源交叉验证复原](小红书/小红书劳动纠纷与IPO受阻公案-多源交叉验证-20260717.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>崇达技术</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [崇达技术（002815.SZ）研究报告](崇达技术/崇达技术-research-20261129.md) — 研究
 
 </details>
 
@@ -2937,13 +3044,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>康宁</b> · 1 份 · 最近 2026-07-16</summary>
-
-- `2026-07-16` [康宁（NYSE: GLW）投资研究报告](康宁/康宁-research-20260716.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>康方生物</b> · 1 份 · 最近 2026-06-23</summary>
 
 - `2026-06-23` [康方生物（9926.HK）投资研究报告](康方生物/康方生物-投资研究报告-20260623.md) — 研究
@@ -2961,6 +3061,20 @@
 <summary><b>德业股份</b> · 1 份 · 最近 2026-06-23</summary>
 
 - `2026-06-23` [德业股份（605117.SH）投资研究报告](deye/deye-investment-research-20260623.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>德福科技</b> · 1 份 · 最近 2026-11-29</summary>
+
+- `2026-11-29` [德福科技（301511.SZ）研究报告](德福科技/德福科技-research-20261129.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>恒瑞医药</b> · 1 份 · 最近 2026-11-28</summary>
+
+- `2026-11-28` [恒瑞医药（600276.SH）研究报告](恒瑞医药/恒瑞医药-research-20261128.md) — 研究
 
 </details>
 
@@ -3070,6 +3184,13 @@
 </details>
 
 <details markdown="1">
+<summary><b>紫金矿业</b> · 1 份 · 最近 2026-11-28</summary>
+
+- `2026-11-28` [紫金矿业（601899.SH）研究报告](紫金矿业/紫金矿业-research-20261128.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>绿的谐波</b> · 1 份 · 最近 2026-06-23</summary>
 
 - `2026-06-23` [绿的谐波（688017.SH）四大师综合投资研究报告](leaderdrive/leaderdrive-research-20260623.md) — 研究
@@ -3115,6 +3236,13 @@
 <summary><b>领益智造</b> · 1 份 · 最近 2026-07-07</summary>
 
 - `2026-07-07` [领益智造（002600.SZ / 01688.HK）投资研究报告](领益智造/领益智造投资研究报告-20260707.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>飞利浦</b> · 1 份 · 最近 2026-11-30</summary>
+
+- `2026-11-30` [飞利浦（NYSE: PHG）研究报告](飞利浦/飞利浦-research-20261130.md) — 研究
 
 </details>
 
@@ -3345,6 +3473,19 @@
 </details>
 
 <details markdown="1">
+<summary><b>存储半导体</b> · 7 份 · 最近 2026-11-28</summary>
+
+- `2026-11-28` [西部数据（NASDAQ: WDC）研究报告](存储半导体/Western%20Digital-research-20261128.md) — 研究
+- `2026-11-24` [闪迪 Sandisk（SNDK）研究报告](存储半导体/Sandisk-research-20261124.md) — 研究
+- `2026-05-12` [存储半导体行业估值筛选与对比报告](存储半导体/存储半导体行业估值筛选与对比_20260512.md) — 横评对比
+- `2026-05-12` [南亚科技（Nanya Technology）投资研究报告](存储半导体/南亚科技_投资研究报告_20260512.md) — 研究
+- `2026-05-12` [华邦电子（Winbond Electronics）投资研究报告](存储半导体/华邦电子_投资研究报告_20260512.md) — 研究
+- `2026-05-12` [三星电子（Samsung Electronics）投资研究报告](存储半导体/Samsung_Electronics_投资研究报告_20260512.md) — 研究
+- `2026-05-12` [SanDisk / Western Digital（闪迪/西数）投资研究报告](存储半导体/SanDisk_Western_Digital_投资研究报告_20260512.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>大模型技术</b> · 6 份 · 最近 2026-07-20</summary>
 
 - `2026-07-20` [看懂 Kimi K3：2.8 万亿参数的开源前沿模型](大模型技术/Kimi-K3深度解读-架构创新与真实水平-20260720.md) — 研究
@@ -3353,18 +3494,6 @@
 - `2026-07-06` [扩散语言模型（diffusion LLM）技术路线综述：与自回归（AR）路线的对比](大模型技术/diffusion-LLM技术路线综述-与AR对比-20260706.md) — 横评对比
 - `2026-06-29` [Mid-train 技术综述与落地手册：面向有 post-train 经验的基模团队](大模型技术/mid-train技术综述-基模团队实践指南-20260629.md) — 研究
 - `2026-06-29` [Mid-train 技术综述与落地手册：面向有 post-train 经验的基模团队](大模型技术/mid-train技术综述-基模团队实践指南-20260629-v2.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>存储半导体</b> · 6 份 · 最近 2026-11-24</summary>
-
-- `2026-11-24` [闪迪 Sandisk（SNDK）研究报告](存储半导体/Sandisk-research-20261124.md) — 研究
-- `2026-05-12` [存储半导体行业估值筛选与对比报告](存储半导体/存储半导体行业估值筛选与对比_20260512.md) — 横评对比
-- `2026-05-12` [南亚科技（Nanya Technology）投资研究报告](存储半导体/南亚科技_投资研究报告_20260512.md) — 研究
-- `2026-05-12` [华邦电子（Winbond Electronics）投资研究报告](存储半导体/华邦电子_投资研究报告_20260512.md) — 研究
-- `2026-05-12` [三星电子（Samsung Electronics）投资研究报告](存储半导体/Samsung_Electronics_投资研究报告_20260512.md) — 研究
-- `2026-05-12` [SanDisk / Western Digital（闪迪/西数）投资研究报告](存储半导体/SanDisk_Western_Digital_投资研究报告_20260512.md) — 研究
 
 </details>
 
@@ -3613,7 +3742,7 @@
 | 池子 | 文件数 | 最近更新 |
 |------|--------|----------|
 | [bottleneck-map](bottleneck-map) | 487 | 2026-07-16 |
-| [晨星深度低估](晨星深度低估) | 31 | 2026-05-19 |
+| [晨星深度低估](晨星深度低估) | 32 | 2026-11-28 |
 | [晨星估值筛选](晨星估值筛选) | 5 | 2026-08-17 |
 | [破净&晨星潜在涨幅高](破净&晨星潜在涨幅高) | 4 | 2026-05-19 |
 

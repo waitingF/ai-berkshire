@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2190 份报告（含底稿）· 203 家公司 · 28 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-11-28。
+> 📊 全部 2218 份报告（含底稿）· 220 家公司 · 28 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-11-30。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,18 +676,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2190 份报告 · 203 家公司 · 28 个专题 · 更新至 2026-11-28
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2218 份报告 · 220 家公司 · 28 个专题 · 更新至 2026-11-30
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
-| 2026-11-28 | [百度投资研究：AI收入接棒，现金回报尚未接棒](reports/百度-deepseek分析/百度-research-20261128.md) | 百度 |
-| 2026-11-28 | [标的跟踪表](reports/标的跟踪表.md) | 综合与横评 |
-| 2026-11-28 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
-| 2026-11-28 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261128.md) | daily-monitor |
-| 2026-11-28 | [Marvell Technology（MRVL）研究报告](reports/Marvell/Marvell-research-20261128.md) | Marvell |
-| 2026-11-28 | [盈透证券（IBKR）研究报告](reports/IBKR/IBKR-research-20261128.md) | IBKR |
+| 2026-11-30 | [飞利浦（NYSE: PHG）研究报告](reports/飞利浦/飞利浦-research-20261130.md) | 飞利浦 |
+| 2026-11-30 | [康宁（GLW）研究报告](reports/康宁/康宁-research-20261130.md) | 康宁 |
+| 2026-11-30 | [标的触发监控日报](reports/trigger-scan/trigger-scan-latest.md) | trigger-scan |
+| 2026-11-30 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
+| 2026-11-30 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261130.md) | daily-monitor |
+| 2026-11-30 | [Veeva Systems（VEEV）投资研究：一门好生意，一个不便宜的价格](reports/Veeva/Veeva-research-20261130.md) | Veeva |
 
 <!-- REPORTS-INDEX:END -->
 
