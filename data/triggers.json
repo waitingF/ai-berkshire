@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "note": "标的触发监控 — 机器可读数据源。由 tools/trigger_scanner.py 每日读取，比对价位区间并检查事件到期。维护规则见 docs/2026-08-21-标的触发监控-design.md。价位/事件回填自 重点标的看板 与 标的跟踪表。",
   "targets": [
     {
@@ -7385,12 +7385,38 @@
       "codes": {
         "FR": "yahoo:BNP.PA"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/BNP-Paribas-income-investment-20260715.md（2026-07-15）；仅回填原文，不视为今日重研或最新推荐。 按EUR计价的收入型研究，使用巴黎本地市场EUR行情；回报和分配条件保留原文。",
+      "source": "价格与经营判断依据 reports/BNP Paribas/BNP Paribas-research-20261201.md（2026-12-01）；巴黎市场欧元计价，新价带替代七月收入型研究的旧参考价，保留七月报告。",
       "links": [
+        "reports/BNP Paribas/BNP Paribas-research-20261201.md",
         "reports/BNP-Paribas-income-investment-20260715.md"
       ],
-      "zones": [],
-      "events": []
+      "zones": [
+        {
+          "label": "条件式买入区",
+          "dir": "below",
+          "high": 80,
+          "market": "FR",
+          "action": "满足经营与资本条件后考虑分批",
+          "note": "CET1 ≥12.5%、季度信用成本 ≤45bp、分配未受限制且无威胁缓冲的新增法律敞口。"
+        },
+        {
+          "label": "估值复核线",
+          "dir": "above",
+          "low": 110,
+          "market": "FR",
+          "action": "回避新买，复核持仓",
+          "note": "触价复核减仓，按持续盈利、资本与实际仓位作判断。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-02-02",
+          "type": "财报",
+          "label": "FY26 业绩与 2030 计划",
+          "note": "人工复核尾息、信用成本、年末 CET1 与中期资本规划。",
+          "market": "FR"
+        }
+      ]
     },
     {
       "id": "BYD",
@@ -7534,17 +7560,50 @@
       "codes": {
         "UK": "yahoo:CHG.L"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/chemring-group-deep-dive.md（2026-06-04）；仅回填原文，不视为今日重研或最新推荐。 原文理想介入450—480便士；使用伦敦本地市场GBp便士行情，仅补充行情接入，未新增价格条件。",
+      "source": "2026-12-01 Chemring 研究报告为最新价格依据，替代 2026-06-04 旧报告的介入判断。伦敦本地 GBp 便士价位以三年含息回报及现金转化条件设定。",
       "links": [
-        "reports/chemring-group-deep-dive.md"
+        "reports/chemring-group-deep-dive.md",
+        "reports/Chemring/Chemring-research-20261201.md"
       ],
-      "zones": [],
+      "zones": [
+        {
+          "label": "条件式分批评估",
+          "dir": "below",
+          "high": 420,
+          "market": "UK",
+          "action": "评估分批买入",
+          "note": "伦敦 GBp 便士。须核实 FY2026 可比调整后营业利润至少 £79m、净负债／调整后 EBITDA 不高于 1.5 倍，并有资本开支回落和补助前自由现金流改善路径。首笔研究仓位上限 1%。"
+        },
+        {
+          "label": "估值警戒线",
+          "dir": "above",
+          "low": 510,
+          "market": "UK",
+          "action": "回避新增，复核仓位",
+          "note": "伦敦 GBp 便士。510p 的三年中性含息年化约 +4.9%；持仓超过组合 1% 时结合现金转化与杠杆评估减仓。"
+        }
+      ],
       "events": [
+        {
+          "date": "2026-12-08",
+          "type": "财报复检",
+          "label": "FY2026 年度业绩",
+          "note": "公司已确认披露日期。核对现金资本开支、补助前自由现金流、减值、CSES 待售口径与 FY2027 签约覆盖。人工复核。",
+          "market": "UK"
+        },
         {
           "date": "2026-12-31",
           "type": "研究复检",
           "label": "FY2026下半年业绩披露日历检查（原文预计12月）",
-          "note": "补录原报告节点，仅供人工复核；历史日期不代表已经完成，不将未确认日期写成公司承诺。当前每日价格监控不扫描事件。"
+          "note": "原文预计 12 月的披露日历检查已于 2026-12-01 完成。公司确认 12 月 8 日披露，另设实际财报复核事件。",
+          "done": true
+        },
+        {
+          "date": "2027-01-01",
+          "type": "管理层交接",
+          "label": "Tom Newman 接任 CEO",
+          "note": "核对正式接任与公开披露的资本配置、现金流责任和交付目标。人工复核。",
+          "market": "UK"
         }
       ]
     },
@@ -7555,12 +7614,45 @@
       "codes": {
         "SE": "yahoo:EKTA-B.ST"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/Elekta/Elekta-investment-research-20260817.md（2026-08-17）；仅回填原文，不视为今日重研或最新推荐。 原文观察线SEK40、持仓复核SEK75—80；使用斯德哥尔摩本地市场SEK行情，未换算ADR美元，未新增价格条件。",
+      "source": "2026-12-01 Elekta 研究报告（reports/Elekta/Elekta-research-20261201.md）为最新价格依据，替代 2026-08-17 旧报告的观察及复核价位。价格为 Nasdaq Stockholm B 股每股瑞典克朗。",
       "links": [
-        "reports/Elekta/Elekta-investment-research-20260817.md"
+        "reports/Elekta/Elekta-investment-research-20260817.md",
+        "reports/Elekta/Elekta-research-20261201.md"
       ],
-      "zones": [],
-      "events": []
+      "zones": [
+        {
+          "label": "条件式分批评估",
+          "dir": "below",
+          "high": 50,
+          "market": "SE",
+          "action": "评估分批买入",
+          "note": "滚动股息及并购前自由现金流至少 12 亿瑞典克朗、滚动订单销售比至少 1.05，且应收增速低于收入增速。条件齐备时首笔研究仓位上限 1%。"
+        },
+        {
+          "label": "估值警戒线",
+          "dir": "above",
+          "low": 75,
+          "market": "SE",
+          "action": "回避新买，复核持仓",
+          "note": "接近乐观情景现值。持仓复核后再考虑减仓，按订单和现金流条件判断。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-02-25",
+          "type": "财报",
+          "label": "FY26/27 Q3 人工复检",
+          "note": "核对应收及现金回流、滚动订单销售比。",
+          "market": "SE"
+        },
+        {
+          "date": "2027-05-27",
+          "type": "财报",
+          "label": "FY26/27 全年业绩人工复检",
+          "note": "核对年度股息及并购前自由现金流、研发资本化比例和下一财年指引。",
+          "market": "SE"
+        }
+      ]
     },
     {
       "id": "Equifax",
@@ -8256,12 +8348,38 @@
       "codes": {
         "NL": "yahoo:PRX.AS"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/Prosus/Prosus-investment-research-20260817.md（2026-08-17）；仅回填原文，不视为今日重研或最新推荐。 原文主要按相对腾讯NAV折价复核，未提取静态价格条件；使用阿姆斯特丹本地市场EUR行情。",
+      "source": "2026-12-01 reports/Prosus/Prosus-research-20261201.md。按阿姆斯特丹普通股 N 的欧元报价登记下行评估和上行复核，6 月底事件为人工复检。",
       "links": [
-        "reports/Prosus/Prosus-investment-research-20260817.md"
+        "reports/Prosus/Prosus-investment-research-20260817.md",
+        "reports/Prosus/Prosus-research-20261201.md"
       ],
-      "zones": [],
-      "events": []
+      "zones": [
+        {
+          "label": "有条件分批评估",
+          "dir": "below",
+          "high": 26,
+          "market": "NL",
+          "action": "分批评估",
+          "note": "扣除腾讯股息的滚动自由现金流恢复非负，每股腾讯穿透持股量维持，且外卖订单恢复未伴随激励强度上升。"
+        },
+        {
+          "label": "上行估值复核",
+          "dir": "above",
+          "low": 40,
+          "market": "NL",
+          "action": "回避新仓，复核已有仓位",
+          "note": "复核腾讯现金流和私有资产回流。证据未提高基准价值时评估减仓。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-06-30",
+          "type": "复核",
+          "label": "FY27 经营与估值人工复检",
+          "note": "研究复检日，财报发布日期以公司公告为准。检查腾讯现金流、iFood 和 JET 单均贡献、非腾讯滚动 FCF、总部净债务和每股腾讯穿透持股量。",
+          "market": "NL"
+        }
+      ]
     },
     {
       "id": "RELX",
@@ -8890,12 +9008,59 @@
         "A": "sh601717",
         "H": "hk00564"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/中创智领/中创智领投资研究报告-20260707.md（2026-07-07）；仅回填原文，不视为今日重研或最新推荐。 未提取明确可执行的同市场价带，仅展示行情；不将场景估值、目标价或PE/PS阈值直接转成买入价格。",
+      "source": "2026-12-01 A/H股精简研究，替代2026-07-07报告作为价格与经营判断依据。H股优先研究，触价后核煤机毛利、回款与可转债条款。",
       "links": [
+        "reports/中创智领/中创智领-research-20261201.md",
         "reports/中创智领/中创智领投资研究报告-20260707.md"
       ],
-      "zones": [],
-      "events": []
+      "zones": [
+        {
+          "label": "条件买入评估线",
+          "dir": "below",
+          "market": "A",
+          "high": 11.0,
+          "action": "复核后考虑分批",
+          "note": "核连续两季扣非归母同比改善及煤机毛利、回款改善；渠道允许时优先评估H股。"
+        },
+        {
+          "label": "估值警戒线",
+          "dir": "above",
+          "market": "A",
+          "low": 14.0,
+          "action": "回避新增，复核持仓",
+          "note": "估值复核兼顾换仓成本和公司合计敞口。"
+        },
+        {
+          "label": "条件买入评估线",
+          "dir": "below",
+          "market": "H",
+          "high": 10.5,
+          "action": "复核后考虑分批",
+          "note": "核连续两季扣非归母同比改善及煤机毛利、回款改善，重算股息税后回报与转债摊薄。"
+        },
+        {
+          "label": "估值警戒线",
+          "dir": "above",
+          "market": "H",
+          "low": 15.0,
+          "action": "回避新增，复核持仓",
+          "note": "复核H股退出折价、汇率及公司合计敞口。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-12-14",
+          "type": "治理复核",
+          "label": "第六届董事会任期复核",
+          "note": "跟踪正式换届、接班及授权公告；日期为披露任期界限。"
+        },
+        {
+          "date": "2027-04-30",
+          "type": "财报复核",
+          "label": "2026年报人工复核",
+          "note": "研究日历节点；若提前披露则提前复核煤机报价、应收账龄、TTM自由现金流及分红。"
+        }
+      ]
     },
     {
       "id": "中国中免",
