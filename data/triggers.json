@@ -8429,12 +8429,31 @@
       "codes": {
         "DE": "yahoo:RHM.DE"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/Rheinmetall/Rheinmetall-investment-research-20260817.md（2026-08-17）；仅回填原文，不视为今日重研或最新推荐。 原文目标买入研究带EUR850—950；使用Xetra本地市场EUR行情，未换算ADR美元，未新增价格条件。",
+      "source": "依据 2026-12-02 莱茵金属研究。现价基准为 12 月 1 日 Xetra 收盘 766.20 欧元，结论观望。旧报告保留供查阅，价带以本次研究为准。",
       "links": [
+        "reports/Rheinmetall/Rheinmetall-research-20261202.md",
         "reports/Rheinmetall/Rheinmetall-investment-research-20260817.md"
       ],
-      "zones": [],
-      "events": []
+      "zones": [
+        {
+          "label": "Rheinmetall 安全边际观察带",
+          "dir": "range",
+          "low": 550,
+          "high": 590,
+          "market": "DE",
+          "action": "触价后先核对年报，符合现金门槛才评估首仓",
+          "note": "单位 EUR。FY2026 持续经营 OFCF 须转正，且持续经营净债务较三季末 29.01 亿欧元下降。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-03-11",
+          "type": "复检",
+          "label": "Rheinmetall FY2026 年报",
+          "note": "人工核对全年持续经营 OFCF、净债务、存货及 Arminius 签约和预付款。",
+          "market": "DE"
+        }
+      ]
     },
     {
       "id": "SAP",
