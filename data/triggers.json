@@ -8854,17 +8854,44 @@
       "codes": {
         "AU": "yahoo:WTC.AX"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/WiseTech/WiseTech-investment-research-20260817.md（2026-08-17）；仅回填原文，不视为今日重研或最新推荐。 原文AUD26—28且FY26 CargoWise增速≥14%或CVP收入提升量化验证；使用澳大利亚本地市场AUD行情，原文经营条件仍须人工复核，未新增价格条件。",
+      "source": "2026-12-02 四大师精简研究（reports/WiseTech/WiseTech-research-20261202.md）。按 FY26 年报和 11 月 27 日 AGM 重建 AUD 价带，替代 2026-08-17 原报告的价格判断。",
       "links": [
-        "reports/WiseTech/WiseTech-investment-research-20260817.md"
+        "reports/WiseTech/WiseTech-investment-research-20260817.md",
+        "reports/WiseTech/WiseTech-research-20261202.md"
       ],
-      "zones": [],
+      "zones": [
+        {
+          "label": "条件式分批评估带",
+          "dir": "range",
+          "low": 38,
+          "high": 42,
+          "market": "AU",
+          "action": "达标后考虑分批",
+          "note": "低于 A$38 先复核。CargoWise 可比有机增长至少 10%、e2open 可比收入连续两期持平或改善、过去十二个月股东现金流代理值至少 US$300m、净杠杆不高于 2.2 倍。研究上限 1%。"
+        },
+        {
+          "label": "估值复核线",
+          "dir": "above",
+          "low": 55,
+          "market": "AU",
+          "action": "回避新仓，复核既有仓位",
+          "note": "复核 e2open 可比收入、股东现金流与 ACCC 进展。"
+        }
+      ],
       "events": [
         {
           "date": "2026-08-26",
           "type": "研究复检",
           "label": "原报告FY26业绩与CargoWise增速复核",
-          "note": "补录原报告节点，仅供人工复核；历史日期不代表已经完成，不将未确认日期写成公司承诺。当前每日价格监控不扫描事件。"
+          "note": "原报告复核节点，已在 2026-12-02 研究中核对 FY26 CargoWise 实际业务增速。",
+          "done": true
+        },
+        {
+          "date": "2027-02-26",
+          "type": "研究复检",
+          "label": "FY27 半年报与股东现金流检查",
+          "market": "AU",
+          "note": "研究设定的人工复核日，披露若在此前则提前核对。核查 CargoWise 有机增长、CVP 大客户、e2open 可比收入、净杠杆、股东现金流与 ACCC。"
         }
       ]
     },
