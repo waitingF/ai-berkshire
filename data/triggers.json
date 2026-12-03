@@ -11282,22 +11282,53 @@
         "A": "sz002202",
         "H": "hk02208"
       },
-      "source": "2026-11-28本地报告覆盖补录；价格与经营判断依据 reports/Goldwind/Goldwind-research-20260623.md（2026-06-23）；仅回填原文，不视为今日重研或最新推荐。",
+      "source": "2026-12-03 三季报更新 reports/Goldwind/Goldwind-research-20261203.md，替代 2026-06-23 原报告的 A 股 15–17 元价带。",
       "links": [
+        "reports/Goldwind/Goldwind-research-20261203.md",
         "reports/Goldwind/Goldwind-research-20260623.md"
       ],
       "zones": [
         {
-          "label": "原报告条件研究复核带",
-          "dir": "range",
+          "label": "A 股条件评估线",
+          "dir": "below",
           "market": "A",
-          "high": 17,
-          "action": "按原报告前提复核，经营条件通过后才考虑分批",
-          "note": "原文15—17元等待建仓带；核海外毛利、风机毛利与应收回款。 历史价带补录；先核最新披露、除权/拆股与股本，触价不代表买入。",
-          "low": 15
+          "high": 7.5,
+          "action": "观望，现金条件通过后评估分批",
+          "note": "滚动四季简化 FCF 转正，且广义净债务不再同比增加后，才评估分批。"
+        },
+        {
+          "label": "A 股估值复核线",
+          "dir": "above",
+          "market": "A",
+          "low": 10.6,
+          "action": "回避新增，复核持仓",
+          "note": "中性第三年估值上沿。"
+        },
+        {
+          "label": "H 股条件评估线",
+          "dir": "below",
+          "market": "H",
+          "high": 5.6,
+          "action": "观望，现金条件通过后评估分批",
+          "note": "滚动四季简化 FCF 转正，且广义净债务不再同比增加后，才评估分批。"
+        },
+        {
+          "label": "H 股估值复核线",
+          "dir": "above",
+          "market": "H",
+          "low": 6.6,
+          "action": "回避新增，复核持仓",
+          "note": "港股中性情景年化回报折现边界。"
         }
       ],
-      "events": []
+      "events": [
+        {
+          "date": "2027-04-30",
+          "type": "财报",
+          "label": "2026 年报人工复核",
+          "note": "复核利润、经营现金流、购建支出、广义净债务、已签外部订单和欧盟调查。研究检查点。"
+        }
+      ]
     },
     {
       "id": "钧达股份",
