@@ -309,7 +309,10 @@ def render_monitor_dashboard(root: Element, source: Element, columns: list[str])
     table = SubElement(dashboard, "table", table_attrib)
     header = SubElement(SubElement(table, "thead", {"role": "rowgroup"}), "tr", {"role": "row"})
     for label in ("标的 / 代码", "现价", "触发条件", "距边界", "复核状态", "最新研究日期", "区间"):
-        SubElement(header, "th", {"scope": "col", "role": "columnheader"}).text = label
+        cell = SubElement(header, "th", {"scope": "col", "role": "columnheader"})
+        cell.text = label
+        if label == "最新研究日期":
+            cell.set("data-monitor-research-sort", "")
     body = SubElement(table, "tbody", {"role": "rowgroup"})
     for row in source.findall("tbody/tr"):
         if len(row) == len(columns):

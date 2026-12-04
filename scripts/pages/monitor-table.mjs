@@ -103,6 +103,26 @@ function initDashboard(dashboard) {
     </div>`;
   const input = tools.querySelector("input");
   const sort = tools.querySelector("select");
+  const dateSortStates = {
+    default: { direction: "none", indicator: "↕", next: "newest", action: "从新到旧排序" },
+    newest: { direction: "descending", indicator: "↓", next: "oldest", action: "从旧到新排序" },
+    oldest: { direction: "ascending", indicator: "↑", next: "default", action: "恢复默认复核优先级" },
+  };
+  const dateHeader = table.querySelector("[data-monitor-research-sort]");
+  const dateButton = document.createElement("button");
+  const dateIndicator = document.createElement("span");
+  if (dateHeader) {
+    const label = document.createElement("span");
+    label.className = "monitor-date-heading-label";
+    label.textContent = dateHeader.textContent.trim();
+    dateButton.type = "button";
+    dateButton.className = "monitor-date-sort-button";
+    dateButton.setAttribute("aria-label", `按${label.textContent}排序`);
+    dateIndicator.className = "monitor-date-sort-indicator";
+    dateIndicator.setAttribute("aria-hidden", "true");
+    dateButton.append(label.textContent, dateIndicator);
+    dateHeader.replaceChildren(label, dateButton);
+  }
   const status = tools.querySelector("[role='status']");
   const clear = tools.querySelector(".monitor-clear");
   const priorityButtons = Array.from(tools.querySelectorAll("[data-priority-filter]"));
@@ -124,6 +144,12 @@ function initDashboard(dashboard) {
     table.hidden = visible === 0;
     empty.hidden = visible > 0;
     empty.textContent = rows.length ? "没有匹配的监控记录。请试试其他筛选条件。" : "暂无已登记的价格监控记录。";
+    if (dateHeader) {
+      const state = dateSortStates[sort.value];
+      dateHeader.setAttribute("aria-sort", state.direction);
+      dateIndicator.textContent = state.indicator;
+      dateButton.title = state.action;
+    }
     clear.hidden = input.value === "" && priority === "all" && sort.value === "default" && (market !== "other" || !otherSelect.value);
     otherPicker.hidden = market !== "other" || otherMarkets.size === 0;
     for (const button of marketButtons) button.setAttribute("aria-pressed", String(button.dataset.marketTab === market));
@@ -139,9 +165,10 @@ function initDashboard(dashboard) {
     const difference = tools.getBoundingClientRect().top - marketBar.getBoundingClientRect().bottom;
     if (difference < 0) window.scrollBy(0, difference);
   };
-  const reorder = () => {
+  const applySort = () => {
     const ordered = [...rows].sort((left, right) => compareResearchDates(left, right, sort.value));
     tbody.append(...ordered.map(({ row }) => row));
+    update();
   };
 
   for (const button of marketButtons) {
@@ -167,17 +194,17 @@ function initDashboard(dashboard) {
     keepFiltersInView();
   });
   input.addEventListener("input", update);
-  sort.addEventListener("change", () => {
-    reorder();
-    update();
+  sort.addEventListener("change", applySort);
+  dateButton.addEventListener("click", () => {
+    sort.value = dateSortStates[sort.value].next;
+    applySort();
   });
   clear.addEventListener("click", () => {
     input.value = "";
     priority = "all";
     sort.value = "default";
     otherSelect.value = "";
-    reorder();
-    update();
+    applySort();
     input.focus();
   });
   new ResizeObserver(() => {

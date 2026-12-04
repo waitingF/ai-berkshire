@@ -104,6 +104,7 @@ class BuildGitHubPagesTest(unittest.TestCase):
         self.assertEqual([cell.text for cell in dashboard.findall(".//thead/tr/th")], [
             "标的 / 代码", "现价", "触发条件", "距边界", "复核状态", "最新研究日期", "区间",
         ])
+        self.assertEqual(dashboard.find(".//th[@data-monitor-research-sort]").text, "最新研究日期")
         rows = dashboard.findall(".//tbody/tr")
         self.assertEqual([row.get("data-market") for row in rows], ["H", "H", "US", "-"])
         self.assertEqual([row.get("data-priority") for row in rows], ["P0", "P1", "P1", "-"])
