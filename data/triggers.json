@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "note": "标的触发监控 — 机器可读数据源。由 tools/trigger_scanner.py 每日读取，比对价位区间并检查事件到期。维护规则见 docs/2026-08-21-标的触发监控-design.md。价位/事件回填自 重点标的看板 与 标的跟踪表。",
   "targets": [
     {
@@ -1727,34 +1727,6 @@
           "note": "核收入20.55—20.85亿美元、调整EBITDA17.10—17.40亿美元、FCF转化/税款/应收、消费者广告增量效果、SBC净回购及数据权限；现有10%先降5%，财报前不补。",
           "market": "US",
           "done": false
-        }
-      ]
-    },
-    {
-      "id": "纳指100",
-      "name": "纳斯达克100指数（QQQM）",
-      "group": "重点",
-      "codes": {
-        "US": "usQQQM"
-      },
-      "disclosure_sources": {
-        "sec": {
-          "enabled": false
-        }
-      },
-      "source": "重点标的看板 2026-08-12",
-      "links": [
-        "reports/标普纳指定投-checklist-20260809.md",
-        "reports/nasdaq-100-investment-research.md"
-      ],
-      "zones": [],
-      "events": [
-        {
-          "date": "2026-12-31",
-          "type": "复检",
-          "label": "半年比例检查",
-          "note": "与标普重叠与集中度；权重不超25%",
-          "market": "US"
         }
       ]
     },
