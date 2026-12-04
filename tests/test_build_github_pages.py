@@ -231,23 +231,22 @@ class BuildGitHubPagesTest(unittest.TestCase):
             self.assertNotIn('href="reports/README.md"', index_html)
             self.assertIn(".report-index-banner", site_css)
             self.assertIn("常用入口", index_html)
-            self.assertIn("重点标的看板", index_html)
-            self.assertIn("标的跟踪表", index_html)
+            self.assertNotIn("重点标的看板", index_html)
+            self.assertNotIn("标的跟踪表", index_html)
             self.assertIn("每日监控", index_html)
             self.assertIn("组合最新报告", index_html)
-            self.assertIn("看板", index_html)
-            self.assertIn("标的跟踪", index_html)
-            self.assertIn("每日监控", index_html)
+            self.assertNotIn(">看板</a>", index_html)
+            self.assertNotIn(">标的跟踪</a>", index_html)
             self.assertIn("组合", index_html)
             self.assertIn('class="pinned-home"', index_html)
             self.assertIn('aria-current="page"', index_html)
-            self.assertIn("reports/%E9%87%8D%E7%82%B9%E6%A0%87%E7%9A%84%E7%9C%8B%E6%9D%BF.html", index_html)
-            self.assertIn("reports/%E6%A0%87%E7%9A%84%E8%B7%9F%E8%B8%AA%E8%A1%A8.html", index_html)
+            self.assertNotIn(builder.encoded_href(Path("reports/重点标的看板.html")), index_html)
+            self.assertNotIn(builder.encoded_href(Path("reports/标的跟踪表.html")), index_html)
             self.assertIn("reports/daily-monitor/daily-monitor-latest.html", index_html)
             self.assertIn("reports/portfolio-latest.html", index_html)
             self.assertNotIn('class="pinned-home"', directory_html)
-            self.assertIn("看板", report_html)
-            self.assertIn("标的跟踪", report_html)
+            self.assertNotIn(">看板</a>", report_html)
+            self.assertNotIn(builder.encoded_href(Path("reports/标的跟踪表.html")), report_html)
             self.assertIn("每日监控", report_html)
             self.assertIn("组合", report_html)
             self.assertIn("价格监控", daily_monitor_html)
@@ -290,14 +289,12 @@ class BuildGitHubPagesTest(unittest.TestCase):
                 "# 标的触发监控日报\n\n无。\n",
                 encoding="utf-8",
             )
-            # 刻意不创建 portfolio-latest.md 与看板/台账，验证导航过滤
+            # 刻意不创建每日监控和组合报告，验证导航过滤
 
             builder.build_site(reports_dir, output_dir)
 
             home_html = (output_dir / "index.html").read_text(encoding="utf-8")
             self.assertNotIn("reports/portfolio-latest.html", home_html)
-            self.assertNotIn("reports/%E9%87%8D%E7%82%B9%E6%A0%87%E7%9A%84%E7%9C%8B%E6%9D%BF.html", home_html)
-            self.assertNotIn("reports/%E6%A0%87%E7%9A%84%E8%B7%9F%E8%B8%AA%E8%A1%A8.html", home_html)
             self.assertNotIn("reports/daily-monitor/daily-monitor-latest.html", home_html)
             self.assertNotIn('class="report-index-banner"', home_html)
 

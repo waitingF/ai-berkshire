@@ -33,13 +33,15 @@ reports/
 ├── 核电-industry-20260409.md — 行业报告放根目录
 ├── AI产业研究/AI算力-funnel-20260509.md — AI 主题漏斗可归入 AI产业研究/
 ├── AI产业研究/AI-轮动判断-20260509.md — AI 主题综合判断可归入 AI产业研究/
-├── 重点标的看板.md            — thesis/指定标的一页总览（活文档）
-├── 标的跟踪表.md          — 全部买卖建议的条件监控+复盘（活文档）
+├── 重点标的看板.md            — 历史重点标的总览（只读归档）
+├── 标的跟踪表.md          — 历史买卖建议与复盘（只读归档）
 ├── daily-monitor/             — 当前每日价格监控（公告与事件监控已移除）
 ├── trigger-scan/              — 历史触发扫描归档（不再更新、不再作为 Pages 活动入口）
 ├── portfolio-latest.md       — 组合报告放根目录
 └── 多公司对比-checklist-20260408.md — 多公司报告放根目录
 ```
+
+研究和复核标的时，将 `reports/重点标的看板.md` 和 `reports/标的跟踪表.md` 视为只读归档。新增价位和复检节点按每日监控规则登记。
 
 ## 每日监控（价格）
 
@@ -65,8 +67,6 @@ reports/
 | /earnings-review | `reports/{公司名}/{公司名}-earnings-{期间}.md` | `reports/腾讯/腾讯-earnings-2025Q4.md` |
 | /earnings-team | `reports/{公司名}/` 内含4个大师视角+研究底稿+公众号文章+读者评审 | `reports/腾讯/腾讯-earnings-2025Q4.md`（公众号定稿） |
 | /thesis-tracker | `reports/{公司名}/{公司名}-thesis.md`（长期维护） | `reports/腾讯/腾讯-thesis.md` |
-| 重点标的看板 | `reports/重点标的看板.md`（活文档；收录全部 thesis + 指定标的） | `reports/重点标的看板.md` |
-| 标的跟踪表 | `reports/标的跟踪表.md`（活文档；全部有买卖建议的事件行） | `reports/标的跟踪表.md` |
 | /daily-monitor | `reports/daily-monitor/daily-monitor-{YYYYMMDD}.md` + latest Markdown/JSON | `reports/daily-monitor/daily-monitor-20260825.md` |
 | /portfolio-review | `portfolio-latest.md`（根目录，持续更新） | `reports/portfolio-latest.md` |
 | /management-deep-dive | `reports/{公司名}/{公司名}-management-{YYYYMMDD}.md` | `reports/腾讯/腾讯-management-20260409.md` |

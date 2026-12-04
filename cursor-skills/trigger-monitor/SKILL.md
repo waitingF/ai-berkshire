@@ -33,7 +33,7 @@ This skill is generated from `skills/trigger-monitor.md` so Claude Code, Codex, 
 |------|------|
 | 研究报告产出时 | 含**明确买卖/观望价位带**或**复检节点** → 立即登记 |
 | 复检/财报完成后 | 对应事件加 `"done": true`（保留留档，不再提醒） |
-| 人工复核 | 根据研究报告与台账补漏登记；当前每日监控不执行研报完整性检查 |
+| 人工复核 | 根据研究报告核对 `data/triggers.json` 并补漏登记 |
 | 价位带修正 | 直接改 JSON 后跑 `--check` |
 
 **不登记的场景**：只有分析、无明确价位/节点建议的报告；估值类触发（PE/PS 线依赖财务数据，仅在 note 注明，不设 zone）。

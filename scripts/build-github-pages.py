@@ -40,22 +40,11 @@ STATIC_SUFFIX_ALLOWLIST = {
 REPORTS_BANNER_START = "<!-- REPORTS-BANNER:START 由 tools/reports_index.py 自动更新，勿手改 -->"
 REPORTS_BANNER_END = "<!-- REPORTS-BANNER:END -->"
 
+# Keep old report links working while leaving retired pages out of site indexes.
+UNLISTED_REPORTS = {"重点标的看板.md", "标的跟踪表.md"}
+
 # Living docs pinned on the homepage and site nav.
 HOME_PINNED_REPORTS = (
-    {
-        "filename": "重点标的看板.md",
-        "title": "重点标的看板",
-        "nav_label": "看板",
-        "eyebrow": "Thesis 总览",
-        "description": "thesis / 指定标的一页总览：阶段、健康度、本周关注与下次动作。",
-    },
-    {
-        "filename": "标的跟踪表.md",
-        "title": "标的跟踪表",
-        "nav_label": "标的跟踪",
-        "eyebrow": "标的跟踪",
-        "description": "研究报告里的买卖/观望建议：条件是否触发、事后对不对。",
-    },
     {
         "filename": "daily-monitor/daily-monitor-latest.md",
         "title": "每日监控",
@@ -1746,7 +1735,7 @@ def build_site(reports_dir: Path | str, output_dir: Path | str) -> None:
     write_styles(output_dir)
     write_scripts(output_dir)
     render_indexes(
-        report_links,
+        [link for link in report_links if link[0].as_posix() not in UNLISTED_REPORTS],
         output_dir,
         render_repository_reports_banner(reports_dir),
     )

@@ -43,7 +43,7 @@ This skill is generated from `skills/investment-decision.md` so Claude Code and 
 
 - 报告定稿后，按 `skills/trigger-monitor.md` 把有估值依据的行动价位登记到 `data/triggers.json` 的 `zones`，把明确日期的财报或人工复核节点登记到 `events`。待核报告可以登记已明确的人工复核节点。估值倍数和经营条件写入说明。复用同标的 ID，核对相应市场、动作、附加条件及报告链接，保留有效记录并去重。
 - 只有明确复核并继承旧区间时，才把旧区间作为本次价格依据。仅新增复核节点且已有价格依据时，将本次报告路径放在 `source` 或事件说明中，保留日报使用的价格依据链接。若定稿明确替代旧价格判断，按触发监控规则同步更新主报告链接、下行价带和上行警戒线。
-- 更新 `updated` 后，执行 `python3 tools/trigger_scanner.py --check` 和 `python3 tools/daily_monitor.py --check`。用临时状态及报告目录定点验证本标的，核对日报显示的下行价带和研究链接。在台账逐项核对动作、附加条件、上行警戒线及财报、复核节点。
+- 更新 `updated` 后，执行 `python3 tools/trigger_scanner.py --check` 和 `python3 tools/daily_monitor.py --check`。用临时状态及报告目录定点验证本标的，核对日报显示的下行价带和研究链接。在 `data/triggers.json` 中逐项核对动作、附加条件、上行警戒线以及财报与复核节点。
 
 ```bash
 runtime_dir=$(mktemp -d)
@@ -52,4 +52,4 @@ python3 tools/daily_monitor.py --watch '<标的 ID>' \
   --report-dir "$runtime_dir/reports"
 ```
 
-- 默认省略重点标的看板和标的跟踪表更新。最终回复给出决策、行动、报告链接和触发点状态。若无明确价格或日期，说明无须登记。若登记或验证失败，写清失败项和当前状态。
+- 最终回复给出决策、行动、报告链接和触发点状态。若无明确价格或日期，说明无须登记。若登记或验证失败，写清失败项和当前状态。

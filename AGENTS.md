@@ -92,6 +92,9 @@ DeepSeek Harness users.
 - Pages pins `reports/daily-monitor/daily-monitor-latest.md` as "每日监控".
   The active page displays prices only; historical combined daily reports and
   trigger-scan files remain browsable as archives.
+- Treat `reports/重点标的看板.md` and `reports/标的跟踪表.md` as read-only
+  archives during company research and review. Pages keeps their direct URLs
+  for historical references and omits them from the homepage and shared navigation.
 
 ## Editing Rules
 
