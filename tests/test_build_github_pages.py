@@ -89,7 +89,7 @@ class BuildGitHubPagesTest(unittest.TestCase):
             "| P0 | [公司](../公司/研究.md) | 2026-12-04 | H | 复核带 | [8.00, 10.00] | 9.00 | 10.0% | TRIGGERED | HKD |\n"
             "| P1 | [公司](../公司/研究.md) | 2026-12-04 | H | 另一复核带 | ≤ 8.60 | 9.00 | 4.7% | NEAR | HKD |\n"
             "| P1 | [公司](../公司/研究.md) | 2026-12-04 | US | 复核带 | ≤ 2.00 | - | - | NO_DATA（待人工确认） | USD |\n"
-            "| - | [公司](../公司/研究.md) | 2026-12-04 | - | 研究入口 | - | - | - | 暂无可用行情（仅保留研究入口） | - |\n"
+            "| - | [公司](../公司/研究.md) | - | - | 研究入口 | - | - | - | 暂无可用行情（仅保留研究入口） | - |\n"
         )
         rendered = builder.render_markdown(
             source, monitor_tables=True, monitor_dashboard=True,
@@ -101,7 +101,9 @@ class BuildGitHubPagesTest(unittest.TestCase):
         self.assertIn("北京时间", dashboard.find(".//*[@class='monitor-updated']").text)
         self.assertEqual(dashboard.find(".//*[@data-health='DEGRADED']").text, "部分行情待核验")
         self.assertEqual(dashboard.find(".//details/summary").text, "本次新增")
-        self.assertEqual(len(dashboard.findall(".//thead/tr/th")), 5)
+        self.assertEqual([cell.text for cell in dashboard.findall(".//thead/tr/th")], [
+            "标的 / 代码", "现价", "触发条件", "距边界", "复核状态", "最新研究日期", "区间",
+        ])
         rows = dashboard.findall(".//tbody/tr")
         self.assertEqual([row.get("data-market") for row in rows], ["H", "H", "US", "-"])
         self.assertEqual([row.get("data-priority") for row in rows], ["P0", "P1", "P1", "-"])
@@ -109,10 +111,15 @@ class BuildGitHubPagesTest(unittest.TestCase):
         self.assertEqual(rows[0].find(".//*[@class='monitor-code']").text, "00700.HK")
         self.assertIn("hk00700", rows[0].get("data-monitor-aliases"))
         self.assertEqual(rows[0].find(".//*[@class='monitor-currency']").text, "HKD")
-        self.assertEqual(rows[1].findall(".//dd")[1].text, "另一复核带")
+        self.assertFalse(dashboard.findall(".//tbody//details"))
+        self.assertEqual(rows[1][-2].get("class"), "monitor-research-date")
+        self.assertEqual(rows[1][-2][-1].text, "2026-12-04")
+        self.assertEqual(rows[1][-1].get("class"), "monitor-zone")
+        self.assertEqual(rows[1][-1][-1].text, "另一复核带")
         self.assertEqual(rows[2].find(".//*[@class='monitor-state-label']").text, "行情待核验")
         self.assertIsNone(rows[2].find(".//*[@class='monitor-currency']"))
         self.assertEqual(rows[3].find(".//*[@class='monitor-state-label']").text, "暂无可用行情")
+        self.assertEqual(rows[3][-2][-1].text, "—")
         self.assertIn('data-monitor-table=""', builder.render_markdown(source, monitor_tables=True))
 
     def test_latest_dashboard_renders_a_snapshot_without_records(self):

@@ -221,31 +221,17 @@ def render_monitor_row(row: Element, columns: list[str]) -> Element:
     })
 
     target = SubElement(result, "th", {"scope": "row", "role": "rowheader", "class": "monitor-target"})
-    entry = SubElement(target, "div", {"class": "monitor-entry"})
     link = cells["标的"].find("a")
     href = link.get("href") if link is not None else None
     code = row.get("data-monitor-code", "")
     name = values["标的"].removesuffix(f" · {code}") if code else values["标的"]
-    name_element = SubElement(entry, "a" if href else "span", {"class": "monitor-name", "title": values["标的"]})
+    name_element = SubElement(target, "a" if href else "span", {"class": "monitor-name", "title": values["标的"]})
     if href:
         name_element.set("href", href)
     name_element.text = name
     if code:
         badge = SubElement(name_element, "span", {"class": "monitor-code"})
         badge.text = code
-
-    details = SubElement(entry, "details", {"class": "monitor-entry-details"})
-    summary = SubElement(details, "summary", {"aria-label": f"查看 {name} 的监控详情", "title": "监控详情"})
-    SubElement(summary, "span", {"aria-hidden": "true"}).text = "⌄"
-    facts = SubElement(details, "dl")
-    for label, value in (("市场", market), ("区间", values["监控区间"]), ("研究日期", values["最新研究报告日期"])):
-        fact = SubElement(facts, "div")
-        SubElement(fact, "dt").text = label
-        SubElement(fact, "dd").text = "—" if value == "-" else value
-    if qualifier and qualifier != "已解除":
-        fact = SubElement(facts, "div")
-        SubElement(fact, "dt").text = "状态说明"
-        SubElement(fact, "dd").text = qualifier
 
     for css_name, label in (("price", "现价"), ("condition", "条件"), ("distance", "距边界")):
         cell = SubElement(result, "td", {"class": f"monitor-{css_name}", "role": "cell"})
@@ -258,7 +244,19 @@ def render_monitor_row(row: Element, columns: list[str]) -> Element:
     state = SubElement(result, "td", {"class": "monitor-state", "role": "cell"})
     if priority in {"P0", "P1", "P2"}:
         SubElement(state, "span", {"class": "monitor-priority"}).text = priority
-    SubElement(state, "span", {"class": "monitor-state-label"}).text = display_status
+    state_label = SubElement(state, "span", {"class": "monitor-state-label"})
+    state_label.text = display_status
+    if qualifier and qualifier != display_status:
+        state_label.set("title", qualifier)
+
+    for css_name, column, label in (
+        ("research-date", "最新研究报告日期", "研究日期"),
+        ("zone", "监控区间", "区间"),
+    ):
+        cell = SubElement(result, "td", {"class": f"monitor-{css_name}", "role": "cell"})
+        SubElement(cell, "span", {"class": "monitor-mobile-label", "aria-hidden": "true"}).text = label
+        value = values[column]
+        SubElement(cell, "span").text = value if value not in {"", "-"} else "—"
     return result
 
 
@@ -310,7 +308,7 @@ def render_monitor_dashboard(root: Element, source: Element, columns: list[str])
         table_attrib["id"] = previous_section.get("id")
     table = SubElement(dashboard, "table", table_attrib)
     header = SubElement(SubElement(table, "thead", {"role": "rowgroup"}), "tr", {"role": "row"})
-    for label in ("标的 / 代码", "现价", "触发条件", "距边界", "复核状态"):
+    for label in ("标的 / 代码", "现价", "触发条件", "距边界", "复核状态", "最新研究日期", "区间"):
         SubElement(header, "th", {"scope": "col", "role": "columnheader"}).text = label
     body = SubElement(table, "tbody", {"role": "rowgroup"})
     for row in source.findall("tbody/tr"):
