@@ -9,11 +9,185 @@ export function matchesMonitorFilters(row, selectedMarkets, terms) {
   return selectedMarkets.has(row.market) && terms.every((term) => row.text.includes(term));
 }
 
-if (typeof document !== "undefined") {
-  const marketNames = {
-    A: "A股", H: "港股", US: "美股", KR: "韩国", JP: "日本", FR: "法国",
-    UK: "英国", SE: "瑞典", NL: "荷兰", DE: "德国", AU: "澳大利亚", TW: "台湾",
+const marketNames = {
+  A: "A股", H: "港股", US: "美股", KR: "韩国", JP: "日本", FR: "法国",
+  UK: "英国", SE: "瑞典", NL: "荷兰", DE: "德国", AU: "澳大利亚", TW: "台湾",
+};
+const mainMarkets = ["US", "A", "H"];
+
+export function dashboardMarket(market) {
+  return mainMarkets.includes(market) ? market : "other";
+}
+
+export function matchesDashboardMarket(row, market, otherMarket = "") {
+  if (market === "all") return true;
+  return dashboardMarket(row.market) === market && (market !== "other" || !otherMarket || row.market === otherMarket);
+}
+
+export function matchesDashboardFilters(row, priority, terms) {
+  return (priority === "all" || row.priority === priority) && terms.every((term) => row.text.includes(term));
+}
+
+function initDashboard(dashboard) {
+  const table = dashboard.querySelector("[data-monitor-dashboard-table]");
+  const tbody = table.tBodies[0];
+  const normalize = (text) => text.normalize("NFKC").trim().toLocaleLowerCase("zh-CN");
+  const rows = Array.from(tbody.rows, (row, index) => {
+    const { market, priority, researchDate, monitorAliases, monitorStatus } = row.dataset;
+    const text = normalize(`${row.textContent} ${monitorAliases} ${market} ${marketNames[market] || ""} ${monitorStatus}`);
+    return { row, index, market, priority, text, date: /^\d{4}-\d{2}-\d{2}$/.test(researchDate) ? researchDate : "" };
+  });
+  const markets = ["all", ...mainMarkets, "other"];
+  const storageKey = "ai-berkshire.monitor.market";
+  let market = "all";
+  try {
+    const savedMarket = localStorage.getItem(storageKey);
+    if (markets.includes(savedMarket)) market = savedMarket;
+  } catch {
+    // Market switching also works in browsers that block persistent storage.
+  }
+  let priority = "all";
+
+  const marketBar = document.createElement("div");
+  marketBar.className = "monitor-market-bar";
+  marketBar.innerHTML = `
+    <div class="monitor-market-tabs" role="group" aria-label="切换市场">
+      <button type="button" data-market-tab="all">全部 <span></span></button>
+      <button type="button" data-market-tab="US">美股 <span></span></button>
+      <button type="button" data-market-tab="A">A股 <span></span></button>
+      <button type="button" data-market-tab="H">港股 <span></span></button>
+      <button type="button" data-market-tab="other">其他市场 <span></span></button>
+    </div>
+    <label class="monitor-other-market" hidden>
+      <span class="monitor-sr-only">其他市场细分</span>
+      <select><option value="">全部其他市场</option></select>
+    </label>`;
+  const marketButtons = Array.from(marketBar.querySelectorAll("[data-market-tab]"));
+  const otherPicker = marketBar.querySelector(".monitor-other-market");
+  const otherSelect = otherPicker.querySelector("select");
+  const otherMarkets = new Set(rows.filter((entry) => dashboardMarket(entry.market) === "other").map((entry) => entry.market));
+  for (const key of [...otherMarkets].sort()) {
+    otherSelect.add(new Option(marketNames[key] || (key === "-" ? "未标注市场" : key), key));
+  }
+  for (const button of marketButtons) {
+    button.querySelector("span").textContent = rows.filter((entry) => matchesDashboardMarket(entry, button.dataset.marketTab)).length;
+  }
+
+  const tools = document.createElement("div");
+  tools.className = "monitor-dashboard-tools";
+  tools.innerHTML = `
+    <div class="monitor-tool-row">
+      <label class="monitor-dashboard-search">
+        <span class="monitor-sr-only">搜索监控记录</span>
+        <input type="search" autocomplete="off" placeholder="搜索名称或股票代码" aria-describedby="monitor-dashboard-status">
+      </label>
+      <div class="monitor-priority-filters" role="group" aria-label="筛选优先级">
+        <button type="button" data-priority-filter="all">全部状态</button>
+        <button type="button" data-priority-filter="P0">P0 <span class="monitor-filter-label">达到条件</span> <span data-count></span></button>
+        <button type="button" data-priority-filter="P1">P1 <span class="monitor-filter-label">需关注</span> <span data-count></span></button>
+      </div>
+    </div>
+    <div class="monitor-results-bar">
+      <p id="monitor-dashboard-status" role="status" aria-live="polite"></p>
+      <div class="monitor-results-actions">
+        <button type="button" class="monitor-clear" hidden>清除筛选</button>
+        <label class="monitor-sort">
+          <span class="monitor-sr-only">排序</span>
+          <select>
+            <option value="default">复核优先级</option>
+            <option value="newest">报告日期从新到旧</option>
+            <option value="oldest">报告日期从旧到新</option>
+          </select>
+        </label>
+      </div>
+    </div>`;
+  const input = tools.querySelector("input");
+  const sort = tools.querySelector("select");
+  const status = tools.querySelector("[role='status']");
+  const clear = tools.querySelector(".monitor-clear");
+  const priorityButtons = Array.from(tools.querySelectorAll("[data-priority-filter]"));
+  const empty = dashboard.querySelector("[data-monitor-no-records]") || document.createElement("p");
+  empty.className = "monitor-empty";
+  table.before(marketBar, tools, empty);
+
+  const update = () => {
+    const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    const scoped = rows.filter((entry) => matchesDashboardMarket(entry, market, otherSelect.value));
+    const inScope = new Set(scoped);
+    let visible = 0;
+    for (const entry of rows) {
+      const show = inScope.has(entry) && matchesDashboardFilters(entry, priority, terms);
+      entry.row.hidden = !show;
+      if (show) visible += 1;
+    }
+    status.textContent = visible === scoped.length ? `共 ${visible} 条记录` : `显示 ${visible} / ${scoped.length} 条记录`;
+    table.hidden = visible === 0;
+    empty.hidden = visible > 0;
+    empty.textContent = rows.length ? "没有匹配的监控记录。请试试其他筛选条件。" : "暂无已登记的价格监控记录。";
+    clear.hidden = input.value === "" && priority === "all" && sort.value === "default" && (market !== "other" || !otherSelect.value);
+    otherPicker.hidden = market !== "other" || otherMarkets.size === 0;
+    for (const button of marketButtons) button.setAttribute("aria-pressed", String(button.dataset.marketTab === market));
+    for (const button of priorityButtons) {
+      const value = button.dataset.priorityFilter;
+      button.setAttribute("aria-pressed", String(value === priority));
+      const count = button.querySelector("[data-count]");
+      if (count) count.textContent = scoped.filter((entry) => entry.priority === value).length;
+    }
   };
+
+  const keepFiltersInView = () => {
+    const difference = tools.getBoundingClientRect().top - marketBar.getBoundingClientRect().bottom;
+    if (difference < 0) window.scrollBy(0, difference);
+  };
+  const reorder = () => {
+    const ordered = [...rows].sort((left, right) => compareResearchDates(left, right, sort.value));
+    tbody.append(...ordered.map(({ row }) => row));
+  };
+
+  for (const button of marketButtons) {
+    button.addEventListener("click", () => {
+      market = button.dataset.marketTab;
+      try {
+        localStorage.setItem(storageKey, market);
+      } catch {
+        // The current market remains usable without storage.
+      }
+      update();
+      keepFiltersInView();
+    });
+  }
+  for (const button of priorityButtons) {
+    button.addEventListener("click", () => {
+      priority = button.dataset.priorityFilter;
+      update();
+    });
+  }
+  otherSelect.addEventListener("change", () => {
+    update();
+    keepFiltersInView();
+  });
+  input.addEventListener("input", update);
+  sort.addEventListener("change", () => {
+    reorder();
+    update();
+  });
+  clear.addEventListener("click", () => {
+    input.value = "";
+    priority = "all";
+    sort.value = "default";
+    otherSelect.value = "";
+    reorder();
+    update();
+    input.focus();
+  });
+  new ResizeObserver(() => {
+    dashboard.style.setProperty("--monitor-market-height", `${marketBar.offsetHeight}px`);
+  }).observe(marketBar);
+  update();
+}
+
+if (typeof document !== "undefined") {
+  document.querySelectorAll("[data-monitor-dashboard]").forEach(initDashboard);
 
   const columnMenu = (header, id, accessibleName) => {
     const button = document.createElement("button");

@@ -75,6 +75,53 @@ class BuildGitHubPagesTest(unittest.TestCase):
             with self.subTest(raw=raw):
                 self.assertEqual(builder.monitor_stock_code(raw), expected)
 
+    def test_latest_dashboard_preserves_price_records_and_research_links(self):
+        builder = load_builder_module()
+        source = (
+            "# 每日监控 · 价格监控\n\n"
+            "**数据截止时间**：2026-12-04 23:25:06（Asia/Shanghai）\n"
+            "**运行状态**：DEGRADED\n"
+            "**摘要**：P0 0 · P1 1 · 新增价格 1 · 异常 1\n"
+            "**数据源状态**：quotes=FAILED\n\n"
+            "## 价格监控\n\n> 排序：P0 → P1 → P2\n\n"
+            "| 优先级 | 标的 | 最新研究报告日期 | 市场 | 监控区间 | 条件 | 现价 | 距边界 | 状态 | 币种 |\n"
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n"
+            "| P0 | [公司](../公司/研究.md) | 2026-12-04 | H | 复核带 | [8.00, 10.00] | 9.00 | 10.0% | TRIGGERED | HKD |\n"
+            "| P1 | [公司](../公司/研究.md) | 2026-12-04 | H | 另一复核带 | ≤ 8.60 | 9.00 | 4.7% | NEAR | HKD |\n"
+            "| P1 | [公司](../公司/研究.md) | 2026-12-04 | US | 复核带 | ≤ 2.00 | - | - | NO_DATA（待人工确认） | USD |\n"
+            "| - | [公司](../公司/研究.md) | 2026-12-04 | - | 研究入口 | - | - | - | 暂无可用行情（仅保留研究入口） | - |\n"
+        )
+        rendered = builder.render_markdown(
+            source, monitor_tables=True, monitor_dashboard=True,
+            monitor_labels={("公司", "H"): ("公司 · 00700.HK", "公司 hk00700")},
+        )
+        dashboard = ElementTree.fromstring(rendered)
+        self.assertIn("data-monitor-dashboard", dashboard.attrib)
+        self.assertEqual(dashboard.find(".//h1").text, "每日监控")
+        self.assertIn("北京时间", dashboard.find(".//*[@class='monitor-updated']").text)
+        self.assertEqual(dashboard.find(".//*[@data-health='DEGRADED']").text, "部分行情待核验")
+        self.assertEqual(dashboard.find(".//details/summary").text, "本次新增")
+        self.assertEqual(len(dashboard.findall(".//thead/tr/th")), 5)
+        rows = dashboard.findall(".//tbody/tr")
+        self.assertEqual([row.get("data-market") for row in rows], ["H", "H", "US", "-"])
+        self.assertEqual([row.get("data-priority") for row in rows], ["P0", "P1", "P1", "-"])
+        self.assertEqual(rows[0].find(".//th//a").get("href"), "../公司/研究.html")
+        self.assertEqual(rows[0].find(".//*[@class='monitor-code']").text, "00700.HK")
+        self.assertIn("hk00700", rows[0].get("data-monitor-aliases"))
+        self.assertEqual(rows[0].find(".//*[@class='monitor-currency']").text, "HKD")
+        self.assertEqual(rows[1].findall(".//dd")[1].text, "另一复核带")
+        self.assertEqual(rows[2].find(".//*[@class='monitor-state-label']").text, "行情待核验")
+        self.assertIsNone(rows[2].find(".//*[@class='monitor-currency']"))
+        self.assertEqual(rows[3].find(".//*[@class='monitor-state-label']").text, "暂无可用行情")
+        self.assertIn('data-monitor-table=""', builder.render_markdown(source, monitor_tables=True))
+
+    def test_latest_dashboard_renders_a_snapshot_without_records(self):
+        builder = load_builder_module()
+        source = "# 每日监控\n\n## 价格监控\n\n无已登记标的的价格监控记录。\n"
+        rendered = builder.render_markdown(source, monitor_tables=True, monitor_dashboard=True)
+        self.assertIn('data-monitor-dashboard=""', rendered)
+        self.assertIn('data-monitor-no-records=""', rendered)
+
     def test_registered_monitor_names_use_chinese_for_ah_and_english_elsewhere(self):
         builder = load_builder_module()
         root = SCRIPT_PATH.parents[1]

@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { compareResearchDates, matchesMonitorFilters } from "../scripts/pages/monitor-table.mjs";
+import {
+  compareResearchDates, matchesMonitorFilters, matchesDashboardMarket, matchesDashboardFilters,
+} from "../scripts/pages/monitor-table.mjs";
 
 const rows = [
   { index: 0, date: "2026-08-25", market: "H", text: "腾讯 hk00700 h" },
@@ -40,4 +42,25 @@ test("market selection uses exact values and an empty selection shows no rows", 
 test("selecting all markets and clearing search restores every row", () => {
   const selected = new Set(rows.map((row) => row.market));
   assert.deepEqual(rows.filter((row) => matchesMonitorFilters(row, selected, [])), rows);
+});
+
+test("dashboard switches main listings and retains unknown and missing markets in Other", () => {
+  const entries = [...rows, { index: 6, market: "CA" }, { index: 7, market: "-" }];
+  const matching = (market, other) => entries.filter((row) => matchesDashboardMarket(row, market, other)).map((row) => row.index);
+  assert.deepEqual(matching("all", "TW"), [0, 1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(matching("H"), [0, 3]);
+  assert.deepEqual(matching("US", "TW"), [1, 5]);
+  assert.deepEqual(matching("other"), [2, 4, 6, 7]);
+  assert.deepEqual(matching("other", "TW"), [2]);
+});
+
+test("priority and each search term must match within the chosen market", () => {
+  const entries = rows.map((row, index) => ({ ...row, priority: index < 2 ? "P0" : "P1" }));
+  const matching = (priority, terms) => entries.filter((row) => (
+    matchesDashboardMarket(row, "H") && matchesDashboardFilters(row, priority, terms)
+  )).map((row) => row.index);
+  assert.deepEqual(matching("P0", ["腾讯", "00700"]), [0]);
+  assert.deepEqual(matching("P1", ["腾讯"]), []);
+  assert.deepEqual(matching("P0", ["alphabet"]), []);
+  assert.deepEqual(matching("all", []), [0, 3]);
 });

@@ -9,7 +9,7 @@ import json
 import shutil
 from pathlib import Path
 from urllib.parse import quote, urlsplit, urlunsplit
-from xml.etree.ElementTree import Element
+from xml.etree.ElementTree import Element, SubElement
 
 import markdown
 from markdown.extensions import Extension
@@ -44,9 +44,10 @@ REPORTS_BANNER_END = "<!-- REPORTS-BANNER:END -->"
 UNLISTED_REPORTS = {"重点标的看板.md", "标的跟踪表.md"}
 
 # Living docs pinned on the homepage and site nav.
+DAILY_MONITOR_LATEST = "daily-monitor/daily-monitor-latest.md"
 HOME_PINNED_REPORTS = (
     {
-        "filename": "daily-monitor/daily-monitor-latest.md",
+        "filename": DAILY_MONITOR_LATEST,
         "title": "每日监控",
         "nav_label": "每日监控",
         "eyebrow": "自动监控",
@@ -135,12 +136,17 @@ def load_monitor_labels(reports_dir: Path) -> dict[tuple[str, str], tuple[str, s
 
 
 class MonitorTableEnhancer(Treeprocessor):
-    def __init__(self, md, labels):
+    dashboard_columns = {
+        "优先级", "标的", "最新研究报告日期", "市场", "监控区间", "条件", "现价", "距边界", "状态", "币种",
+    }
+
+    def __init__(self, md, labels, dashboard):
         super().__init__(md)
         self.labels = labels
+        self.dashboard = dashboard
 
     def run(self, root):
-        for table in root.iter("table"):
+        for table in list(root.iter("table")):
             header = table.find("thead/tr")
             if header is None:
                 continue
@@ -170,6 +176,10 @@ class MonitorTableEnhancer(Treeprocessor):
                     else:
                         cell.text = label
                     row.set("data-monitor-aliases", aliases)
+                    row.set("data-monitor-code", label.rsplit(" · ", 1)[-1])
+            if self.dashboard and table in root and self.dashboard_columns.issubset(columns):
+                render_monitor_dashboard(root, table, columns)
+                continue
             if "序号" in columns:
                 continue
             number_header = Element("th", {"scope": "col"})
@@ -179,22 +189,154 @@ class MonitorTableEnhancer(Treeprocessor):
                 cell = Element("td", {"class": "monitor-row-number"})
                 cell.text = str(number)
                 row.insert(0, cell)
+        if self.dashboard:
+            for node in root.findall("p"):
+                if element_text(node) == "无已登记标的的价格监控记录。":
+                    render_monitor_dashboard(root, node, [])
+                    break
         return root
 
 
+def element_text(element: Element) -> str:
+    return "".join(element.itertext()).strip()
+
+
+def render_monitor_row(row: Element, columns: list[str]) -> Element:
+    cells = dict(zip(columns, row))
+    values = {column: element_text(cell) for column, cell in cells.items()}
+    market = values["市场"] or "-"
+    priority = values["优先级"]
+    status, _, qualifier = values["状态"].partition("（")
+    qualifier = qualifier.rstrip("）")
+    status_labels = {
+        "TRIGGERED": "达到条件", "NEAR": "接近边界", "FAR": "未接近",
+        "NO_DATA": "行情待核验", "NO_QUOTE": "暂无可用行情", "NO_ZONE": "未登记价格区间",
+    }
+    status_label = status_labels.get(status, status)
+    display_status = qualifier if qualifier == "已解除" else status_label
+    result = Element("tr", {
+        "role": "row", "data-market": market, "data-priority": priority,
+        "data-research-date": values["最新研究报告日期"], "data-monitor-status": values["状态"],
+        "data-monitor-aliases": row.get("data-monitor-aliases", ""),
+    })
+
+    target = SubElement(result, "th", {"scope": "row", "role": "rowheader", "class": "monitor-target"})
+    entry = SubElement(target, "div", {"class": "monitor-entry"})
+    link = cells["标的"].find("a")
+    href = link.get("href") if link is not None else None
+    code = row.get("data-monitor-code", "")
+    name = values["标的"].removesuffix(f" · {code}") if code else values["标的"]
+    name_element = SubElement(entry, "a" if href else "span", {"class": "monitor-name", "title": values["标的"]})
+    if href:
+        name_element.set("href", href)
+    name_element.text = name
+    if code:
+        badge = SubElement(name_element, "span", {"class": "monitor-code"})
+        badge.text = code
+
+    details = SubElement(entry, "details", {"class": "monitor-entry-details"})
+    summary = SubElement(details, "summary", {"aria-label": f"查看 {name} 的监控详情", "title": "监控详情"})
+    SubElement(summary, "span", {"aria-hidden": "true"}).text = "⌄"
+    facts = SubElement(details, "dl")
+    for label, value in (("市场", market), ("区间", values["监控区间"]), ("研究日期", values["最新研究报告日期"])):
+        fact = SubElement(facts, "div")
+        SubElement(fact, "dt").text = label
+        SubElement(fact, "dd").text = "—" if value == "-" else value
+    if qualifier and qualifier != "已解除":
+        fact = SubElement(facts, "div")
+        SubElement(fact, "dt").text = "状态说明"
+        SubElement(fact, "dd").text = qualifier
+
+    for css_name, label in (("price", "现价"), ("condition", "条件"), ("distance", "距边界")):
+        cell = SubElement(result, "td", {"class": f"monitor-{css_name}", "role": "cell"})
+        SubElement(cell, "span", {"class": "monitor-mobile-label", "aria-hidden": "true"}).text = label
+        value = values[label]
+        SubElement(cell, "span").text = "—" if value == "-" else value
+        if css_name == "price" and value != "-" and values["币种"] not in {"", "-"}:
+            SubElement(cell, "span", {"class": "monitor-currency"}).text = values["币种"]
+
+    state = SubElement(result, "td", {"class": "monitor-state", "role": "cell"})
+    if priority in {"P0", "P1", "P2"}:
+        SubElement(state, "span", {"class": "monitor-priority"}).text = priority
+    SubElement(state, "span", {"class": "monitor-state-label"}).text = display_status
+    return result
+
+
+def render_monitor_dashboard(root: Element, source: Element, columns: list[str]) -> None:
+    preceding = list(root)[:list(root).index(source)]
+    heading = root.find("h1")
+    previous_section = next((node for node in preceding if node.tag == "h2"), None)
+    metadata = next((node for node in preceding if node.find("strong") is not None), None)
+    fields = {
+        field.text: (field.tail or "").strip().lstrip("：:").strip()
+        for field in metadata.findall("strong")
+    } if metadata is not None else {}
+
+    dashboard = Element("div", {"class": "monitor-dashboard", "data-monitor-dashboard": ""})
+    intro = SubElement(dashboard, "header", {"class": "monitor-heading"})
+    title = SubElement(intro, "h1", heading.attrib if heading is not None else {})
+    title.text = "每日监控"
+    snapshot = SubElement(intro, "div", {"class": "monitor-snapshot"})
+    if cutoff := fields.get("数据截止时间"):
+        SubElement(snapshot, "span", {"class": "monitor-updated"}).text = f"更新于 {cutoff.replace('（Asia/Shanghai）', ' 北京时间')}"
+    if run_status := fields.get("运行状态"):
+        label = {"OK": "行情正常", "DEGRADED": "部分行情待核验"}.get(run_status, run_status)
+        SubElement(snapshot, "span", {"class": "monitor-health", "data-health": run_status}).text = label
+
+    context = SubElement(intro, "div", {"class": "monitor-context"})
+    if fields.get("摘要") or fields.get("数据源状态"):
+        changes = SubElement(context, "details", {"name": "monitor-context"})
+        SubElement(changes, "summary").text = "本次新增"
+        panel = SubElement(changes, "div", {"class": "monitor-context-panel"})
+        for field in ("摘要", "数据源状态"):
+            if value := fields.get(field):
+                SubElement(panel, "p").text = (
+                    value.replace("新增价格", "价格事项").replace(" · 异常", " · 数据源异常")
+                    if field == "摘要" else f"数据源 {value}"
+                )
+    notes = [node for node in preceding if node.tag == "blockquote"]
+    if notes:
+        rules = SubElement(context, "details", {"name": "monitor-context"})
+        SubElement(rules, "summary").text = "监控口径"
+        panel = SubElement(rules, "div", {"class": "monitor-context-panel"})
+        for note in notes:
+            for line in element_text(note).splitlines():
+                if line.strip():
+                    SubElement(panel, "p").text = line.strip()
+    SubElement(context, "a", {"href": "index.html"}).text = "历史记录"
+
+    table_attrib = {"data-monitor-dashboard-table": "", "role": "table", "aria-label": "价格监控记录"}
+    if previous_section is not None and previous_section.get("id"):
+        table_attrib["id"] = previous_section.get("id")
+    table = SubElement(dashboard, "table", table_attrib)
+    header = SubElement(SubElement(table, "thead", {"role": "rowgroup"}), "tr", {"role": "row"})
+    for label in ("标的 / 代码", "现价", "触发条件", "距边界", "复核状态"):
+        SubElement(header, "th", {"scope": "col", "role": "columnheader"}).text = label
+    body = SubElement(table, "tbody", {"role": "rowgroup"})
+    for row in source.findall("tbody/tr"):
+        if len(row) == len(columns):
+            body.append(render_monitor_row(row, columns))
+    if not len(body):
+        SubElement(dashboard, "p", {"class": "monitor-empty", "data-monitor-no-records": ""}).text = "暂无已登记的价格监控记录。"
+
+    replaced = [node for node in (heading, metadata, previous_section, source, *notes) if node is not None]
+    root[:] = [dashboard, *(node for node in root if node not in replaced)]
+
+
 class MonitorTableExtension(Extension):
-    def __init__(self, labels):
+    def __init__(self, labels, dashboard):
         super().__init__()
         self.labels = labels
+        self.dashboard = dashboard
 
     def extendMarkdown(self, md):
-        md.treeprocessors.register(MonitorTableEnhancer(md, self.labels), "monitor_table", 1)
+        md.treeprocessors.register(MonitorTableEnhancer(md, self.labels, self.dashboard), "monitor_table", 1)
 
 
-def render_markdown(markdown_text: str, *, monitor_tables: bool = False, monitor_labels=None) -> str:
+def render_markdown(markdown_text: str, *, monitor_tables: bool = False, monitor_labels=None, monitor_dashboard=False) -> str:
     extensions = [*MARKDOWN_EXTENSIONS, MarkdownLinkRewriteExtension()]
     if monitor_tables:
-        extensions.append(MonitorTableExtension(monitor_labels or {}))
+        extensions.append(MonitorTableExtension(monitor_labels or {}, monitor_dashboard))
     renderer = markdown.Markdown(
         extensions=extensions,
         extension_configs={"toc": {"slugify": slugify_unicode}},
@@ -359,24 +501,27 @@ def render_report(
     title = title_from_markdown(markdown_text, markdown_path.stem)
     source_relative = markdown_path.relative_to(reports_dir)
     root_prefix = "../" * (len(output_path.relative_to(output_dir).parents) - 1)
-    breadcrumb_html = render_breadcrumb(source_relative.parent, root_prefix, title)
+    current_nav = source_relative.as_posix()
+    is_latest_monitor = current_nav == DAILY_MONITOR_LATEST
     content_html = render_markdown(
         markdown_text,
         monitor_tables=source_relative.parent == Path("daily-monitor"),
-        monitor_labels=monitor_labels if source_relative.as_posix() == "daily-monitor/daily-monitor-latest.md" else None,
+        monitor_labels=monitor_labels if is_latest_monitor else None,
+        monitor_dashboard=is_latest_monitor,
     )
+    dashboard = 'data-monitor-dashboard=""' in content_html and is_latest_monitor
+    breadcrumb_html = "" if dashboard else render_breadcrumb(source_relative.parent, root_prefix, title)
     body_html = f"""    {breadcrumb_html}
     <article class="report-article">
 {content_html}
     </article>"""
-    current_nav = source_relative.as_posix()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
         render_page(
             title,
             body_html,
             root_prefix,
-            "report-page",
+            "report-page monitor-page" if dashboard else "report-page",
             available_pinned,
             current_nav,
         ),
