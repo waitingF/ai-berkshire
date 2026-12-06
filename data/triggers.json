@@ -13076,6 +13076,86 @@
           "note": "研究者设定的人工复核日。年报、定增结果或重要客户交付公告若提前发布，提前复核顺延订单回款、MLCC并表利润与现金、购建支出和新股本下的每股盈利。"
         }
       ]
+    },
+    {
+      "id": "Salesforce",
+      "name": "Salesforce",
+      "group": "台账",
+      "codes": {
+        "US": "usCRM"
+      },
+      "source": "2026-12-06 AI应用领域产业链投资研究，采用三年情景估值与最新披露的基本面条件。",
+      "links": [
+        "reports/AI应用/AI应用领域产业链投资研究报告-20261206.md"
+      ],
+      "zones": [
+        {
+          "label": "条件分批评估带",
+          "dir": "range",
+          "low": 145,
+          "high": 160,
+          "market": "US",
+          "action": "触价并验证经营条件后分批评估",
+          "note": "美元/股。剔除Informatica的固定汇率cRPO同比至少8%，且滚动每股FCF扣SBC后同比改善；核对战略投资重估、净债务和新股本。跌破带底先排查提价、续费与现金。"
+        },
+        {
+          "label": "估值警戒线",
+          "dir": "above",
+          "low": 230,
+          "market": "US",
+          "action": "暂缓加仓，复核估值与仓位",
+          "note": "美元/股。重算持续经营盈利、估值和同风险机会成本。只有基本面未同步强化时才审视超配部分。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-03-15",
+          "type": "研究复检",
+          "label": "Salesforce AI应用经营条件复核",
+          "market": "US",
+          "note": "人工设定的研究复核日。复核剔除并购后的cRPO、每股FCF扣SBC、战略重估与净债务；正式披露提前发布则提前复核。"
+        }
+      ]
+    },
+    {
+      "id": "Intuit",
+      "name": "Intuit",
+      "group": "台账",
+      "codes": {
+        "US": "usINTU"
+      },
+      "source": "2026-12-06 AI应用领域产业链投资研究，采用三年情景估值与最新披露的基本面条件。",
+      "links": [
+        "reports/AI应用/AI应用领域产业链投资研究报告-20261206.md"
+      ],
+      "zones": [
+        {
+          "label": "条件分批评估带",
+          "dir": "range",
+          "low": 255,
+          "high": 285,
+          "market": "US",
+          "action": "触价并验证经营条件后分批评估",
+          "note": "美元/股。QuickBooks Online Accounting收入同比至少12%，用公司正式Mailchimp盈利桥接验证持续经营稀释EPS至少18美元，核TurboTax付费转化和税季收入。跌破带底先重查增长和剥离假设。"
+        },
+        {
+          "label": "估值警戒线",
+          "dir": "above",
+          "low": 340,
+          "market": "US",
+          "action": "暂缓加仓，复核估值与仓位",
+          "note": "美元/股。重算持续经营盈利、估值和同风险机会成本。只有基本面未同步强化时才审视超配部分。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-03-15",
+          "type": "研究复检",
+          "label": "Intuit AI应用经营条件复核",
+          "market": "US",
+          "note": "人工设定的研究复核日。核Mailchimp交割和持续盈利桥、QuickBooks在线会计、TurboTax转化；正式披露提前发布则提前复核。"
+        }
+      ]
     }
   ]
 }
