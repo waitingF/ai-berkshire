@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2327 份报告** · **236 家公司** · **41 个专题** · 最近更新 2026-12-09
+**2328 份报告** · **236 家公司** · **41 个专题** · 最近更新 2026-12-09
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -17,6 +17,7 @@
 | 2026-12-09 | [英伟达（NASDAQ NVDA）投资研究｜复任之后，先等财务披露](英伟达/英伟达-research-20261209.md) | 英伟达 | 研究 |
 | 2026-12-09 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-09 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261209.md) | daily-monitor | 研究 |
+| 2026-12-09 | [Marvell Technology（NASDAQ: MRVL）投资研究](Marvell/Marvell-research-20261209.md) | Marvell | 研究 |
 | 2026-12-08 | [东山精密（002384.SZ）研究报告](东山精密/东山精密-research-20261208.md) | 东山精密 | 研究 |
 | 2026-12-08 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261208.md) | daily-monitor | 研究 |
 | 2026-12-07 | [康方生物（09926.HK）投资研究报告](康方生物/康方生物-research-20261207.md) | 康方生物 | 研究 |
@@ -53,7 +54,6 @@
 | 2026-12-04 | [天齐锂业投资决策与行动清单](天齐锂业/天齐锂业-decision-20261204.md) | 天齐锂业 | 研究 |
 | 2026-12-04 | [天和磁材（603072）投资决策](天和磁材/天和磁材-decision-20261204.md) | 天和磁材 | 研究 |
 | 2026-12-04 | [兴发集团（600141.SH）投资决策报告](兴发集团/兴发集团-decision-20261204.md) | 兴发集团 | 研究 |
-| 2026-12-04 | [九方智投控股投资决策与行动清单](九方智投/九方智投控股-decision-20261204.md) | 九方智投 | 研究 |
 
 ---
 
@@ -1585,6 +1585,28 @@
 </details>
 
 <details markdown="1">
+<summary><b>Marvell</b> · 8 份 · 最近 2026-12-09</summary>
+
+- `2026-12-09` [Marvell Technology（NASDAQ: MRVL）投资研究](Marvell/Marvell-research-20261209.md) — 研究
+- `2026-11-28` [Marvell Technology（MRVL）研究报告](Marvell/Marvell-research-20261128.md) — 研究
+
+*《看懂迈威尔》*
+
+- `2026-07-13` [数据中心"管道工"的四块业务](Marvell/《看懂迈威尔》/02-商业模式-数据中心管道工的四块业务.md) — 深度系列
+
+- `2026-06-24` [迈威尔科技（NASDAQ: MRVL）投资研究报告](Marvell/Marvell-investment-research-20260624.md) — 研究
+
+*《看懂迈威尔》*
+
+- `2026-05-22` [迈威尔——定制芯片赛道的关键玩家](Marvell/《看懂迈威尔》/01-开篇-定制芯片赛道的关键玩家.md) — 深度系列
+- `2026-05-22` [定制芯片的黄金时代与博通之战](Marvell/《看懂迈威尔》/03-AI机遇-定制芯片的黄金时代与博通之战.md) — 深度系列
+- `2026-05-22` [58 倍 PE 在赌什么](Marvell/《看懂迈威尔》/04-风险与估值-58倍PE在赌什么.md) — 深度系列
+
+- `2026-05-16` [Marvell Technology (MRVL) 投资研究报告](Marvell/Marvell-research-20260516.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>众安在线</b> · 8 份 · 最近 2026-12-02</summary>
 
 - `2026-12-02` [众安在线（06060.HK）研究报告](众安在线/众安在线-research-20261202.md) — 研究
@@ -1742,27 +1764,6 @@
 - `2026-07-20` [Keyence（6861.T）风险与管理层评估 — 李录视角](Keyence/04-风险管理层评估-李录视角.md) — 组织管理
 - `2026-07-20` [Keyence（6861.T）财务估值分析 — 巴菲特视角](Keyence/02-财务估值分析-巴菲特视角.md) — 估值仓位
 - `2026-07-20` [Keyence（6861.T）买入前 Checklist](Keyence/Keyence-checklist-20260720.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Marvell</b> · 7 份 · 最近 2026-11-28</summary>
-
-- `2026-11-28` [Marvell Technology（MRVL）研究报告](Marvell/Marvell-research-20261128.md) — 研究
-
-*《看懂迈威尔》*
-
-- `2026-07-13` [数据中心"管道工"的四块业务](Marvell/《看懂迈威尔》/02-商业模式-数据中心管道工的四块业务.md) — 深度系列
-
-- `2026-06-24` [迈威尔科技（NASDAQ: MRVL）投资研究报告](Marvell/Marvell-investment-research-20260624.md) — 研究
-
-*《看懂迈威尔》*
-
-- `2026-05-22` [迈威尔——定制芯片赛道的关键玩家](Marvell/《看懂迈威尔》/01-开篇-定制芯片赛道的关键玩家.md) — 深度系列
-- `2026-05-22` [定制芯片的黄金时代与博通之战](Marvell/《看懂迈威尔》/03-AI机遇-定制芯片的黄金时代与博通之战.md) — 深度系列
-- `2026-05-22` [58 倍 PE 在赌什么](Marvell/《看懂迈威尔》/04-风险与估值-58倍PE在赌什么.md) — 深度系列
-
-- `2026-05-16` [Marvell Technology (MRVL) 投资研究报告](Marvell/Marvell-research-20260516.md) — 研究
 
 </details>
 

@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2327 份报告（含底稿）· 236 家公司 · 41 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-09。
+> 📊 全部 2328 份报告（含底稿）· 236 家公司 · 41 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-09。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,7 +676,7 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2327 份报告 · 236 家公司 · 41 个专题 · 更新至 2026-12-09
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2328 份报告 · 236 家公司 · 41 个专题 · 更新至 2026-12-09
 
 最近更新：
 
@@ -685,9 +685,9 @@ bash scripts/install-git-hooks.sh
 | 2026-12-09 | [英伟达（NASDAQ NVDA）投资研究｜复任之后，先等财务披露](reports/英伟达/英伟达-research-20261209.md) | 英伟达 |
 | 2026-12-09 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
 | 2026-12-09 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261209.md) | daily-monitor |
+| 2026-12-09 | [Marvell Technology（NASDAQ: MRVL）投资研究](reports/Marvell/Marvell-research-20261209.md) | Marvell |
 | 2026-12-08 | [东山精密（002384.SZ）研究报告](reports/东山精密/东山精密-research-20261208.md) | 东山精密 |
 | 2026-12-07 | [康方生物（09926.HK）投资研究报告](reports/康方生物/康方生物-research-20261207.md) | 康方生物 |
-| 2026-12-07 | [亚马逊（AMZN）研究报告](reports/亚马逊/亚马逊-research-20261207.md) | 亚马逊 |
 
 <!-- REPORTS-INDEX:END -->
 
