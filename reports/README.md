@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2328 份报告** · **236 家公司** · **41 个专题** · 最近更新 2026-12-09
+**2330 份报告** · **236 家公司** · **41 个专题** · 最近更新 2026-12-09
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -17,7 +17,9 @@
 | 2026-12-09 | [英伟达（NASDAQ NVDA）投资研究｜复任之后，先等财务披露](英伟达/英伟达-research-20261209.md) | 英伟达 | 研究 |
 | 2026-12-09 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-09 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261209.md) | daily-monitor | 研究 |
+| 2026-12-09 | [Veeva Systems（NYSE: VEEV）投资研究｜CRM 选型落定，迁移与价格仍待验证](Veeva/Veeva-research-20261209.md) | Veeva | 研究 |
 | 2026-12-09 | [Marvell Technology（NASDAQ: MRVL）投资研究](Marvell/Marvell-research-20261209.md) | Marvell | 研究 |
+| 2026-12-09 | [Guidewire（NYSE: GWRE）投资研究｜迁云兑现，收购回报待证](Guidewire/Guidewire-research-20261209.md) | Guidewire | 研究 |
 | 2026-12-08 | [东山精密（002384.SZ）研究报告](东山精密/东山精密-research-20261208.md) | 东山精密 | 研究 |
 | 2026-12-08 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261208.md) | daily-monitor | 研究 |
 | 2026-12-07 | [康方生物（09926.HK）投资研究报告](康方生物/康方生物-research-20261207.md) | 康方生物 | 研究 |
@@ -52,8 +54,6 @@
 | 2026-12-04 | [晶泰科技（2228.HK）投资决策](晶泰科技/晶泰科技-decision-20261204.md) | 晶泰科技 | 研究 |
 | 2026-12-04 | [春秋电子（603890.SH）投资决策](春秋电子/春秋电子-decision-20261204.md) | 春秋电子 | 研究 |
 | 2026-12-04 | [天齐锂业投资决策与行动清单](天齐锂业/天齐锂业-decision-20261204.md) | 天齐锂业 | 研究 |
-| 2026-12-04 | [天和磁材（603072）投资决策](天和磁材/天和磁材-decision-20261204.md) | 天和磁材 | 研究 |
-| 2026-12-04 | [兴发集团（600141.SH）投资决策报告](兴发集团/兴发集团-decision-20261204.md) | 兴发集团 | 研究 |
 
 ---
 
@@ -2439,6 +2439,14 @@
 </details>
 
 <details markdown="1">
+<summary><b>Guidewire</b> · 2 份 · 最近 2026-12-09</summary>
+
+- `2026-12-09` [Guidewire（NYSE: GWRE）投资研究｜迁云兑现，收购回报待证](Guidewire/Guidewire-research-20261209.md) — 研究
+- `2026-11-29` [Guidewire（NYSE: GWRE）研究报告](Guidewire/Guidewire-research-20261129.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>IBKR</b> · 2 份 · 最近 2026-11-28</summary>
 
 - `2026-11-28` [盈透证券（IBKR）研究报告](IBKR/IBKR-research-20261128.md) — 研究
@@ -2515,6 +2523,14 @@
 
 - `2026-11-30` [ServiceNow（NOW）研究报告](ServiceNow/ServiceNow-research-20261130.md) — 研究
 - `2026-07-29` [ServiceNow（NYSE: NOW）投资研究](ServiceNow/ServiceNow-research-20260729.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Veeva</b> · 2 份 · 最近 2026-12-09</summary>
+
+- `2026-12-09` [Veeva Systems（NYSE: VEEV）投资研究｜CRM 选型落定，迁移与价格仍待验证](Veeva/Veeva-research-20261209.md) — 研究
+- `2026-11-30` [Veeva Systems（VEEV）投资研究：一门好生意，一个不便宜的价格](Veeva/Veeva-research-20261130.md) — 研究
 
 </details>
 
@@ -2943,13 +2959,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>Guidewire</b> · 1 份 · 最近 2026-11-29</summary>
-
-- `2026-11-29` [Guidewire（NYSE: GWRE）研究报告](Guidewire/Guidewire-research-20261129.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>Intuit</b> · 1 份 · 最近 2026-12-06</summary>
 
 - `2026-12-06` [Intuit（INTU）研究报告](Intuit/Intuit-research-20261206.md) — 研究
@@ -3009,13 +3018,6 @@
 <summary><b>Tyler Technologies</b> · 1 份 · 最近 2026-11-30</summary>
 
 - `2026-11-30` [Tyler Technologies（NYSE: TYL）研究报告](Tyler%20Technologies/Tyler%20Technologies-research-20261130.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Veeva</b> · 1 份 · 最近 2026-11-30</summary>
-
-- `2026-11-30` [Veeva Systems（VEEV）投资研究：一门好生意，一个不便宜的价格](Veeva/Veeva-research-20261130.md) — 研究
 
 </details>
 
