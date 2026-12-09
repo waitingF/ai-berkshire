@@ -44,11 +44,13 @@
     });
     const empty = section.querySelector("[data-library-empty]");
     const count = section.querySelector("[data-library-count]");
+    const recent = section.querySelector(".library-recent");
     let openGroup;
     let folderStates;
 
     return terms => {
       const searching = terms.length > 0;
+      if (recent) recent.hidden = searching;
       if (searching && !folderStates) {
         openGroup = groups.find(group => group.node.open);
         folderStates = folders.map(folder => folder.open);

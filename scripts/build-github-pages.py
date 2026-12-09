@@ -588,6 +588,7 @@ def render_library_columns(
     entries = json.loads(index_path.read_text(encoding="utf-8"))["reports"] if index_path.is_file() else []
     href_by_path = {Path("reports") / source: target for source, target in report_links}
     groups: dict[str, dict[str, list[str]]] = {bucket: {} for bucket in HOME_GROUP_ORDER}
+    recent_reports: dict[str, list[tuple[str, Path, str]]] = defaultdict(list)
     keywords: dict[tuple[str, str], set[str]] = {}
     directory_roots: dict[tuple[str, str], set[Path]] = defaultdict(set)
     loose_files: dict[tuple[str, str], list[tuple[str, Path, str]]] = defaultdict(list)
@@ -618,6 +619,8 @@ def render_library_columns(
         dates = groups[bucket].setdefault(name, [])
         if entry["type"] != "底稿":
             dates.append(entry["date"])
+            if entry["date"] and entry["type"] not in {"公众号", "导读"}:
+                recent_reports[bucket].append((entry["date"], href, entry["title"]))
 
     columns = []
     for bucket, column_id, unit in (("公司", "company", "家"), ("专题", "topic", "个")):
@@ -637,16 +640,36 @@ def render_library_columns(
             )
             for position, name in enumerate(ordered_names)
         ]
+        recent_html = render_library_recent(column_id, recent_reports[bucket])
         empty = " hidden" if group_html else ""
         columns.append(f"""      <section class="library-column" id="library-{column_id}" data-library-column data-unit="{unit}" aria-labelledby="library-{column_id}-title">
         <div class="library-column-heading">
           <h2 id="library-{column_id}-title">按{bucket}</h2>
           <span class="library-count" data-library-count>{len(group_html)} {unit}</span>
         </div>
+{recent_html}
 {chr(10).join(group_html)}
         <p class="library-empty" data-library-empty{empty}>暂无匹配的{bucket}、目录或文件。</p>
       </section>""")
     return "\n".join(columns)
+
+
+def render_library_recent(column_id: str, reports: list[tuple[str, Path, str]]) -> str:
+    if not reports:
+        return ""
+    rows = []
+    for date, href, title in sorted(reports, reverse=True)[:5]:
+        date_label = html.escape(date)
+        rows.append(
+            f'            <li><a href="{encoded_href(href)}">{html.escape(title)}</a>'
+            f'<time datetime="{date_label}">{date_label}</time></li>'
+        )
+    return f"""        <section class="library-recent" aria-labelledby="library-{column_id}-recent-title">
+          <h3 id="library-{column_id}-recent-title">最近研究</h3>
+          <ul>
+{chr(10).join(rows)}
+          </ul>
+        </section>"""
 
 
 def render_library_files(

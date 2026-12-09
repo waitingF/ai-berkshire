@@ -237,10 +237,10 @@ class BuildGitHubPagesTest(unittest.TestCase):
                 "腾讯行情快照。\n",
                 encoding="utf-8",
             )
-            def index_entry(path, title, bucket, group, report_type="研究"):
+            def index_entry(path, title, bucket, group, report_type="研究", date="2026-09-19"):
                 return {
                     "path": f"reports/{path}", "title": title, "bucket": bucket,
-                    "group": group, "type": report_type, "date": "2026-09-19",
+                    "group": group, "type": report_type, "date": date,
                 }
 
             indexed_reports = [
@@ -250,16 +250,22 @@ class BuildGitHubPagesTest(unittest.TestCase):
                 index_entry("专题报告.md", "专题报告", "专题", "综合与横评"),
                 index_entry("专题历史目录/底稿/初版.md", "专题初版底稿", "专题", "测试专题1", "底稿"),
                 index_entry("独立核查/审计/核验.md", "独立核查底稿", "专题", "独立核查", "底稿"),
-                index_entry("重点标的看板.md", "重点标的看板", "专题", "综合与横评"),
+                index_entry("重点标的看板.md", "重点标的看板", "专题", "综合与横评", date="2026-09-25"),
                 index_entry("daily-monitor/daily-monitor-latest.md", "监控数据", "公司", "daily-monitor"),
+                index_entry("腾讯/旧公司报告.md", "旧公司报告", "公司", "腾讯", date="2026-09-10"),
+                index_entry("腾讯/公众号文章.md", "公众号文章", "公司", "腾讯", "公众号", date="2026-09-24"),
+                index_entry("旧专题报告.md", "旧专题报告", "专题", "综合与横评", date="2026-09-10"),
             ]
+            for path in ("腾讯/旧公司报告.md", "腾讯/公众号文章.md", "旧专题报告.md"):
+                (reports_dir / path).write_text(f"# {Path(path).stem}\n", encoding="utf-8")
             for bucket in ("公司", "专题"):
                 for number in range(1, 5):
                     group = f"测试{bucket}{number}"
                     path = Path(group) / "研究.md"
                     (reports_dir / path.parent).mkdir()
                     (reports_dir / path).write_text(f"# {group}研究\n", encoding="utf-8")
-                    indexed_reports.append(index_entry(path.as_posix(), f"{group}研究", bucket, group))
+                    date = "2026-09-20" if number == 1 else "2026-09-19"
+                    indexed_reports.append(index_entry(path.as_posix(), f"{group}研究", bucket, group, date=date))
             (reports_dir / "index.json").write_text(json.dumps({"reports": indexed_reports}), encoding="utf-8")
 
             builder.build_site(reports_dir, output_dir)
@@ -330,6 +336,18 @@ class BuildGitHubPagesTest(unittest.TestCase):
             self.assertTrue(all(" hidden" not in line for line in group_tags))
             self.assertNotIn("查看全部公司", index_html)
             self.assertNotIn("查看全部专题", index_html)
+            for column, bucket, excluded in (
+                ("company", "公司", ("旧公司报告", "公众号文章", "腾讯内部底稿", "监控数据", "测试专题1研究")),
+                ("topic", "专题", ("旧专题报告", "重点标的看板", "专题初版底稿", "测试公司1研究")),
+            ):
+                recent = index_html.split(f'<h3 id="library-{column}-recent-title">最近研究</h3>', 1)[1]
+                recent = recent.split("</section>", 1)[0]
+                self.assertEqual(recent.count("<li>"), 5)
+                expected_href = builder.encoded_href(Path(f"reports/测试{bucket}1/研究.html"))
+                self.assertIn(f'href="{expected_href}">测试{bucket}1研究</a>', recent)
+                self.assertLess(recent.index('datetime="2026-09-20"'), recent.index('datetime="2026-09-19"'))
+                for label in excluded:
+                    self.assertNotIn(label, recent)
             self.assertNotIn("原有目录", index_html)
             self.assertNotIn("打开本级目录", index_html)
             self.assertNotIn("更多报告", index_html)
@@ -434,6 +452,7 @@ class BuildGitHubPagesTest(unittest.TestCase):
             self.assertNotIn("reports/daily-monitor/daily-monitor-latest.html", home_html)
             self.assertIn('href="archive.html"', home_html)
             self.assertIn("暂无匹配的公司、目录或文件", home_html)
+            self.assertNotIn("最近研究", home_html)
 
 
 if __name__ == "__main__":
