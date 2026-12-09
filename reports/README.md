@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2330 份报告** · **236 家公司** · **41 个专题** · 最近更新 2026-12-09
+**2338 份报告** · **239 家公司** · **42 个专题** · 最近更新 2026-12-09
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,12 +14,20 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-09 | [高速光互联行业漏斗研究报告](高速光互联/高速光互联-funnel-20261209.md) | 高速光互联 | 筛选 |
+| 2026-12-09 | [金盘科技（688676）研究报告](金盘科技/金盘科技-research-20261209.md) | 金盘科技 | 研究 |
 | 2026-12-09 | [英伟达（NASDAQ NVDA）投资研究｜复任之后，先等财务披露](英伟达/英伟达-research-20261209.md) | 英伟达 | 研究 |
+| 2026-12-09 | [nVent Electric（NYSE:NVT）研究报告](nVent/nVent-research-20261209.md) | nVent | 研究 |
 | 2026-12-09 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-09 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261209.md) | daily-monitor | 研究 |
+| 2026-12-09 | [维谛技术（NYSE: VRT）研究报告](Vertiv/Vertiv-research-20261209.md) | Vertiv | 研究 |
 | 2026-12-09 | [Veeva Systems（NYSE: VEEV）投资研究｜CRM 选型落定，迁移与价格仍待验证](Veeva/Veeva-research-20261209.md) | Veeva | 研究 |
 | 2026-12-09 | [Marvell Technology（NASDAQ: MRVL）投资研究](Marvell/Marvell-research-20261209.md) | Marvell | 研究 |
 | 2026-12-09 | [Guidewire（NYSE: GWRE）投资研究｜迁云兑现，收购回报待证](Guidewire/Guidewire-research-20261209.md) | Guidewire | 研究 |
+| 2026-12-09 | [伊顿（NYSE: ETN）研究报告](Eaton/Eaton-research-20261209.md) | Eaton | 研究 |
+| 2026-12-09 | [数据中心供配电行业漏斗筛选报告](AI产业研究/数据中心供配电-funnel-20261209.md) | AI产业研究 | 筛选 |
+| 2026-12-09 | [全球 AI 行业演进与下一投资热点研究报告](AI产业研究/全球AI行业演进与下一投资热点-industry-20261209.md) | AI产业研究 | 研究 |
+| 2026-12-09 | [企业工作流与代理治理研究报告](AI产业研究/企业工作流与代理治理-funnel-20261209.md) | AI产业研究 | 筛选 |
 | 2026-12-08 | [东山精密（002384.SZ）研究报告](东山精密/东山精密-research-20261208.md) | 东山精密 | 研究 |
 | 2026-12-08 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261208.md) | daily-monitor | 研究 |
 | 2026-12-07 | [康方生物（09926.HK）投资研究报告](康方生物/康方生物-research-20261207.md) | 康方生物 | 研究 |
@@ -46,14 +54,6 @@
 | 2026-12-05 | [国电电力投资决策](guodian-power/国电电力-decision-20261205.md) | 国电电力 | 研究 |
 | 2026-12-04 | [钧达股份（002865.SZ）投资决策](钧达股份/钧达股份-decision-20261204.md) | 钧达股份 | 研究 |
 | 2026-12-04 | [赛力斯（601127.SH）投资决策](赛力斯/赛力斯-decision-20261204.md) | 赛力斯 | 研究 |
-| 2026-12-04 | [璞泰来（603659.SH）投资决策](璞泰来/璞泰来-decision-20261204.md) | 璞泰来 | 研究 |
-| 2026-12-04 | [洋河股份（002304.SZ）投资决策](洋河股份/洋河股份-decision-20261204.md) | 洋河股份 | 研究 |
-| 2026-12-04 | [泸州老窖（000568.SZ）投资决策](泸州老窖/泸州老窖-decision-20261204.md) | 泸州老窖 | 研究 |
-| 2026-12-04 | [标的跟踪表](标的跟踪表.md) | 综合与横评 | 研究 |
-| 2026-12-04 | [晶科科技（601778）投资决策](晶科科技/晶科科技-decision-20261204.md) | 晶科科技 | 研究 |
-| 2026-12-04 | [晶泰科技（2228.HK）投资决策](晶泰科技/晶泰科技-decision-20261204.md) | 晶泰科技 | 研究 |
-| 2026-12-04 | [春秋电子（603890.SH）投资决策](春秋电子/春秋电子-decision-20261204.md) | 春秋电子 | 研究 |
-| 2026-12-04 | [天齐锂业投资决策与行动清单](天齐锂业/天齐锂业-decision-20261204.md) | 天齐锂业 | 研究 |
 
 ---
 
@@ -2292,6 +2292,15 @@
 </details>
 
 <details markdown="1">
+<summary><b>nVent</b> · 3 份 · 最近 2026-12-09</summary>
+
+- `2026-12-09` [nVent Electric（NYSE:NVT）研究报告](nVent/nVent-research-20261209.md) — 研究
+- `2026-11-07` [nVent Electric（NVT）研究报告](nVent/nVent-research-20261107.md) — 研究
+- `2026-08-29` [nVent Electric（NYSE: NVT）研究报告](nVent/nVent-research-20260829.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>中国广核</b> · 3 份 · 最近 2026-11-25</summary>
 
 - `2026-11-25` [中国广核（003816.SZ / 01816.HK）研究报告](中国广核/中国广核-research-20261125.md) — 研究
@@ -2539,14 +2548,6 @@
 
 - `2026-11-30` [硕腾 Zoetis（NYSE: ZTS）投资研究（精简版）](Zoetis/Zoetis-research-20261130.md) — 研究
 - `2026-08-17` [硕腾 Zoetis（NYSE: ZTS）投资研究报告](Zoetis/Zoetis-investment-research-20260817.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>nVent</b> · 2 份 · 最近 2026-11-07</summary>
-
-- `2026-11-07` [nVent Electric（NVT）研究报告](nVent/nVent-research-20261107.md) — 研究
-- `2026-08-29` [nVent Electric（NYSE: NVT）研究报告](nVent/nVent-research-20260829.md) — 研究
 
 </details>
 
@@ -2938,6 +2939,13 @@
 </details>
 
 <details markdown="1">
+<summary><b>Eaton</b> · 1 份 · 最近 2026-12-09</summary>
+
+- `2026-12-09` [伊顿（NYSE: ETN）研究报告](Eaton/Eaton-research-20261209.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Equifax</b> · 1 份 · 最近 2026-11-29</summary>
 
 - `2026-11-29` [Equifax（EFX）研究报告](Equifax/Equifax-research-20261129.md) — 研究
@@ -3018,6 +3026,13 @@
 <summary><b>Tyler Technologies</b> · 1 份 · 最近 2026-11-30</summary>
 
 - `2026-11-30` [Tyler Technologies（NYSE: TYL）研究报告](Tyler%20Technologies/Tyler%20Technologies-research-20261130.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Vertiv</b> · 1 份 · 最近 2026-12-09</summary>
+
+- `2026-12-09` [维谛技术（NYSE: VRT）研究报告](Vertiv/Vertiv-research-20261209.md) — 研究
 
 </details>
 
@@ -3323,6 +3338,13 @@
 </details>
 
 <details markdown="1">
+<summary><b>金盘科技</b> · 1 份 · 最近 2026-12-09</summary>
+
+- `2026-12-09` [金盘科技（688676）研究报告](金盘科技/金盘科技-research-20261209.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>飞利浦</b> · 1 份 · 最近 2026-11-30</summary>
 
 - `2026-11-30` [飞利浦（NYSE: PHG）研究报告](飞利浦/飞利浦-research-20261130.md) — 研究
@@ -3440,8 +3462,11 @@
 </details>
 
 <details markdown="1">
-<summary><b>AI产业研究</b> · 50 份 · 最近 2026-11-17</summary>
+<summary><b>AI产业研究</b> · 53 份 · 最近 2026-12-09</summary>
 
+- `2026-12-09` [数据中心供配电行业漏斗筛选报告](AI产业研究/数据中心供配电-funnel-20261209.md) — 筛选
+- `2026-12-09` [全球 AI 行业演进与下一投资热点研究报告](AI产业研究/全球AI行业演进与下一投资热点-industry-20261209.md) — 研究
+- `2026-12-09` [企业工作流与代理治理研究报告](AI产业研究/企业工作流与代理治理-funnel-20261209.md) — 筛选
 - `2026-11-17` [中美 AI 创业并购与创业选址：高价收购买的是什么，技术创始人应该去哪里？](AI产业研究/中美AI创业并购与创业选址研究-20261117.md) — 研究
 - `2026-11-16` [Qwen4 系列深度研究：Max 的能力、价格、速度与三年竞争力](AI产业研究/Qwen4系列研究报告-20261116.md) — 横评对比
 - `2026-09-26` [AI便宜一千倍后，最贵的是电表、入口和签字的人](AI产业研究/公众号-智能不再稀缺后什么稀缺-20260926.md) — 公众号
@@ -3870,6 +3895,13 @@
 <summary><b>银行股</b> · 1 份 · 最近 2026-05-05</summary>
 
 - `2026-05-05` [中国银行股投资研究报告](银行股/银行股投资研究-20260505.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>高速光互联</b> · 1 份 · 最近 2026-12-09</summary>
+
+- `2026-12-09` [高速光互联行业漏斗研究报告](高速光互联/高速光互联-funnel-20261209.md) — 筛选
 
 </details>
 
