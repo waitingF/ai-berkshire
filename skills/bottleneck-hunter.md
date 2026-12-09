@@ -469,8 +469,13 @@ B级瓶颈（有压力）：
    - 每日扫描：`reports/bottleneck-map/daily/{YYYY-MM-DD}-{am/pm}.md`
    - 瓶颈总地图：`reports/bottleneck-map/master-map.md`
    - 观察名单：`reports/bottleneck-map/watchlist.md`
+   - 按独立专题交付的产业链深研：`reports/{专题目录}/{专题名}-bottleneck-{YYYYMMDD}.md`，优先复用同一专题的现有目录。
 2. **语言**：中文
 3. **风格**：直接、犀利、不说废话
 4. **数据**：所有数据标注来源；估计值标"估计"
 5. **不预设立场**：先摆数据 → 推逻辑 → 出结论
 6. **正反两面**：每个核心判断附反面论据
+
+### 独立专题定稿后
+
+独立专题成品通过核验后，在仓库根目录执行 `python3 tools/reports_index.py --index-topic-report "<成品报告路径>"`，确认报告归入「专题」。`reports/bottleneck-map/` 里的扫描、总图与观察名单继续按筛选池流程维护。

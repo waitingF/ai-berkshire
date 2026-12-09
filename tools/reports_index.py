@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""扫描 reports/ 中已纳入 Git 的报告，生成研究索引。
+"""扫描 Git 暂存区中的报告，生成研究索引。
 
 产出两份文件：
   reports/index.json  —— 机器可读清单，供脚本/网页消费
@@ -10,15 +10,20 @@
 新报告需先 git add；未跟踪、被忽略或仅 intent-to-add 的文件不进入公开索引。
 
 用法：
-  python3 tools/reports_index.py            # 生成索引
+  python3 tools/reports_index.py            # 手动生成索引
   python3 tools/reports_index.py --check     # 只检查是否需要更新（CI 用，不写盘）
+  python3 tools/reports_index.py --index-topic-report REPORT.md [...]  # 专题技能的后置动作
+  python3 tools/reports_index.py --index-company-report REPORT.md [...]  # 公司技能的后置动作
 """
+import argparse
 import json
 import os
 import re
 import subprocess
 import sys
 from collections import defaultdict, OrderedDict
+from contextlib import contextmanager
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORTS = os.path.join(ROOT, "reports")
@@ -41,16 +46,11 @@ TYPE_RULES = [
 ]
 
 
-def load_config():
-    with open(CONFIG, encoding="utf-8") as f:
-        return json.load(f)
-
-
-def git_report_paths():
-    """Git 暂存区里的路径；不把尚未加入提交的本地稿件发布到索引。"""
+def git_index_entries():
+    """读取暂存路径和对象，排除 intent-to-add 与非普通文件。"""
     try:
         raw = subprocess.check_output(
-            ["git", "ls-files", "--cached", "-z", "--", "reports/"],
+            ["git", "ls-files", "--stage", "-z", "--", "README.md", "reports/"],
             cwd=ROOT, stderr=subprocess.DEVNULL)
         # git add -N 会出现在 ls-files 中，但实际内容不会进入下一次提交。
         intent = subprocess.check_output(
@@ -58,8 +58,44 @@ def git_report_paths():
             cwd=ROOT, stderr=subprocess.DEVNULL)
     except (OSError, subprocess.CalledProcessError) as exc:
         raise RuntimeError("无法读取 Git 暂存区，已停止生成，避免发布未提交的本地文件") from exc
-    paths = {os.fsdecode(p) for p in raw.split(b"\0") if p}
-    return paths - {os.fsdecode(p) for p in intent.split(b"\0") if p}
+    intent_paths = set(intent.split(b"\0"))
+    entries = {}
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        header, path = record.split(b"\t", 1)
+        mode, oid, stage = header.split()
+        if stage != b"0":
+            raise RuntimeError(f"索引生成需要先解决 Git 冲突：{os.fsdecode(path)}")
+        if path not in intent_paths and mode in {b"100644", b"100755"}:
+            entries[os.fsdecode(path)] = oid
+    return entries
+
+
+@contextmanager
+def read_git_blobs(entries):
+    """批量读取暂存内容，避免把未暂存的报告标题写入提交。"""
+    with subprocess.Popen(["git", "cat-file", "--batch"], cwd=ROOT,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as process:
+        def read(path):
+            oid = entries.get(path)
+            if oid is None:
+                return None
+            process.stdin.write(oid + b"\n")
+            process.stdin.flush()
+            header = process.stdout.readline().split()
+            if len(header) != 3 or header[1] != b"blob":
+                raise RuntimeError(f"无法读取暂存内容：{path}")
+            size = int(header[2])
+            data = process.stdout.read(size)
+            if len(data) != size or process.stdout.read(1) != b"\n":
+                raise RuntimeError(f"暂存内容不完整：{path}")
+            return data
+
+        try:
+            yield read
+        finally:
+            process.stdin.close()
 
 
 def git_dates():
@@ -94,17 +130,6 @@ def parse_front_matter(lines):
             k, v = line.split(":", 1)
             meta[k.strip().lower()] = v.strip().strip("\"'")
     return {}, 0
-
-
-def read_head(path, n=40):
-    try:
-        with open(path, encoding="utf-8", errors="replace") as f:
-            return [next(f).rstrip("\n") for _ in range(n)]
-    except StopIteration:
-        with open(path, encoding="utf-8", errors="replace") as f:
-            return f.read().splitlines()
-    except Exception:
-        return []
 
 
 def guess_type(name, relpath):
@@ -167,62 +192,110 @@ def bucket_of(top, cfg):
     return "公司", top
 
 
-def collect(cfg, gitmap):
+def report_type(cfg, relr, meta):
+    if meta.get("type"):
+        return meta["type"]
+    return "底稿" if is_draft(relr, cfg) else guess_type(relr.rsplit("/", 1)[-1], relr)
+
+
+def prepare_research_reports(cfg, inputs, target):
+    """根据技能给出的成品路径登记归属，只暂存明确指定的源文件。"""
+    repo_dir = Path(ROOT).resolve()
+    reports_dir = repo_dir / "reports"
+    registered_companies = set(cfg.get("companies", [])) | set(cfg["aliases"].values())
+    paths = []
+    added_groups = set()
+    config_key = "themes" if target == "专题" else "companies"
+    for supplied in inputs:
+        requested = Path(repo_dir, supplied)
+        path = requested.resolve()
+        try:
+            relr = path.relative_to(reports_dir)
+        except ValueError as exc:
+            raise RuntimeError(f"研究报告应位于 reports/ 下：{supplied}") from exc
+        if requested.is_symlink() or not path.is_file() or relr.suffix != ".md" or relr.name in cfg["skip_files"]:
+            raise RuntimeError(f"需要可索引的 Markdown 成品报告：{supplied}")
+        if any(part in cfg["skip_dirs"] for part in relr.parts[:-1]):
+            raise RuntimeError(f"报告目录未纳入研究索引：{relr}")
+        head = path.read_text(encoding="utf-8").splitlines()[:40]
+        meta, _ = parse_front_matter(head)
+        if report_type(cfg, relr.as_posix(), meta) == "底稿":
+            raise RuntimeError(f"请传入研究成品报告：{relr}")
+        if len(relr.parts) == 1:
+            if target == "公司":
+                raise RuntimeError(f"公司报告应保存到 reports/ 下的公司目录：{relr}")
+        else:
+            top = relr.parts[0]
+            bucket, group = bucket_of(top, cfg)
+            new_topic = target == "专题" and bucket == "公司" and group not in registered_companies
+            if bucket != target and not new_topic:
+                raise RuntimeError(f"目录已有{bucket}归类，请为{target}报告使用对应目录：{top}")
+            if group not in cfg.get(config_key, []):
+                added_groups.add(group)
+        paths.append(path.relative_to(repo_dir).as_posix())
+
+    ignored = subprocess.run(["git", "check-ignore", "-z", "--stdin"], cwd=ROOT,
+                             input=b"\0".join(os.fsencode(path) for path in paths) + b"\0",
+                             stdout=subprocess.PIPE, check=False)
+    if ignored.returncode == 0:
+        ignored_paths = "、".join(os.fsdecode(path) for path in ignored.stdout.split(b"\0") if path)
+        raise RuntimeError(f"这些报告已被 Git 忽略：{ignored_paths}")
+    if ignored.returncode != 1:
+        ignored.check_returncode()
+    subprocess.run(["git", "--literal-pathspecs", "add", "--", *paths], cwd=ROOT, check=True)
+    cfg.setdefault(config_key, []).extend(sorted(added_groups))
+    return paths, sorted(added_groups)
+
+
+def collect(cfg, gitmap, staged_paths, read_blob):
     items = []
     unknown_dirs = set()
-    tracked = git_report_paths()
-    excluded = []
     known = (set(cfg["themes"]) | set(cfg["masters"]) | set(cfg["screens"])
              | set(cfg["other"]) | set(cfg.get("companies", [])))
-    for dirpath, dirnames, filenames in os.walk(REPORTS):
-        dirnames[:] = [d for d in dirnames if d not in cfg["skip_dirs"]]
-        for fn in filenames:
-            if not fn.endswith(".md") or fn in cfg["skip_files"]:
-                continue
-            full = os.path.join(dirpath, fn)
-            rel = os.path.relpath(full, ROOT).replace(os.sep, "/")
-            if rel not in tracked:
-                excluded.append(rel)
-                continue
-            relr = os.path.relpath(full, REPORTS).replace(os.sep, "/")
-            parts = relr.split("/")
-            top = parts[0] if len(parts) > 1 else ""
-            head = read_head(full)
-            meta, _ = parse_front_matter(head)
-            title = meta.get("title", "")
-            if not title:
-                for line in head:
-                    m = H1.match(line)
-                    if m:
-                        title = m.group(1)
-                        break
-            if not title:
-                title = re.sub(r"-?\d{8}$", "", fn[:-3])
-            title = re.sub(r"[*`]", "", title).strip()
+    for rel in staged_paths:
+        if not rel.startswith("reports/") or not rel.endswith(".md"):
+            continue
+        relr = rel.removeprefix("reports/")
+        parts = relr.split("/")
+        fn = parts[-1]
+        if fn in cfg["skip_files"] or any(part in cfg["skip_dirs"] for part in parts[:-1]):
+            continue
+        top = parts[0] if len(parts) > 1 else ""
+        head = read_blob(rel).decode("utf-8", errors="replace").splitlines()[:40]
+        meta, _ = parse_front_matter(head)
+        title = meta.get("title", "")
+        if not title:
+            for line in head:
+                m = H1.match(line)
+                if m:
+                    title = m.group(1)
+                    break
+        if not title:
+            title = re.sub(r"-?\d{8}$", "", fn[:-3])
+        title = re.sub(r"[*`]", "", title).strip()
 
-            if top:
-                bucket, group = bucket_of(top, cfg)
-                if bucket == "公司" and top not in known and top not in cfg["aliases"]:
-                    unknown_dirs.add(top)
-            else:
-                bucket, group = "专题", "综合与横评"
+        if top:
+            bucket, group = bucket_of(top, cfg)
+            if bucket == "公司" and top not in known and top not in cfg["aliases"]:
+                unknown_dirs.add(top)
+        else:
+            bucket, group = "专题", "综合与横评"
 
-            date, dsrc = guess_date(meta, fn, parts[-2] if len(parts) > 1 else "", head, gitmap, rel)
-            series = parts[1] if len(parts) > 2 else ""
-            rtype = meta.get("type") or ("底稿" if is_draft(relr, cfg) else guess_type(fn, relr))
-            items.append(OrderedDict([
-                ("title", title),
-                ("path", rel),
-                ("bucket", bucket),
-                ("group", group),
-                ("series", series),
-                ("type", rtype),
-                ("date", date),
-                ("date_source", dsrc),
-                ("ticker", cfg["tickers"].get(group, "")),
-            ]))
+        date, dsrc = guess_date(meta, fn, parts[-2] if len(parts) > 1 else "", head, gitmap, rel)
+        series = parts[1] if len(parts) > 2 else ""
+        items.append(OrderedDict([
+            ("title", title),
+            ("path", rel),
+            ("bucket", bucket),
+            ("group", group),
+            ("series", series),
+            ("type", report_type(cfg, relr, meta)),
+            ("date", date),
+            ("date_source", dsrc),
+            ("ticker", cfg["tickers"].get(group, "")),
+        ]))
     items.sort(key=lambda x: (x["date"], x["path"]), reverse=True)
-    return items, sorted(unknown_dirs), sorted(excluded)
+    return items, sorted(unknown_dirs)
 
 
 def display_name(name):
@@ -431,14 +504,58 @@ def update_root_readme(items):
     return old, new
 
 
-def main():
-    check = "--check" in sys.argv
-    cfg = load_config()
+@contextmanager
+def index_write_lock():
+    """同一工作树中的研究 Agent 串行更新配置和索引。"""
     try:
-        items, unknown, excluded = collect(cfg, git_dates())
-    except RuntimeError as exc:
+        git_dir = subprocess.check_output(
+            ["git", "rev-parse", "--absolute-git-dir"], cwd=ROOT, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise RuntimeError("无法读取 Git 暂存区，已停止生成，避免发布未提交的本地文件") from exc
+    with Path(os.fsdecode(git_dir).rstrip("\n"), "ai-berkshire-reports-index.lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        yield
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--index-topic-report", nargs="+", metavar="REPORT")
+    mode.add_argument("--index-company-report", nargs="+", metavar="REPORT")
+    args = parser.parse_args()
+    try:
+        if args.check:
+            return update_index(args)
+        with index_write_lock():
+            return update_index(args)
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
         print(str(exc), file=sys.stderr)
         return 1
+
+
+def update_index(args):
+    added_groups = []
+    target = "专题" if args.index_topic_report else "公司"
+    requested = args.index_topic_report or args.index_company_report
+    config_text = Path(CONFIG).read_text(encoding="utf-8")
+    cfg = json.loads(config_text)
+    selected = []
+    if requested:
+        selected, added_groups = prepare_research_reports(cfg, requested, target)
+    entries = git_index_entries()
+    with read_git_blobs(entries) as read_blob:
+        items, unknown = collect(cfg, git_dates(), entries, read_blob)
+    indexed = {item["path"] for item in published(items) if item["bucket"] == target}
+    missing = sorted(set(selected) - indexed)
+    if missing:
+        raise RuntimeError("指定报告没有进入对应索引：" + "、".join(missing))
 
     index_path = os.path.join(REPORTS, "index.json")
     readme_path = os.path.join(REPORTS, "README.md")
@@ -449,7 +566,7 @@ def main():
     readme = render(items, cfg)
     root_old, root_new = update_root_readme(items)
 
-    if check:
+    if args.check:
         stale = []
         pairs = [(index_path, payload), (readme_path, readme)]
         if root_old is not None:
@@ -464,6 +581,10 @@ def main():
         print("索引是最新的")
         return 0
 
+    if added_groups:
+        serialized = json.dumps(cfg, ensure_ascii=False, indent=2)
+        Path(CONFIG).write_text(serialized + ("\n" if config_text.endswith("\n") else ""), encoding="utf-8")
+        print(f"已登记{target}：" + "、".join(added_groups))
     with open(index_path, "w", encoding="utf-8") as f:
         f.write(payload)
     with open(readme_path, "w", encoding="utf-8") as f:
@@ -478,8 +599,6 @@ def main():
           % (len(items), len(published(items)), len(items) - len(published(items))))
     if missing:
         print("  无法确定日期：%d 份" % len(missing))
-    if excluded:
-        print("  未纳入 Git 的本地报告（含被忽略文件）已排除：%d 份；如需发布，请先 git add 再生成索引" % len(excluded))
     if unknown:
         print("  未在 config.json 的 companies 名单里的新目录（默认按公司处理）：%s" % "、".join(unknown))
     return 0

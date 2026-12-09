@@ -13,7 +13,18 @@
 
 三份产物全部由 `tools/reports_index.py` 生成，**不要手工编辑**。
 
-## 用法
+## Agent 定稿后的动作
+
+Agent 在仓库根目录对可公开的定稿执行对应命令，路径使用本次的实际交付文件。
+
+```bash
+python3 tools/reports_index.py --index-topic-report "reports/独立专题/成品报告.md"
+python3 tools/reports_index.py --index-company-report "reports/公司名/成品报告.md"
+```
+
+工具只暂存命令中指定的成品，并在需要时登记 `themes` 或 `companies`，同时刷新三份索引产物。专题成品放在 `reports/` 根目录时进入「综合与横评」。同一专题后续交付沿用原目录，登记可重复执行。提交或推送沿用现有 Git 流程。
+
+## 手动生成
 
 ```bash
 # 先把本次要发布的报告及附件加入暂存区（替换为实际目录）
@@ -21,13 +32,13 @@ git add -- reports/本次研究目录/
 
 # 再生成索引，报告与三份索引产物须在同一次提交中提交
 python3 tools/reports_index.py
-git add -- README.md reports/README.md reports/index.json
+git add -- README.md reports/README.md reports/index.json reports/_index/config.json
 
 # 提交前/CI 检查：只检查是否过期，不写盘
 python3 tools/reports_index.py --check
 ```
 
-索引只收录 Git 暂存区中已有的文件，包括刚 `git add` 的新报告。
+索引从 Git 暂存区读取已跟踪报告的内容，包括刚 `git add` 的新报告。
 未跟踪、被 `.gitignore` 忽略或仅执行过 `git add -N` 的本地文件不会被收录。
 如果把新报告移出暂存区，应重新生成索引；不要只提交索引而漏掉报告原文。
 
@@ -70,7 +81,7 @@ type: 财报
 - `screens`：筛选与推演的**中间产物**（召回池等），在索引里只显示目录和数量，不逐条列出
 - `aliases`：同一家公司的多个目录名合并到一个规范名，例如 `Alibaba` → `阿里巴巴`
 
-新增专题或筛选池目录时，记得往 `config.json` 对应数组里加一行，否则会被当成公司。
+专题技能会根据成品的真实归属自动登记新专题。手工整理专题可调用同一命令。新增筛选池目录在 `screens` 中登记。
 
 ## 只收成品，不收中间产物
 

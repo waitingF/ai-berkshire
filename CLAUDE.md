@@ -113,10 +113,11 @@ reports/{公司名}/
 ## 常用命令
 
 ```bash
-# 推送报告到GitHub
+# 手动整理报告后推送到 GitHub
 cd ~/ai-berkshire
-python3 tools/reports_index.py          # 先刷新研究索引（必做）
-git add reports/xxx.md reports/README.md reports/index.json README.md
+git add -- reports/xxx.md
+python3 tools/reports_index.py
+git add -- reports/_index/config.json reports/README.md reports/index.json README.md
 git commit -m "添加xxx报告"
 git pull --rebase origin main
 git push origin main
@@ -134,8 +135,9 @@ python3 tools/reports_index.py --check
 - PE/ROE等指标用 tools/financial_rigor.py 精确计算
 - 台股数据用 tools/twstock_data.py（FinMind）获取，并按 skills/financial-data.md 台股章节交叉验证
 - 报告写完后主动询问是否推送到GitHub
-- **推送前必须跑 `python3 tools/reports_index.py` 刷新索引**，否则 CI 的索引校验会失败
+- Agent 定稿后执行 `python3 tools/reports_index.py --index-company-report <成品路径>` 或
+  `--index-topic-report <成品路径>`，自动暂存指定成品、登记归属并刷新索引。手动整理报告时可用上面的命令。
 - 新报告文件名带 `-YYYYMMDD` 后缀、正文首行写 `# 标题`，索引即可自动识别；
   需要覆盖时在文件头加 YAML front-matter（`title` / `date` / `type`），
   规范见 `reports/_index/README.md`
-- 新建的**专题目录或筛选池目录**要登记进 `reports/_index/config.json`，否则会被当成公司
+- 新专题由专题后置动作登记。筛选池目录在 `reports/_index/config.json` 的 `screens` 中维护。

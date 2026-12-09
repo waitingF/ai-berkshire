@@ -109,3 +109,7 @@ This skill is generated from `skills/era-alpha.md` so Claude Code and Codex user
 ```
 
 风格要求：数据密度优先，保留全部硬数据，砍掉脚手架语言；纯中文表达；不挂任何投资人名字，用分析维度命名章节。
+
+## 独立专题交付
+
+按独立专题交付仓库报告时，优先复用该赛道的现有专题目录，默认写入 `reports/{行业专题目录}/{行业名}-era-alpha-{YYYYMMDD}.md`。完成数据核验后，在仓库根目录执行 `python3 tools/reports_index.py --index-topic-report "<成品报告路径>"`，确认报告归入「专题」。工具将暂存指定成品，登记新专题并刷新索引。

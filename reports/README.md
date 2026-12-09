@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2327 份报告** · **254 家公司** · **28 个专题** · 最近更新 2026-12-09
+**2327 份报告** · **236 家公司** · **41 个专题** · 最近更新 2026-12-09
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -168,92 +168,6 @@
 - `2026-04-07` [PDD Holdings (拼多多) 财务分析报告](拼多多/02-财务估值分析-巴菲特视角.md) — 估值仓位
 - `2025-11-18` [拼多多/PDD Holdings 财报电话会高管发言纪要](拼多多/拼多多-财报电话会-Q3Q4-2025.md) — 财报
 - `2024-11-21` [拼多多/PDD Holdings 财报电话会高管发言纪要](拼多多/拼多多-财报电话会-Q3Q4-2024.md) — 财报
-
-</details>
-
-<details markdown="1">
-<summary><b>daily-monitor</b> · 80 份 · 最近 2026-12-09</summary>
-
-- `2026-12-09` [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) — 研究
-- `2026-12-09` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261209.md) — 研究
-- `2026-12-08` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261208.md) — 研究
-- `2026-12-07` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261207.md) — 研究
-- `2026-12-05` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261205.md) — 研究
-- `2026-12-04` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261204.md) — 研究
-- `2026-12-03` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261203.md) — 研究
-- `2026-12-02` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261202.md) — 研究
-- `2026-12-01` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261201.md) — 研究
-- `2026-11-30` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261130.md) — 研究
-- `2026-11-29` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261129.md) — 研究
-- `2026-11-28` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261128.md) — 研究
-- `2026-11-27` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261127.md) — 研究
-- `2026-11-26` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261126.md) — 研究
-- `2026-11-25` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261125.md) — 研究
-- `2026-11-24` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261124.md) — 研究
-- `2026-11-23` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261123.md) — 研究
-- `2026-11-20` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261120.md) — 研究
-- `2026-11-19` [每日监控 · 价格监控](daily-monitor/daily-monitor-20261119.md) — 研究
-- `2026-11-18` [每日监控](daily-monitor/daily-monitor-20261118.md) — 研究
-- `2026-11-17` [每日监控](daily-monitor/daily-monitor-20261117.md) — 研究
-- `2026-11-16` [每日监控](daily-monitor/daily-monitor-20261116.md) — 研究
-- `2026-11-13` [每日监控](daily-monitor/daily-monitor-20261113.md) — 研究
-- `2026-11-12` [每日监控](daily-monitor/daily-monitor-20261112.md) — 研究
-- `2026-11-11` [每日监控](daily-monitor/daily-monitor-20261111.md) — 研究
-- `2026-11-10` [每日监控](daily-monitor/daily-monitor-20261110.md) — 研究
-- `2026-11-09` [每日监控](daily-monitor/daily-monitor-20261109.md) — 研究
-- `2026-11-06` [每日监控](daily-monitor/daily-monitor-20261106.md) — 研究
-- `2026-11-05` [每日监控](daily-monitor/daily-monitor-20261105.md) — 研究
-- `2026-11-04` [每日监控](daily-monitor/daily-monitor-20261104.md) — 研究
-- `2026-11-03` [每日监控](daily-monitor/daily-monitor-20261103.md) — 研究
-- `2026-11-02` [每日监控](daily-monitor/daily-monitor-20261102.md) — 研究
-- `2026-10-30` [每日监控](daily-monitor/daily-monitor-20261030.md) — 研究
-- `2026-10-29` [每日监控](daily-monitor/daily-monitor-20261029.md) — 研究
-- `2026-10-28` [每日监控](daily-monitor/daily-monitor-20261028.md) — 研究
-- `2026-10-26` [每日监控](daily-monitor/daily-monitor-20261026.md) — 研究
-- `2026-10-23` [每日监控](daily-monitor/daily-monitor-20261023.md) — 研究
-- `2026-10-22` [每日监控](daily-monitor/daily-monitor-20261022.md) — 研究
-- `2026-10-21` [每日监控](daily-monitor/daily-monitor-20261021.md) — 研究
-- `2026-10-20` [每日监控](daily-monitor/daily-monitor-20261020.md) — 研究
-- `2026-10-19` [每日监控](daily-monitor/daily-monitor-20261019.md) — 研究
-- `2026-10-16` [每日监控](daily-monitor/daily-monitor-20261016.md) — 研究
-- `2026-10-15` [每日监控](daily-monitor/daily-monitor-20261015.md) — 研究
-- `2026-10-14` [每日监控](daily-monitor/daily-monitor-20261014.md) — 研究
-- `2026-10-13` [每日监控](daily-monitor/daily-monitor-20261013.md) — 研究
-- `2026-10-12` [每日监控](daily-monitor/daily-monitor-20261012.md) — 研究
-- `2026-10-09` [每日监控](daily-monitor/daily-monitor-20261009.md) — 研究
-- `2026-10-08` [每日监控](daily-monitor/daily-monitor-20261008.md) — 研究
-- `2026-10-08` [价格监控研究报告更新记录](daily-monitor/价格监控报告更新-20261008.md) — 研究
-- `2026-09-30` [每日监控](daily-monitor/daily-monitor-20260930.md) — 研究
-- `2026-09-28` [每日监控](daily-monitor/daily-monitor-20260928.md) — 研究
-- `2026-09-25` [每日监控](daily-monitor/daily-monitor-20260925.md) — 研究
-- `2026-09-24` [每日监控](daily-monitor/daily-monitor-20260924.md) — 研究
-- `2026-09-22` [每日监控](daily-monitor/daily-monitor-20260922.md) — 研究
-- `2026-09-21` [每日监控](daily-monitor/daily-monitor-20260921.md) — 研究
-- `2026-09-19` [每日监控](daily-monitor/daily-monitor-20260919.md) — 研究
-- `2026-09-18` [每日监控](daily-monitor/daily-monitor-20260918.md) — 研究
-- `2026-09-17` [每日监控](daily-monitor/daily-monitor-20260917.md) — 研究
-- `2026-09-16` [每日监控](daily-monitor/daily-monitor-20260916.md) — 研究
-- `2026-09-15` [每日监控](daily-monitor/daily-monitor-20260915.md) — 研究
-- `2026-09-14` [每日监控](daily-monitor/daily-monitor-20260914.md) — 研究
-- `2026-09-12` [每日监控](daily-monitor/daily-monitor-20260912.md) — 研究
-- `2026-09-11` [每日监控](daily-monitor/daily-monitor-20260911.md) — 研究
-- `2026-09-10` [每日监控](daily-monitor/daily-monitor-20260910.md) — 研究
-- `2026-09-09` [每日监控](daily-monitor/daily-monitor-20260909.md) — 研究
-- `2026-09-08` [每日监控](daily-monitor/daily-monitor-20260908.md) — 研究
-- `2026-09-07` [每日监控](daily-monitor/daily-monitor-20260907.md) — 研究
-- `2026-09-05` [每日监控](daily-monitor/daily-monitor-20260905.md) — 研究
-- `2026-09-04` [每日监控](daily-monitor/daily-monitor-20260904.md) — 研究
-- `2026-09-03` [每日监控](daily-monitor/daily-monitor-20260903.md) — 研究
-- `2026-09-02` [每日监控](daily-monitor/daily-monitor-20260902.md) — 研究
-- `2026-09-01` [每日监控](daily-monitor/daily-monitor-20260901.md) — 研究
-- `2026-08-31` [每日监控](daily-monitor/daily-monitor-20260831.md) — 研究
-- `2026-08-31` [P0 标的财报复检与最终决策（2026-08-31）](daily-monitor/P0-财报复检决策-20260831.md) — 财报
-- `2026-08-30` [每日监控](daily-monitor/daily-monitor-20260830.md) — 研究
-- `2026-08-29` [每日监控](daily-monitor/daily-monitor-20260829.md) — 研究
-- `2026-08-28` [每日监控](daily-monitor/daily-monitor-20260828.md) — 研究
-- `2026-08-27` [每日监控](daily-monitor/daily-monitor-20260827.md) — 研究
-- `2026-08-26` [每日监控](daily-monitor/daily-monitor-20260826.md) — 研究
-- `2026-08-25` [每日监控](daily-monitor/daily-monitor-20260825.md) — 研究
 
 </details>
 
@@ -1354,24 +1268,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>trigger-scan</b> · 12 份 · 最近 2026-11-30</summary>
-
-- `2026-11-30` [标的触发监控日报](trigger-scan/trigger-scan-latest.md) — 研究
-- `2026-11-30` [标的触发监控日报](trigger-scan/trigger-scan-20261130.md) — 研究
-- `2026-11-26` [标的触发监控日报](trigger-scan/trigger-scan-20261126.md) — 研究
-- `2026-09-01` [标的触发监控日报](trigger-scan/trigger-scan-20260901.md) — 研究
-- `2026-08-31` [标的触发监控日报](trigger-scan/trigger-scan-20260831.md) — 研究
-- `2026-08-27` [标的触发监控日报](trigger-scan/trigger-scan-20260827.md) — 研究
-- `2026-08-26` [标的触发监控日报](trigger-scan/trigger-scan-20260826.md) — 研究
-- `2026-08-25` [标的触发监控日报](trigger-scan/trigger-scan-20260825.md) — 研究
-- `2026-08-24` [标的触发监控日报](trigger-scan/trigger-scan-20260824.md) — 研究
-- `2026-08-23` [标的触发监控日报](trigger-scan/trigger-scan-20260823.md) — 研究
-- `2026-08-22` [标的触发监控日报](trigger-scan/trigger-scan-20260822.md) — 研究
-- `2026-08-21` [标的触发监控日报](trigger-scan/trigger-scan-20260821.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>搜狐</b> · 12 份 · 最近 2026-11-25</summary>
 
 - `2026-11-25` [搜狐（SOHU）研究报告](搜狐/搜狐-research-20261125.md) — 研究
@@ -2265,19 +2161,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>腾讯快手比较</b> · 4 份 · 最近 2026-10-25</summary>
-
-
-*估值*
-
-- `2026-10-25` [腾讯估值证据与经营分析底稿](腾讯快手比较/估值-20261025/tencent_research.md) — 估值仓位
-- `2026-10-25` [腾讯与快手估值：独立反证与模型复核](腾讯快手比较/估值-20261025/independent_review.md) — 估值仓位
-- `2026-10-25` [腾讯与快手估值及三年、十年回报研究报告](腾讯快手比较/估值-20261025/腾讯与快手估值及三年十年回报研究报告-20261025.md) — 估值仓位
-- `2026-10-25` [快手估值研究底稿：低利润倍数背后的现金消耗与可灵归属](腾讯快手比较/估值-20261025/kuaishou_research.md) — 估值仓位
-
-</details>
-
-<details markdown="1">
 <summary><b>赛力斯</b> · 4 份 · 最近 2026-12-05</summary>
 
 - `2026-12-05` [赛力斯 A/H 股投资决策](赛力斯/赛力斯-decision-20261205.md) — 研究
@@ -2435,7 +2318,7 @@
 </details>
 
 <details markdown="1">
-<summary><b>京东集团</b> · 3 份 · 最近 2026-11-24</summary>
+<summary><b>京东</b> · 3 份 · 最近 2026-11-24</summary>
 
 - `2026-11-24` [京东集团（JD / 9618.HK）研究报告](京东集团/京东集团-research-20261124.md) — 研究
 - `2026-10-21` [京东集团研究：市值八成是子公司和现金，外卖亏损决定剩下两成值多少](京东集团/京东研究报告-20261021.md) — 研究
@@ -2907,14 +2790,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>机器人具身智能</b> · 2 份 · 最近 2026-07-14</summary>
-
-- `2026-07-14` [机器人 / 具身智能产业链投资研究报告](机器人具身智能/机器人具身智能-industry-20260714.md) — 研究
-- `2026-07-14` [机器人 + 具身智能｜产业链扫描备忘录](机器人具身智能/机器人具身智能-产业链扫描-20260714.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>杰瑞股份</b> · 2 份 · 最近 2026-12-04</summary>
 
 - `2026-12-04` [杰瑞股份（002353.SZ）投资决策](Jereh/杰瑞股份-decision-20261204.md) — 研究
@@ -3011,13 +2886,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>AI应用</b> · 1 份 · 最近 2026-12-06</summary>
-
-- `2026-12-06` [AI 应用领域产业链投资研究报告](AI应用/AI应用领域产业链投资研究报告-20261206.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>AST SpaceMobile</b> · 1 份 · 最近 2026-11-18</summary>
 
 - `2026-11-18` [AST SpaceMobile（ASTS）研究报告](AST%20SpaceMobile/AST%20SpaceMobile-research-20261118.md) — 研究
@@ -3028,13 +2896,6 @@
 <summary><b>Almonty-Industries</b> · 1 份 · 最近 2026-11-30</summary>
 
 - `2026-11-30` [Almonty Industries（NASDAQ: ALM）研究报告](Almonty-Industries/Almonty-Industries-research-20261130.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>A股</b> · 1 份 · 最近 2026-07-18</summary>
-
-- `2026-07-18` [A股新闻脉搏：上周暴跌归因与机会线索](A股/A股-news-20260718.md) — 研究
 
 </details>
 
@@ -3130,13 +2991,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>Procure Space ETF</b> · 1 份 · 最近 2026-11-18</summary>
-
-- `2026-11-18` [Procure Space ETF（UFO）研究报告](Procure%20Space%20ETF/Procure%20Space%20ETF-research-20261118.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>RELX</b> · 1 份 · 最近 2026-11-30</summary>
 
 - `2026-11-30` [RELX（LSE: REL / NYSE: RELX）研究报告](RELX/RELX-research-20261130.md) — 研究
@@ -3214,13 +3068,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>主题监控</b> · 1 份 · 最近 2026-07-16</summary>
-
-- `2026-07-16` [主题池监控看板](主题监控/主题池-看板-20260716.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>九坤</b> · 1 份 · 最近 2026-04-10</summary>
 
 - `2026-04-10` [九坤投资（Ubiquant）未上市公司深度研究报告](九坤/九坤投资研究报告_20260410.md) — 研究
@@ -3249,13 +3096,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>全球高股息</b> · 1 份 · 最近 2026-12-06</summary>
-
-- `2026-12-06` [全球高股息标的产业链投资研究报告](全球高股息/全球高股息产业链投资研究报告-20261206.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>兴森科技</b> · 1 份 · 最近 2026-12-03</summary>
 
 - `2026-12-03` [兴森科技（002436.SZ）投资决策报告](兴森科技/兴森科技-decision-20261203.md) — 研究
@@ -3277,23 +3117,9 @@
 </details>
 
 <details markdown="1">
-<summary><b>华夏亚洲高息股票ETF</b> · 1 份 · 最近 2026-12-06</summary>
-
-- `2026-12-06` [华夏亚洲高息股票 ETF（港交所 03145）投资研究](华夏亚洲高息股票ETF/华夏亚洲高息股票ETF-research-20261206.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>华曦达</b> · 1 份 · 最近 2026-11-03</summary>
 
 - `2026-11-03` [华曦达（00901.HK）研究报告](华曦达/华曦达-research-20261103.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>华泰柏瑞中证红利低波动ETF</b> · 1 份 · 最近 2026-07-15</summary>
-
-- `2026-07-15` [华泰柏瑞中证红利低波动ETF（512890）研究报告](华泰柏瑞中证红利低波动ETF/华泰柏瑞中证红利低波动ETF-research-20260715.md) — 研究
 
 </details>
 
@@ -3308,13 +3134,6 @@
 <summary><b>南亚科技</b> · 1 份 · 最近 2026-12-02</summary>
 
 - `2026-12-02` [南亚科技（2408.TW）研究报告](南亚科技/南亚科技-research-20261202.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>固态电池</b> · 1 份 · 最近 2026-07-16</summary>
-
-- `2026-07-16` [固态电池投资研究：半固态落地 vs 全固态期权](固态电池/固态电池-research-20260716.md) — 研究
 
 </details>
 
@@ -3347,13 +3166,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>常总</b> · 1 份 · 最近 2026-07-06</summary>
-
-- `2026-07-06` [常士杉（常总）投资哲学综述](常总/常总-投资哲学综述-20260706.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>幻方量化</b> · 1 份 · 最近 2026-04-10</summary>
 
 - `2026-04-10` [幻方量化（High-Flyer）/ DeepSeek 未上市公司深度研究报告](幻方量化/幻方量化研究报告_20260410.md) — 研究
@@ -3375,30 +3187,9 @@
 </details>
 
 <details markdown="1">
-<summary><b>持械入宋深度调研</b> · 1 份 · 最近 2026-11-01</summary>
-
-- `2026-11-01` [《持械入宋》研究报告](持械入宋深度调研-20261101/持械入宋研究报告-20261101.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>数字货币和加密货币</b> · 1 份 · 最近 2026-12-06</summary>
-
-- `2026-12-06` [数字货币和加密货币产业链投资研究报告](数字货币和加密货币/数字货币和加密货币产业链投资研究报告-20261206.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>晶方科技</b> · 1 份 · 最近 2026-12-03</summary>
 
 - `2026-12-03` [晶方科技（603005.SH）投资研究｜Investment Research Lite](晶方科技/晶方科技-research-20261203.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>标普500</b> · 1 份 · 最近 2026-10-31</summary>
-
-- `2026-10-31` [标普500（VOO）研究报告](标普500/标普500-research-20261031.md) — 研究
 
 </details>
 
@@ -3420,13 +3211,6 @@
 <summary><b>汾酒</b> · 1 份 · 最近 2026-07-19</summary>
 
 - `2026-07-19` [山西汾酒（600809.SH）投资研究报告](汾酒/汾酒投资研究报告-20260719.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>沪深300</b> · 1 份 · 最近 2026-07-20</summary>
-
-- `2026-07-20` [沪深300指数ETF投资研究报告](沪深300/沪深300-research-20260720.md) — 研究
 
 </details>
 
@@ -3483,13 +3267,6 @@
 <summary><b>盛科通信</b> · 1 份 · 最近 2026-12-03</summary>
 
 - `2026-12-03` [盛科通信（688702.SH）研究报告](盛科通信/盛科通信-research-20261203.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>碳酸锂</b> · 1 份 · 最近 2026-08-29</summary>
-
-- `2026-08-29` [碳酸锂产业链投资研究报告](碳酸锂/碳酸锂产业链投资研究报告-20260829.md) — 研究
 
 </details>
 
@@ -3796,6 +3573,23 @@
 </details>
 
 <details markdown="1">
+<summary><b>腾讯与快手-看懂公司</b> · 7 份 · 最近 2026-10-25</summary>
+
+
+*估值*
+
+- `2026-10-25` [腾讯估值证据与经营分析底稿](腾讯快手比较/估值-20261025/tencent_research.md) — 估值仓位
+- `2026-10-25` [腾讯与快手估值：独立反证与模型复核](腾讯快手比较/估值-20261025/independent_review.md) — 估值仓位
+- `2026-10-25` [腾讯与快手估值及三年、十年回报研究报告](腾讯快手比较/估值-20261025/腾讯与快手估值及三年十年回报研究报告-20261025.md) — 估值仓位
+- `2026-10-25` [快手估值研究底稿：低利润倍数背后的现金消耗与可灵归属](腾讯快手比较/估值-20261025/kuaishou_research.md) — 估值仓位
+
+- `2026-09-06` [腾讯与快手：独立来源与反方核查](腾讯与快手-看懂公司-20260906/独立来源与反方核查.md) — 深度系列
+- `2026-09-06` [腾讯与快手对比研究](腾讯与快手-看懂公司-20260906/腾讯与快手对比研究-20260906.md) — 深度系列
+- `2026-09-06` [看懂腾讯与快手](腾讯与快手-看懂公司-20260906/00-阅读入口.md) — 深度系列
+
+</details>
+
+<details markdown="1">
 <summary><b>大模型技术</b> · 6 份 · 最近 2026-07-20</summary>
 
 - `2026-07-20` [看懂 Kimi K3：2.8 万亿参数的开源前沿模型](大模型技术/Kimi-K3深度解读-架构创新与真实水平-20260720.md) — 研究
@@ -3877,15 +3671,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>腾讯与快手-看懂公司</b> · 3 份 · 最近 2026-09-06</summary>
-
-- `2026-09-06` [腾讯与快手：独立来源与反方核查](腾讯与快手-看懂公司-20260906/独立来源与反方核查.md) — 深度系列
-- `2026-09-06` [腾讯与快手对比研究](腾讯与快手-看懂公司-20260906/腾讯与快手对比研究-20260906.md) — 深度系列
-- `2026-09-06` [看懂腾讯与快手](腾讯与快手-看懂公司-20260906/00-阅读入口.md) — 深度系列
-
-</details>
-
-<details markdown="1">
 <summary><b>RSI-survey</b> · 2 份 · 最近 2026-09-06</summary>
 
 - `2026-09-06` [人工智能递归自我改进：机制、证据与评估的批判性综述](RSI-survey-20260906/manuscript-zh.md) — 研究
@@ -3906,6 +3691,35 @@
 
 - `2026-10-24` [恒生科技与纳斯达克估值对比研究报告](恒生科技/恒生科技与纳斯达克估值对比-20261024.md) — 横评对比
 - `2026-10-23` [恒生科技估值全景：指数与十家公司的历史位置（2026-10-23）](恒生科技/恒生科技估值全景-20261023.md) — 估值仓位
+
+</details>
+
+<details markdown="1">
+<summary><b>机器人具身智能</b> · 2 份 · 最近 2026-07-14</summary>
+
+- `2026-07-14` [机器人 / 具身智能产业链投资研究报告](机器人具身智能/机器人具身智能-industry-20260714.md) — 研究
+- `2026-07-14` [机器人 + 具身智能｜产业链扫描备忘录](机器人具身智能/机器人具身智能-产业链扫描-20260714.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>AI应用</b> · 1 份 · 最近 2026-12-06</summary>
+
+- `2026-12-06` [AI 应用领域产业链投资研究报告](AI应用/AI应用领域产业链投资研究报告-20261206.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>A股</b> · 1 份 · 最近 2026-07-18</summary>
+
+- `2026-07-18` [A股新闻脉搏：上周暴跌归因与机会线索](A股/A股-news-20260718.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Procure Space ETF</b> · 1 份 · 最近 2026-11-18</summary>
+
+- `2026-11-18` [Procure Space ETF（UFO）研究报告](Procure%20Space%20ETF/Procure%20Space%20ETF-research-20261118.md) — 研究
 
 </details>
 
@@ -3934,6 +3748,34 @@
 <summary><b>中国八家公司-investment-research</b> · 1 份 · 最近 2026-10-20</summary>
 
 - `2026-10-20` [八家中国公司投资研究导读：从竞争优势走到股东现金](中国八家公司-investment-research-20261020/八家公司研究导读-20261020.md) — 横评对比
+
+</details>
+
+<details markdown="1">
+<summary><b>全球高股息</b> · 1 份 · 最近 2026-12-06</summary>
+
+- `2026-12-06` [全球高股息标的产业链投资研究报告](全球高股息/全球高股息产业链投资研究报告-20261206.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>华夏亚洲高息股票ETF</b> · 1 份 · 最近 2026-12-06</summary>
+
+- `2026-12-06` [华夏亚洲高息股票 ETF（港交所 03145）投资研究](华夏亚洲高息股票ETF/华夏亚洲高息股票ETF-research-20261206.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>华泰柏瑞中证红利低波动ETF</b> · 1 份 · 最近 2026-07-15</summary>
+
+- `2026-07-15` [华泰柏瑞中证红利低波动ETF（512890）研究报告](华泰柏瑞中证红利低波动ETF/华泰柏瑞中证红利低波动ETF-research-20260715.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>固态电池</b> · 1 份 · 最近 2026-07-16</summary>
+
+- `2026-07-16` [固态电池投资研究：半固态落地 vs 全固态期权](固态电池/固态电池-research-20260716.md) — 研究
 
 </details>
 
@@ -3973,6 +3815,34 @@
 </details>
 
 <details markdown="1">
+<summary><b>持械入宋深度调研</b> · 1 份 · 最近 2026-11-01</summary>
+
+- `2026-11-01` [《持械入宋》研究报告](持械入宋深度调研-20261101/持械入宋研究报告-20261101.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>数字货币和加密货币</b> · 1 份 · 最近 2026-12-06</summary>
+
+- `2026-12-06` [数字货币和加密货币产业链投资研究报告](数字货币和加密货币/数字货币和加密货币产业链投资研究报告-20261206.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>标普500</b> · 1 份 · 最近 2026-10-31</summary>
+
+- `2026-10-31` [标普500（VOO）研究报告](标普500/标普500-research-20261031.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>沪深300</b> · 1 份 · 最近 2026-07-20</summary>
+
+- `2026-07-20` [沪深300指数ETF投资研究报告](沪深300/沪深300-research-20260720.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>泡泡玛特-名创优品对比</b> · 1 份 · 最近 2026-09-01</summary>
 
 - `2026-09-01` [一个自己造IP，一个替别人卖IP](泡泡玛特-名创优品对比/泡泡玛特vs名创优品-投资对比-20260901.md) — 横评对比
@@ -3983,6 +3853,13 @@
 <summary><b>短剧与AI短剧研究</b> · 1 份 · 最近 2026-10-19</summary>
 
 - `2026-10-19` [短剧与AI短剧深度研究报告](短剧与AI短剧研究-20261019/短剧与AI短剧深度研究报告-20261019.md) — 深度系列
+
+</details>
+
+<details markdown="1">
+<summary><b>碳酸锂</b> · 1 份 · 最近 2026-08-29</summary>
+
+- `2026-08-29` [碳酸锂产业链投资研究报告](碳酸锂/碳酸锂产业链投资研究报告-20260829.md) — 研究
 
 </details>
 
@@ -4026,6 +3903,13 @@
 
 - `2026-11-17` [段永平三季度持仓：减苹果、英伟达，加拼多多、特斯拉](段永平/段永平-2026Q3持仓变化-公众号-20261117.md) — 财报
 - `2026-04-13` [段永平雪球全量原发言](段永平/段永平雪球全量原发言.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>常总</b> · 1 份 · 最近 2026-07-06</summary>
+
+- `2026-07-06` [常士杉（常总）投资哲学综述](常总/常总-投资哲学综述-20260706.md) — 研究
 
 </details>
 

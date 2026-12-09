@@ -242,6 +242,8 @@ python3 tools/report_audit.py verdict \
 
 **【准出】** 全部通过 → 报告可发布；**【打回】** 有不通过 → 修正后重审。
 
+可公开的最终报告准出后，在仓库根目录执行 `python3 tools/reports_index.py --index-company-report "<最终报告.md 路径>"`，确认报告归入对应公司。若文件名无日期，在报告头补充 `date: YYYY-MM-DD`。登记和索引刷新由主线程完成。
+
 ### 第十步：清理团队
 
 使用 TeamDelete 清理团队资源。

@@ -260,7 +260,7 @@ This skill is generated from `skills/industry-research.md` so Claude Code, Codex
 3. 产业链全景图用代码块的文本图表示
 4. 每个环节至少分析2-3家头部公司
 5. 全球公司扫描要尽可能完整（A股/港股/美股/国际）
-6. 最终将完整报告写入 `~/[行业名]产业链投资研究报告.md`
+6. 默认将完整报告写入 `reports/{行业专题目录}/{行业名}-industry-{YYYYMMDD}.md`。优先复用同一专题的现有目录，用户指定输出位置时按其要求交付。
 7. 结论要明确，给出具体的标的、仓位和价格区间建议
 8. 每个分析模块末尾有对应大师的"追问"
 
@@ -282,3 +282,7 @@ python3 tools/report_audit.py verdict \
 ```
 
 **【准出】** 全部通过 → 报告可发布；**【打回】** 有不通过 → 修正后重审。
+
+## 定稿后更新专题索引
+
+校验通过后，若成品应进入本仓库研究库，在仓库根目录执行 `python3 tools/reports_index.py --index-topic-report "<成品报告路径>"`，确认报告出现在 `reports/index.json` 的「专题」分组。工具将暂存指定成品，登记新专题并刷新索引。用户指定仅本地存放的报告继续按其指定位置交付。

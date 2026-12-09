@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -169,6 +170,25 @@ class BuildGitHubPagesTest(unittest.TestCase):
             (report_dir / "腾讯-thesis.md").write_text("# thesis\n\n## 假设\n\n正文。\n", encoding="utf-8")
             (report_dir / "chart.png").write_bytes(b"fake image")
             (nested_dir / "01-开篇.md").write_text("# 开篇\n", encoding="utf-8")
+            evidence_dir = nested_dir / "证据"
+            asset_dir = evidence_dir / "附件"
+            asset_dir.mkdir(parents=True)
+            (evidence_dir / "复算底稿.md").write_text("# 复算底稿\n", encoding="utf-8")
+            (asset_dir / "复算.json").write_text("{}", encoding="utf-8")
+            (asset_dir / "核验.txt").write_text("可查阅的核验资料\n", encoding="utf-8")
+            (asset_dir / "来源.html").write_text("<script>document.title = 'snapshot'</script>", encoding="utf-8")
+            (asset_dir / "占位.txt").write_text("尚未暂存的内容\n", encoding="utf-8")
+            (asset_dir / "本地日志.log").write_text("仅供本地使用\n", encoding="utf-8")
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            subprocess.run(["git", "add", "--", str(asset_dir / "核验.txt"), str(asset_dir / "来源.html")],
+                           cwd=root, check=True)
+            subprocess.run(["git", "add", "-N", "--", str(asset_dir / "占位.txt")], cwd=root, check=True)
+            topic_draft_dir = reports_dir / "专题历史目录" / "底稿"
+            topic_draft_dir.mkdir(parents=True)
+            (topic_draft_dir / "初版.md").write_text("# 专题初版底稿\n", encoding="utf-8")
+            draft_only_dir = reports_dir / "独立核查" / "审计"
+            draft_only_dir.mkdir(parents=True)
+            (draft_only_dir / "核验.md").write_text("# 独立核查底稿\n", encoding="utf-8")
             (reports_dir / "重点标的看板.md").write_text(
                 "# 重点标的看板\n\n"
                 "跳转 [标的跟踪表.md](标的跟踪表.md) 与 [thesis](腾讯/腾讯-thesis.md)。\n",
@@ -217,18 +237,35 @@ class BuildGitHubPagesTest(unittest.TestCase):
                 "腾讯行情快照。\n",
                 encoding="utf-8",
             )
-            (root / "README.md").write_text(
-                "# 仓库说明\n\n"
-                "<!-- REPORTS-BANNER:START 由 tools/reports_index.py 自动更新，勿手改 -->\n\n"
-                "> 📊 **日更内容是研究报告，全部在 [研究报告索引](reports/README.md)。** "
-                "测试统计。\n\n"
-                "<!-- REPORTS-BANNER:END -->\n",
-                encoding="utf-8",
-            )
+            def index_entry(path, title, bucket, group, report_type="研究"):
+                return {
+                    "path": f"reports/{path}", "title": title, "bucket": bucket,
+                    "group": group, "type": report_type, "date": "2026-09-19",
+                }
+
+            indexed_reports = [
+                index_entry("腾讯/最终报告.md", "腾讯最终报告", "公司", "腾讯"),
+                index_entry("腾讯/腾讯-thesis.md", "腾讯内部底稿", "公司", "腾讯", "底稿"),
+                index_entry("腾讯/已移除.md", "已移除报告", "公司", "腾讯"),
+                index_entry("专题报告.md", "专题报告", "专题", "综合与横评"),
+                index_entry("专题历史目录/底稿/初版.md", "专题初版底稿", "专题", "测试专题1", "底稿"),
+                index_entry("独立核查/审计/核验.md", "独立核查底稿", "专题", "独立核查", "底稿"),
+                index_entry("重点标的看板.md", "重点标的看板", "专题", "综合与横评"),
+                index_entry("daily-monitor/daily-monitor-latest.md", "监控数据", "公司", "daily-monitor"),
+            ]
+            for bucket in ("公司", "专题"):
+                for number in range(1, 5):
+                    group = f"测试{bucket}{number}"
+                    path = Path(group) / "研究.md"
+                    (reports_dir / path.parent).mkdir()
+                    (reports_dir / path).write_text(f"# {group}研究\n", encoding="utf-8")
+                    indexed_reports.append(index_entry(path.as_posix(), f"{group}研究", bucket, group))
+            (reports_dir / "index.json").write_text(json.dumps({"reports": indexed_reports}), encoding="utf-8")
 
             builder.build_site(reports_dir, output_dir)
 
             index_html = (output_dir / "index.html").read_text(encoding="utf-8")
+            archive_html = (output_dir / "archive.html").read_text(encoding="utf-8")
             directory_html = (output_dir / "reports" / "腾讯" / "index.html").read_text(encoding="utf-8")
             nested_directory_html = (
                 output_dir / "reports" / "腾讯" / "《看懂腾讯》" / "index.html"
@@ -280,26 +317,44 @@ class BuildGitHubPagesTest(unittest.TestCase):
             self.assertIn(".action-filter", site_css)
 
             self.assertIn("AI Berkshire Reports", index_html)
-            self.assertIn('class="report-index-banner"', index_html)
-            self.assertIn("日更内容是研究报告", index_html)
             self.assertIn('href="reports/README.html"', index_html)
             self.assertNotIn('href="reports/README.md"', index_html)
-            self.assertIn(".report-index-banner", site_css)
-            self.assertIn("常用入口", index_html)
+            self.assertIn('href="archive.html"', index_html)
+            self.assertIn("按公司", index_html)
+            self.assertIn("按专题", index_html)
+            self.assertIn('name="library-company"', index_html)
+            self.assertIn('name="library-topic"', index_html)
+            self.assertIn('href="#library-topic"', index_html)
+            group_tags = [line for line in index_html.splitlines() if '<details class="library-group"' in line]
+            self.assertEqual(len(group_tags), 11)
+            self.assertTrue(all(" hidden" not in line for line in group_tags))
+            self.assertNotIn("查看全部公司", index_html)
+            self.assertNotIn("查看全部专题", index_html)
+            self.assertNotIn("原有目录", index_html)
+            self.assertNotIn("打开本级目录", index_html)
+            self.assertNotIn("更多报告", index_html)
+            self.assertIn('href="assets/research-library.css"', index_html)
+            self.assertIn('src="assets/research-library.js"', index_html)
+            self.assertTrue((output_dir / "assets" / "research-library.css").is_file())
+            self.assertTrue((output_dir / "assets" / "research-library.js").is_file())
+            self.assertIn(">腾讯-thesis.md</a>", index_html)
+            self.assertIn(">初版.md</a>", index_html)
+            self.assertIn(">核验.md</a>", index_html)
+            self.assertIn('<span data-library-name>独立核查</span><span class="library-count" data-library-report-count>目录</span>', index_html)
+            self.assertNotIn("已移除报告", index_html)
+            self.assertNotIn("监控数据", index_html)
             self.assertNotIn("重点标的看板", index_html)
             self.assertNotIn("标的跟踪表", index_html)
-            self.assertIn("每日监控", index_html)
-            self.assertIn("组合最新报告", index_html)
+            self.assertIn(">每日监控</a>", index_html)
+            self.assertIn(">组合</a>", index_html)
             self.assertNotIn(">看板</a>", index_html)
             self.assertNotIn(">标的跟踪</a>", index_html)
-            self.assertIn("组合", index_html)
-            self.assertIn('class="pinned-home"', index_html)
             self.assertIn('aria-current="page"', index_html)
             self.assertNotIn(builder.encoded_href(Path("reports/重点标的看板.html")), index_html)
             self.assertNotIn(builder.encoded_href(Path("reports/标的跟踪表.html")), index_html)
             self.assertIn("reports/daily-monitor/daily-monitor-latest.html", index_html)
             self.assertIn("reports/portfolio-latest.html", index_html)
-            self.assertNotIn('class="pinned-home"', directory_html)
+            self.assertNotIn('assets/research-library.js', directory_html)
             self.assertNotIn(">看板</a>", report_html)
             self.assertNotIn(builder.encoded_href(Path("reports/标的跟踪表.html")), report_html)
             self.assertIn("每日监控", report_html)
@@ -309,14 +364,40 @@ class BuildGitHubPagesTest(unittest.TestCase):
             self.assertNotIn("其他监控", daily_monitor_html)
             self.assertIn("reports/portfolio-latest.html", daily_monitor_html)
             self.assertIn("腾讯", index_html)
-            self.assertIn("reports/%E8%85%BE%E8%AE%AF/index.html", index_html)
+            self.assertIn("reports/%E8%85%BE%E8%AE%AF/index.html", archive_html)
+            self.assertIn("reports/trigger-scan/index.html", archive_html)
             self.assertNotIn("腾讯/最终报告.md", index_html)
-            self.assertNotIn("reports/%E8%85%BE%E8%AE%AF/%E6%9C%80%E7%BB%88%E6%8A%A5%E5%91%8A.html", index_html)
+            self.assertIn("reports/%E8%85%BE%E8%AE%AF/%E6%9C%80%E7%BB%88%E6%8A%A5%E5%91%8A.html", index_html)
             self.assertIn("腾讯", directory_html)
             self.assertIn("最终报告.md", directory_html)
             self.assertIn("%E6%9C%80%E7%BB%88%E6%8A%A5%E5%91%8A.html", directory_html)
             self.assertIn("《看懂腾讯》/", directory_html)
             self.assertIn("%E3%80%8A%E7%9C%8B%E6%87%82%E8%85%BE%E8%AE%AF%E3%80%8B/index.html", directory_html)
+            for folder in (
+                Path("腾讯/《看懂腾讯》/证据/附件"),
+                Path("专题历史目录/底稿"),
+                Path("独立核查/审计"),
+            ):
+                directory_page = Path("reports") / folder / "index.html"
+                self.assertNotIn(f'href="{builder.encoded_href(directory_page)}"', index_html)
+                self.assertTrue((output_dir / directory_page).is_file())
+            topic_group = index_html.split("<span data-library-name>测试专题1</span>", 1)[1]
+            topic_group = topic_group.split('<details class="library-group"', 1)[0]
+            self.assertIn("专题历史目录/", topic_group)
+            self.assertIn("测试专题1/", topic_group)
+            self.assertIn("<summary>底稿/</summary>", topic_group)
+            self.assertIn(">初版.md</a>", topic_group)
+            asset_html = (output_dir / "reports/腾讯/《看懂腾讯》/证据/附件/index.html").read_text(encoding="utf-8")
+            self.assertIn('id="assets-title">附件', asset_html)
+            self.assertIn(f'href="{builder.encoded_href(Path("复算.json"))}"', asset_html)
+            self.assertIn(">复算.json</a>", index_html)
+            self.assertIn('download="核验.txt">核验.txt</a>', index_html)
+            self.assertIn('download="来源.html">来源.html</a>', index_html)
+            self.assertNotIn("占位.txt", index_html)
+            self.assertNotIn("本地日志.log", index_html)
+            built_asset_dir = output_dir / asset_dir.relative_to(root)
+            self.assertTrue((built_asset_dir / "来源.html.download").is_file())
+            self.assertFalse((built_asset_dir / "来源.html").exists())
             self.assertNotIn("《看懂腾讯》/01-开篇.md", directory_html)
             self.assertIn("01-开篇.md", nested_directory_html)
             self.assertIn("<h1", report_html)
@@ -351,7 +432,8 @@ class BuildGitHubPagesTest(unittest.TestCase):
             home_html = (output_dir / "index.html").read_text(encoding="utf-8")
             self.assertNotIn("reports/portfolio-latest.html", home_html)
             self.assertNotIn("reports/daily-monitor/daily-monitor-latest.html", home_html)
-            self.assertNotIn('class="report-index-banner"', home_html)
+            self.assertIn('href="archive.html"', home_html)
+            self.assertIn("暂无匹配的公司、目录或文件", home_html)
 
 
 if __name__ == "__main__":

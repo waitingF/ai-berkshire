@@ -6,7 +6,10 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import shutil
+import subprocess
+from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote, urlsplit, urlunsplit
 from xml.etree.ElementTree import Element, SubElement
@@ -25,6 +28,8 @@ MARKDOWN_EXTENSIONS = [
 ]
 
 STATIC_SUFFIX_ALLOWLIST = {
+    ".bbl",
+    ".bib",
     ".css",
     ".gif",
     ".jpeg",
@@ -34,33 +39,37 @@ STATIC_SUFFIX_ALLOWLIST = {
     ".pdf",
     ".png",
     ".svg",
+    ".tex",
     ".webp",
 }
-
-REPORTS_BANNER_START = "<!-- REPORTS-BANNER:START 由 tools/reports_index.py 自动更新，勿手改 -->"
-REPORTS_BANNER_END = "<!-- REPORTS-BANNER:END -->"
 
 # Keep old report links working while leaving retired pages out of site indexes.
 UNLISTED_REPORTS = {"重点标的看板.md", "标的跟踪表.md"}
 
-# Living docs pinned on the homepage and site nav.
+# Living docs pinned in the site navigation when their files exist.
 DAILY_MONITOR_LATEST = "daily-monitor/daily-monitor-latest.md"
-HOME_PINNED_REPORTS = (
-    {
-        "filename": DAILY_MONITOR_LATEST,
-        "title": "每日监控",
-        "nav_label": "每日监控",
-        "eyebrow": "自动监控",
-        "description": "已登记价格区间与腾讯行情快照的工作日监控，支持脚本主动刷新。",
-    },
-    {
-        "filename": "portfolio-latest.md",
-        "title": "组合最新报告",
-        "nav_label": "组合",
-        "eyebrow": "组合检视",
-        "description": "组合持仓与检视结论的持续更新入口。",
-    },
+PINNED_NAV = (
+    (DAILY_MONITOR_LATEST, "每日监控"),
+    ("portfolio-latest.md", "组合"),
 )
+HOME_GROUP_ORDER = {
+    "公司": ("英伟达", "茅台", "阿里巴巴", "腾讯"),
+    "专题": ("存储半导体", "AI产业研究", "美股七姐妹", "白酒周期"),
+}
+HOME_TOPIC_NAMES = {
+    "存储": "存储半导体",
+    "存储行业": "存储半导体",
+    "美股七姐妹-investment-team": "美股七姐妹",
+    "中国八家公司-investment-research": "八家中国公司研究",
+    "腾讯与快手-看懂公司": "腾讯与快手对比",
+    "RSI-survey": "人工智能递归自我改进",
+}
+HOME_COMPANY_ALIASES = {
+    "英伟达": "NVIDIA NVDA",
+    "茅台": "贵州茅台 600519",
+    "腾讯": "腾讯控股 Tencent 0700",
+    "阿里巴巴": "Alibaba BABA 09988",
+}
 
 
 def title_from_markdown(markdown_text: str, fallback: str) -> str:
@@ -346,48 +355,16 @@ def render_markdown(markdown_text: str, *, monitor_tables: bool = False, monitor
     return renderer.convert(markdown_text)
 
 
-def read_repository_reports_banner(reports_dir: Path) -> str:
-    """Read the report-index banner maintained in the repository README."""
-    readme_path = reports_dir.parent / "README.md"
-    try:
-        readme = readme_path.read_text(encoding="utf-8")
-    except OSError:
-        return ""
-
-    start = readme.find(REPORTS_BANNER_START)
-    end = readme.find(REPORTS_BANNER_END, start + len(REPORTS_BANNER_START))
-    if start < 0 or end < 0:
-        return ""
-    return readme[start + len(REPORTS_BANNER_START):end].strip()
-
-
-def render_repository_reports_banner(reports_dir: Path) -> str:
-    markdown_text = read_repository_reports_banner(reports_dir)
-    if not markdown_text:
-        return ""
-    return f"""    <section class=\"report-index-banner\" aria-labelledby=\"reports-banner-title\">
-      <h2 id=\"reports-banner-title\">研究报告索引</h2>
-{render_markdown(markdown_text)}
-    </section>
-"""
-
-
 def render_site_nav(
     root_prefix: str,
     available_pinned: set[str] | None = None,
     current_nav: str | None = None,
 ) -> str:
     links: list[tuple[str, Path, str]] = []
-    for pinned in HOME_PINNED_REPORTS:
-        if available_pinned is not None and pinned["filename"] not in available_pinned:
+    for filename, label in PINNED_NAV:
+        if available_pinned is not None and filename not in available_pinned:
             continue
-        links.append(
-            (
-                pinned["nav_label"],
-                Path("reports") / Path(pinned["filename"]).with_suffix(".html"),
-                pinned["filename"],
-            )
-        )
+        links.append((label, Path("reports") / Path(filename).with_suffix(".html"), filename))
     links.append(("研究库", Path("index.html"), "index"))
     items = []
     for label, href, nav_key in links:
@@ -399,44 +376,12 @@ def render_site_nav(
 
 
 def available_pinned_filenames(report_links: list[tuple[Path, Path]]) -> set[str]:
-    pinned_names = {item["filename"] for item in HOME_PINNED_REPORTS}
+    pinned_names = {filename for filename, _ in PINNED_NAV}
     return {
         source_relative.as_posix()
         for source_relative, _ in report_links
         if source_relative.as_posix() in pinned_names
     }
-
-
-def render_home_pinned_section(report_links: list[tuple[Path, Path]]) -> str:
-    href_by_name = {
-        source_relative.as_posix(): html_relative
-        for source_relative, html_relative in report_links
-    }
-    cards = []
-    for pinned in HOME_PINNED_REPORTS:
-        href = href_by_name.get(pinned["filename"])
-        if href is None:
-            continue
-        cards.append(
-            "        <li>"
-            f'<a class="pinned-card" href="{encoded_href(href)}">'
-            f'<span class="pinned-eyebrow">{html.escape(pinned["eyebrow"])}</span>'
-            f'<span class="pinned-title">{html.escape(pinned["title"])}</span>'
-            f'<span class="pinned-desc">{html.escape(pinned["description"])}</span>'
-            f"</a></li>"
-        )
-    if not cards:
-        return ""
-    return f"""    <section class="pinned-home" aria-labelledby="pinned-title">
-      <div class="pinned-home-header">
-        <h2 id="pinned-title">常用入口</h2>
-        <p>跨公司汇总活文档，优先从这里跳转。</p>
-      </div>
-      <ul class="pinned-grid" role="list">
-{chr(10).join(cards)}
-      </ul>
-    </section>
-"""
 
 
 def render_page(
@@ -451,6 +396,14 @@ def render_page(
     content_class = "content"
     if page_class:
         content_class = f"{content_class} {page_class}"
+    library_assets = ""
+    body_class = ""
+    if page_class == "library-page":
+        library_assets = (
+            f'  <link rel="stylesheet" href="{root_prefix}assets/research-library.css">\n'
+            f'  <script defer src="{root_prefix}assets/research-library.js"></script>\n'
+        )
+        body_class = ' class="library-shell"'
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -462,8 +415,8 @@ def render_page(
   <link rel="stylesheet" href="{root_prefix}assets/site.css">
   <script defer src="{root_prefix}assets/site.js"></script>
   <script type="module" src="{root_prefix}assets/monitor-table.mjs"></script>
-</head>
-<body>
+{library_assets}</head>
+<body{body_class}>
   <a class="skip-link" href="#main-content">跳到正文</a>
   <header class="site-header">
     <div class="site-header-inner">
@@ -530,18 +483,62 @@ def render_report(
     )
 
 
-def copy_static_assets(reports_dir: Path, output_reports_dir: Path) -> None:
+def tracked_report_files(reports_dir: Path) -> set[Path]:
+    try:
+        tracked = subprocess.check_output(
+            ["git", "ls-files", "-z", "--", "."], cwd=reports_dir, stderr=subprocess.DEVNULL)
+        intent_to_add = subprocess.check_output(
+            ["git", "diff", "--relative", "--name-only", "--diff-filter=A", "-z", "--", "."],
+            cwd=reports_dir, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return set()
+    return {Path(path.decode("utf-8", errors="surrogateescape"))
+            for path in set(tracked.split(b"\0")) - set(intent_to_add.split(b"\0")) if path}
+
+
+def copy_static_assets(reports_dir: Path, output_reports_dir: Path) -> list[tuple[Path, Path]]:
+    assets = []
+    tracked = tracked_report_files(reports_dir)
     for source_path in sorted(reports_dir.rglob("*")):
-        if not source_path.is_file():
-            continue
-        if source_path.suffix.lower() == ".md":
-            continue
-        if source_path.suffix.lower() not in STATIC_SUFFIX_ALLOWLIST:
+        if not source_path.is_file() or source_path.suffix.lower() == ".md":
             continue
         relative_path = source_path.relative_to(reports_dir)
-        target_path = output_reports_dir / relative_path
+        output_path = relative_path
+        if source_path.suffix.lower() not in STATIC_SUFFIX_ALLOWLIST:
+            if (relative_path not in tracked or source_path.is_symlink()
+                    or any(part.startswith(".") for part in relative_path.parts)):
+                continue
+            # Serve sources such as saved HTML and scripts as files, outside their active content types.
+            output_path = relative_path.with_name(relative_path.name + ".download")
+        target_path = output_reports_dir / output_path
         target_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source_path, target_path)
+        assets.append((relative_path, Path("reports") / output_path))
+    return assets
+
+
+def build_directory_tree(file_links: list[tuple[Path, Path]]) -> dict[Path, list[Path]]:
+    children: dict[Path, set[Path]] = {Path("."): set()}
+    for source, _ in file_links:
+        for directory in source.parents:
+            children.setdefault(directory, set())
+            if directory != Path("."):
+                children.setdefault(directory.parent, set()).add(directory)
+    return {directory: sorted(subdirs) for directory, subdirs in children.items()}
+
+
+def directory_members(
+    report_links: list[tuple[Path, Path]], asset_links: list[tuple[Path, Path]]
+) -> dict[Path, list[tuple[str, Path, str]]]:
+    members = defaultdict(list)
+    for kind, links in (("report", report_links), ("asset", asset_links)):
+        for source, target in links:
+            members[source.parent].append((source.name, target, kind))
+    return members
+
+
+def download_attribute(label: str, href: Path) -> str:
+    return f' download="{html.escape(label)}"' if href.suffix == ".download" else ""
 
 
 def render_navigation_list(items: list[tuple[str, Path, str]]) -> str:
@@ -551,7 +548,7 @@ def render_navigation_list(items: list[tuple[str, Path, str]]) -> str:
     for label, href, item_type in items:
         rows.append(
             f'        <li class="{item_type}" data-search-item>'
-            f'<a href="{encoded_href(href)}">'
+            f'<a href="{encoded_href(href)}"{download_attribute(label, href)}>'
             f'<span class="item-label">{html.escape(label)}</span>'
             f"</a></li>"
         )
@@ -583,59 +580,198 @@ def render_breadcrumb(source_relative_dir: Path, root_prefix: str, current_label
     return f'<nav class="breadcrumb" aria-label="面包屑">{"<span>/</span>".join(parts)}</nav>'
 
 
+def render_library_columns(
+    reports_dir: Path, report_links: list[tuple[Path, Path]], directory_tree: dict[Path, list[Path]],
+    members: dict[Path, list[tuple[str, Path, str]]],
+) -> str:
+    index_path = reports_dir / "index.json"
+    entries = json.loads(index_path.read_text(encoding="utf-8"))["reports"] if index_path.is_file() else []
+    href_by_path = {Path("reports") / source: target for source, target in report_links}
+    groups: dict[str, dict[str, list[str]]] = {bucket: {} for bucket in HOME_GROUP_ORDER}
+    keywords: dict[tuple[str, str], set[str]] = {}
+    directory_roots: dict[tuple[str, str], set[Path]] = defaultdict(set)
+    loose_files: dict[tuple[str, str], list[tuple[str, Path, str]]] = defaultdict(list)
+    titles = {Path(entry["path"]).with_suffix(".html"): entry["title"] for entry in entries}
+
+    for entry in entries:
+        bucket = entry["bucket"]
+        path = Path(entry["path"])
+        href = href_by_path.get(path)
+        if bucket not in groups or not href:
+            continue
+        original_name = entry["group"]
+        if path.parts[1] in {"daily-monitor", "trigger-scan"} or path.name == "portfolio-latest.md":
+            continue
+
+        name = original_name
+        if bucket == "专题":
+            base_name = re.sub(r"-20\d{6}$", "", name)
+            name = HOME_TOPIC_NAMES.get(base_name, base_name)
+        terms = keywords.setdefault((bucket, name), set())
+        terms.update((original_name, entry.get("ticker", ""), HOME_COMPANY_ALIASES.get(name, "")))
+        if len(path.parts) > 2:
+            root = Path(path.parts[1])
+            directory_roots[bucket, name].add(root)
+            terms.add(root.name)
+        else:
+            loose_files[bucket, name].append((path.name, href, "report"))
+        dates = groups[bucket].setdefault(name, [])
+        if entry["type"] != "底稿":
+            dates.append(entry["date"])
+
+    columns = []
+    for bucket, column_id, unit in (("公司", "company", "家"), ("专题", "topic", "个")):
+        first_groups = HOME_GROUP_ORDER[bucket]
+        by_recent = sorted(
+            groups[bucket], key=lambda name: max(groups[bucket][name], default=""), reverse=True
+        )
+        ordered_names = [name for name in first_groups if name in groups[bucket]]
+        ordered_names.extend(name for name in by_recent if name not in first_groups)
+        group_html = [
+            render_library_group(
+                column_id, name, len(groups[bucket][name]), keywords[bucket, name],
+                render_library_files(
+                    directory_roots[bucket, name], loose_files[bucket, name], directory_tree, members, titles
+                ),
+                position == 0,
+            )
+            for position, name in enumerate(ordered_names)
+        ]
+        empty = " hidden" if group_html else ""
+        columns.append(f"""      <section class="library-column" id="library-{column_id}" data-library-column data-unit="{unit}" aria-labelledby="library-{column_id}-title">
+        <div class="library-column-heading">
+          <h2 id="library-{column_id}-title">按{bucket}</h2>
+          <span class="library-count" data-library-count>{len(group_html)} {unit}</span>
+        </div>
+{chr(10).join(group_html)}
+        <p class="library-empty" data-library-empty{empty}>暂无匹配的{bucket}、目录或文件。</p>
+      </section>""")
+    return "\n".join(columns)
+
+
+def render_library_files(
+    roots: set[Path], loose_files: list[tuple[str, Path, str]],
+    directory_tree: dict[Path, list[Path]], members: dict[Path, list[tuple[str, Path, str]]],
+    titles: dict[Path, str],
+) -> str:
+    def render_files(files: list[tuple[str, Path, str]]) -> str:
+        rows = []
+        for name, href, _ in sorted(files):
+            title = titles.get(href)
+            title_attr = f' title="{html.escape(title)}"' if title else ""
+            rows.append(
+                f'<li><a href="{encoded_href(href)}"{title_attr}{download_attribute(name, href)}>'
+                f'{html.escape(name)}</a></li>'
+            )
+        return "".join(rows)
+
+    def render_contents(directory: Path) -> str:
+        return (
+            "".join(render_folder(child) for child in directory_tree[directory])
+            + render_files(members[directory])
+        )
+
+    def render_folder(path: Path, show_children: bool = False) -> str:
+        name = html.escape(path.name)
+        open_attr = " open" if show_children else ""
+        return (
+            f'<li><details{open_attr}><summary>{name}/</summary>'
+            f'<ul>{render_contents(path)}</ul></details></li>'
+        )
+
+    if len(roots) == 1:
+        folders = render_contents(next(iter(roots)))
+    else:
+        folders = "".join(render_folder(root, show_children=True) for root in sorted(roots))
+    return f'<ul class="library-file-tree">{folders}{render_files(loose_files)}</ul>'
+
+
+def render_library_group(
+    column_id: str, name: str, report_count: int, keywords: set[str],
+    files: str, initially_open: bool,
+) -> str:
+    open_attr = " open" if initially_open else ""
+    label = html.escape(name)
+    aliases = html.escape(" ".join(sorted(keywords)))
+    count_label = f"{report_count} 篇" if report_count else "目录"
+    return f"""        <details class="library-group" name="library-{column_id}" data-library-keywords="{aliases}"{open_attr}>
+          <summary><span data-library-name>{label}</span><span class="library-count" data-library-report-count>{count_label}</span></summary>
+          <div class="library-group-body">
+            {files}
+          </div>
+        </details>"""
+
+
+def render_library_home(
+    reports_dir: Path, output_dir: Path, report_links: list[tuple[Path, Path]],
+    directory_tree: dict[Path, list[Path]], members: dict[Path, list[tuple[str, Path, str]]],
+    available_pinned: set[str],
+) -> None:
+    report_index_link = (
+        '<a href="reports/README.html">研究报告索引</a>'
+        if any(source == Path("README.md") for source, _ in report_links)
+        else ""
+    )
+    body = f"""    <div class="library-intro">
+      <h1>研究库</h1>
+      <div class="library-search">
+        <label class="library-visually-hidden" for="library-search">搜索公司、专题、目录或文件</label>
+        <input id="library-search" type="search" placeholder="搜索公司、专题、目录或文件" autocomplete="off" disabled>
+      </div>
+    </div>
+    <nav class="library-links" aria-label="研究库快捷入口">
+      <a href="archive.html">全部归档 →</a>
+      {report_index_link}
+      <a class="library-topic-jump" href="#library-topic">跳到专题 ↓</a>
+    </nav>
+    <p class="library-visually-hidden" id="library-status" role="status"></p>
+    <div class="library-columns">
+{render_library_columns(reports_dir, report_links, directory_tree, members)}
+    </div>"""
+    (output_dir / "index.html").write_text(
+        render_page("AI Berkshire Reports · 研究库", body, "", "library-page", available_pinned, "index"),
+        encoding="utf-8",
+    )
+
+
 def render_directory_index(
     source_relative_dir: Path,
     output_path: Path,
     output_dir: Path,
-    report_links: list[tuple[Path, Path]],
+    directories: list[Path],
+    files: list[tuple[str, Path, str]],
     total_reports: int,
-    home_banner_html: str,
+    available_pinned: set[str],
 ) -> None:
-    directories = set()
-    reports = []
-    for source_relative, html_relative in report_links:
-        try:
-            relative_to_current = source_relative.relative_to(source_relative_dir)
-        except ValueError:
-            continue
-
-        if len(relative_to_current.parts) == 1:
-            if source_relative_dir == Path("."):
-                report_href = html_relative
-            else:
-                report_href = relative_to_current.with_suffix(".html")
-            reports.append((relative_to_current.name, report_href))
-        elif relative_to_current.parts:
-            child_dir = relative_to_current.parts[0]
-            directories.add(child_dir)
-
     directory_items = []
-    for directory_name in sorted(directories):
+    for directory in directories:
         if source_relative_dir == Path("."):
-            directory_href = Path("reports") / directory_name / "index.html"
+            directory_href = Path("reports") / directory / "index.html"
         else:
-            directory_href = Path(directory_name) / "index.html"
-        directory_items.append((f"{directory_name}/", directory_href, "directory"))
-    report_items = [
-        (report_name, report_href, "report")
-        for report_name, report_href in sorted(reports, key=lambda item: item[0])
-    ]
+            directory_href = Path(directory.name) / "index.html"
+        directory_items.append((f"{directory.name}/", directory_href, "directory"))
+    report_items = sorted(item for item in files if item[2] == "report")
+    asset_items = sorted(item for item in files if item[2] == "asset")
 
     if source_relative_dir == Path("."):
-        title = "AI Berkshire Reports"
-        subtitle = "从 <code>reports/</code> 自动生成的投资研究索引。"
-        eyebrow = "研究库"
+        title = "全部归档"
+        subtitle = "浏览原有报告与目录。"
+        eyebrow = "归档"
     else:
         title = source_relative_dir.as_posix()
-        subtitle = "当前目录下的研究报告与子目录。"
+        subtitle = "当前目录下的报告、附件与子目录。"
         eyebrow = "目录"
     breadcrumb_html = render_breadcrumb(source_relative_dir, output_root_prefix(output_path, output_dir))
-    visible_items = len(directory_items) + len(report_items)
-    pinned_section = (
-        render_home_pinned_section(report_links) if source_relative_dir == Path(".") else ""
-    )
-    report_index_banner = home_banner_html if source_relative_dir == Path(".") else ""
-
+    visible_items = len(directory_items) + len(files)
+    file_sections = []
+    for label, section_id, items in (("报告", "reports", report_items), ("附件", "assets", asset_items)):
+        if items or (section_id == "reports" and not asset_items):
+            file_sections.append(f"""        <section class="report-list" aria-labelledby="{section_id}-title">
+          <h2 id="{section_id}-title">{label} <span>{len(items)}</span></h2>
+          <ul data-filter-list>
+{render_navigation_list(items)}
+          </ul>
+        </section>""")
     body_html = f"""    <section class="index-hero">
       {breadcrumb_html}
       <p class="hero-eyebrow">{eyebrow}</p>
@@ -656,7 +792,7 @@ def render_directory_index(
         </div>
       </dl>
     </section>
-{report_index_banner}{pinned_section}    <section class="index-tools" aria-labelledby="filter-title">
+    <section class="index-tools" aria-labelledby="filter-title">
       <div>
         <h2 id="filter-title">筛选当前页</h2>
         <p id="filter-status" class="filter-status" data-filter-status aria-live="polite">共 {visible_items} 个条目</p>
@@ -674,23 +810,18 @@ def render_directory_index(
 {render_navigation_list(directory_items)}
         </ul>
       </section>
-      <section class="report-list" aria-labelledby="reports-title">
-        <h2 id="reports-title">报告 <span>{len(report_items)}</span></h2>
-        <ul data-filter-list>
-{render_navigation_list(report_items)}
-        </ul>
-      </section>
+      <div>
+{chr(10).join(file_sections)}
+      </div>
     </div>"""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    current_nav = "index" if source_relative_dir == Path(".") else None
     output_path.write_text(
         render_page(
             title,
             body_html,
             output_root_prefix(output_path, output_dir),
             "index-page",
-            available_pinned_filenames(report_links),
-            current_nav,
+            available_pinned,
         ),
         encoding="utf-8",
     )
@@ -698,28 +829,27 @@ def render_directory_index(
 
 def render_indexes(
     report_links: list[tuple[Path, Path]],
+    directory_tree: dict[Path, list[Path]],
+    members: dict[Path, list[tuple[str, Path, str]]],
     output_dir: Path,
-    home_banner_html: str,
+    available_pinned: set[str],
 ) -> None:
-    directory_paths = {Path(".")}
-    for source_relative, _ in report_links:
-        parent = source_relative.parent
-        while parent != Path("."):
-            directory_paths.add(parent)
-            parent = parent.parent
-
-    for source_relative_dir in sorted(directory_paths):
+    for source_relative_dir, subdirs in sorted(directory_tree.items()):
         if source_relative_dir == Path("."):
-            output_path = output_dir / "index.html"
+            output_path = output_dir / "archive.html"
+            local_files = [item for item in members[source_relative_dir] if item[2] == "report"]
         else:
             output_path = output_dir / "reports" / source_relative_dir / "index.html"
+            local_files = [(label, Path(target.name), kind)
+                           for label, target, kind in members[source_relative_dir]]
         render_directory_index(
             source_relative_dir,
             output_path,
             output_dir,
-            report_links,
+            subdirs,
+            local_files,
             len(report_links),
-            home_banner_html,
+            available_pinned,
         )
 
 
@@ -936,107 +1066,6 @@ input:focus-visible {
   font-size: 28px;
   font-weight: 780;
   line-height: 1.15;
-}
-
-.pinned-home {
-  margin: 28px 0;
-}
-
-.report-index-banner {
-  margin: 28px 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  padding: 18px;
-  box-shadow: var(--shadow);
-}
-
-.report-index-banner h2 {
-  margin: 0 0 8px;
-  border: 0;
-  padding: 0;
-  font-size: 18px;
-}
-
-.report-index-banner blockquote {
-  margin: 0;
-  border-left: 3px solid var(--accent);
-  padding-left: 12px;
-  color: var(--muted);
-}
-
-.report-index-banner blockquote p {
-  margin: 0;
-}
-
-.pinned-home-header {
-  margin-bottom: 14px;
-}
-
-.pinned-home-header h2 {
-  margin: 0 0 4px;
-  border: 0;
-  padding: 0;
-  font-size: 18px;
-}
-
-.pinned-home-header p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.pinned-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pinned-card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 100%;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  padding: 16px;
-  color: var(--text);
-  text-decoration: none;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-
-.pinned-card:hover {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--text);
-}
-
-.pinned-card:focus-visible {
-  outline: 3px solid rgba(49, 95, 82, 0.32);
-  outline-offset: 3px;
-}
-
-.pinned-eyebrow {
-  color: var(--accent-warm);
-  font-size: 12px;
-  font-weight: 760;
-  letter-spacing: 0.04em;
-}
-
-.pinned-title {
-  font-size: 18px;
-  font-weight: 760;
-  line-height: 1.3;
-}
-
-.pinned-desc {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
 }
 
 .content h2 {
@@ -1508,10 +1537,6 @@ img {
     font-size: 24px;
   }
 
-  .pinned-card {
-    padding: 14px;
-  }
-
   .action-filter-status {
     margin-left: 0;
     width: 100%;
@@ -1530,7 +1555,6 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pinned-card,
   .back-to-top {
     transition: none;
   }
@@ -1877,14 +1901,16 @@ def build_site(reports_dir: Path | str, output_dir: Path | str) -> None:
             monitor_labels,
         )
 
-    copy_static_assets(reports_dir, output_reports_dir)
+    asset_links = copy_static_assets(reports_dir, output_reports_dir)
     write_styles(output_dir)
     write_scripts(output_dir)
-    render_indexes(
-        [link for link in report_links if link[0].as_posix() not in UNLISTED_REPORTS],
-        output_dir,
-        render_repository_reports_banner(reports_dir),
-    )
+    for asset in ("research-library.css", "research-library.js"):
+        shutil.copyfile(Path(__file__).parent / "pages" / asset, output_dir / "assets" / asset)
+    listed_links = [link for link in report_links if link[0].as_posix() not in UNLISTED_REPORTS]
+    directory_tree = build_directory_tree(listed_links + asset_links)
+    members = directory_members(listed_links, asset_links)
+    render_library_home(reports_dir, output_dir, listed_links, directory_tree, members, available_pinned)
+    render_indexes(listed_links, directory_tree, members, output_dir, available_pinned)
 
 
 def parse_args() -> argparse.Namespace:

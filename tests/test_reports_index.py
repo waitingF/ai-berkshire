@@ -51,6 +51,65 @@ class ReportsIndexTest(unittest.TestCase):
     def items(self):
         return json.loads((self.repo / "reports/index.json").read_text(encoding="utf-8"))["reports"]
 
+    def config(self):
+        return json.loads((self.repo / "reports/_index/config.json").read_text(encoding="utf-8"))
+
+    def test_topic_post_action_registers_and_indexes_only_selected_reports(self):
+        path = "reports/新产业方向/主题 研究-20261002.md"
+        self.write(path, "# 独立专题\n")
+        self.write("reports/新产业方向/同目录私稿.md", "# 不纳入索引\n")
+        self.write("reports/茅台/中文 历史报告.md", "# 未暂存的标题\n")
+        self.run_index("--index-topic-report", path)
+        self.run_index("--index-topic-report", path)
+        self.run_index("--check")
+
+        self.assertEqual(self.config()["themes"].count("新产业方向"), 1)
+        self.assertEqual(self.git("diff", "--cached", "--name-only", "-z").stdout, path + "\0")
+        by_path = {item["path"]: item for item in self.items()}
+        self.assertEqual(by_path[path]["bucket"], "专题")
+        self.assertEqual(by_path[path]["group"], "新产业方向")
+        self.assertEqual(by_path["reports/茅台/中文 历史报告.md"]["title"], "历史报告")
+        self.assertNotIn("reports/新产业方向/同目录私稿.md", by_path)
+
+    def test_parallel_post_actions_preserve_both_registrations(self):
+        company = "reports/新公司/公司研究-20261002.md"
+        topic = "reports/新专题/行业研究-20261002.md"
+        self.write(company, "# 公司报告\n")
+        self.write(topic, "# 专题报告\n")
+        commands = [("--index-company-report", company), ("--index-topic-report", topic)]
+        processes = [
+            subprocess.Popen([sys.executable, "tools/reports_index.py", *args], cwd=self.repo,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            for args in commands
+        ]
+        for process in processes:
+            out, err = process.communicate(timeout=15)
+            self.assertEqual(process.returncode, 0, out + err)
+        self.assertIn("新公司", self.config()["companies"])
+        self.assertIn("新专题", self.config()["themes"])
+        self.assertEqual({item["path"]: item["bucket"] for item in self.items()}[company], "公司")
+        self.assertEqual({item["path"]: item["bucket"] for item in self.items()}[topic], "专题")
+        self.run_index("--check")
+
+    def test_topic_post_action_respects_existing_categories_and_ignored_files(self):
+        self.write(".gitignore", "reports/私有/\n")
+        self.write("reports/私有/专题研究.md", "# 私有定稿\n")
+        self.write("reports/茅台/新研究.md", "# 茅台新报告\n")
+        self.write("reports/bottleneck-map/行业扫描.md", "# 扫描\n")
+        before = self.config()
+        for path in ("reports/私有/专题研究.md", "reports/茅台/新研究.md",
+                     "reports/bottleneck-map/行业扫描.md"):
+            self.run_index("--index-topic-report", path, expected=1)
+        self.assertEqual(self.config(), before)
+        self.assertEqual(self.git("diff", "--cached", "--name-only").stdout, "")
+
+        path = "reports/跨公司比较-20261002.md"
+        self.write(path, "# 跨公司比较\n")
+        self.run_index("--index-topic-report", path)
+        indexed = {item["path"]: item for item in self.items()}
+        self.assertEqual(indexed[path]["group"], "综合与横评")
+        self.assertEqual(self.config(), before)
+
     def test_local_drafts_ignored_files_and_intent_to_add_are_not_published(self):
         self.write(".gitignore", "reports/私有/\n")
         for path in ("reports/七公司投资研究-20261002/茅台/报告-20261002.md",

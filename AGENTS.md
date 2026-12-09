@@ -66,6 +66,11 @@ DeepSeek Harness users.
   `python3 tools/financial_rigor.py ...`
 - Use report audit tooling before treating generated research as publishable:
   `python3 tools/report_audit.py ...`
+- After finalizing repository research, use
+  `python3 tools/reports_index.py --index-company-report <final-report>` for
+  a company report or `--index-topic-report <final-report>` for a topic report.
+  Pass only public-ready reports intended for the research library. The command
+  stages the specified reports, registers new groups, and refreshes the indexes.
 - Clearly label low-confidence conclusions, incomplete data, and source gaps.
 - This project is for learning and research, not investment advice.
 
