@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2218 份报告（含底稿）· 220 家公司 · 28 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-11-30。
+> 📊 全部 2327 份报告（含底稿）· 254 家公司 · 28 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-09。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,18 +676,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2218 份报告 · 220 家公司 · 28 个专题 · 更新至 2026-11-30
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2327 份报告 · 254 家公司 · 28 个专题 · 更新至 2026-12-09
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
-| 2026-11-30 | [飞利浦（NYSE: PHG）研究报告](reports/飞利浦/飞利浦-research-20261130.md) | 飞利浦 |
-| 2026-11-30 | [康宁（GLW）研究报告](reports/康宁/康宁-research-20261130.md) | 康宁 |
-| 2026-11-30 | [标的触发监控日报](reports/trigger-scan/trigger-scan-latest.md) | trigger-scan |
-| 2026-11-30 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
-| 2026-11-30 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261130.md) | daily-monitor |
-| 2026-11-30 | [Veeva Systems（VEEV）投资研究：一门好生意，一个不便宜的价格](reports/Veeva/Veeva-research-20261130.md) | Veeva |
+| 2026-12-09 | [英伟达（NASDAQ NVDA）投资研究｜复任之后，先等财务披露](reports/英伟达/英伟达-research-20261209.md) | 英伟达 |
+| 2026-12-09 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
+| 2026-12-09 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261209.md) | daily-monitor |
+| 2026-12-08 | [东山精密（002384.SZ）研究报告](reports/东山精密/东山精密-research-20261208.md) | 东山精密 |
+| 2026-12-07 | [康方生物（09926.HK）投资研究报告](reports/康方生物/康方生物-research-20261207.md) | 康方生物 |
+| 2026-12-07 | [亚马逊（AMZN）研究报告](reports/亚马逊/亚马逊-research-20261207.md) | 亚马逊 |
 
 <!-- REPORTS-INDEX:END -->
 
