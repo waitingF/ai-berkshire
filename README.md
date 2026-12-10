@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2342 份报告（含底稿）· 239 家公司 · 42 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-10。
+> 📊 全部 2352 份报告（含底稿）· 239 家公司 · 43 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-10。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,18 +676,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2342 份报告 · 239 家公司 · 42 个专题 · 更新至 2026-12-10
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2352 份报告 · 239 家公司 · 43 个专题 · 更新至 2026-12-10
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
+| 2026-12-10 | [苹果（AAPL）研究报告](reports/苹果/苹果-research-20261210.md) | 苹果 |
 | 2026-12-10 | [英伟达（NASDAQ NVDA）FY2027 Q3 正式季报复核｜申报完成，治理与回款仍待验证](reports/英伟达/英伟达-research-20261210.md) | 英伟达 |
+| 2026-12-10 | [白酒行业漏斗研究报告](reports/白酒周期/白酒-funnel-20261210.md) | 白酒周期 |
 | 2026-12-10 | [三星电子投资研究｜HBM回归，现金流已兑现，价格仍缺安全边际](reports/存储/三星电子-research-20261210.md) | 存储 |
+| 2026-12-10 | [券商行业漏斗筛选研究报告](reports/券商行业/券商行业-funnel-20261210.md) | 券商行业 |
 | 2026-12-10 | [lululemon（NASDAQ: LULU）投资研究｜美洲同店继续下滑](reports/lululemon/lululemon-research-20261210.md) | lululemon |
-| 2026-12-10 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
-| 2026-12-10 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261210.md) | daily-monitor |
-| 2026-12-09 | [高速光互联行业漏斗研究报告](reports/高速光互联/高速光互联-funnel-20261209.md) | 高速光互联 |
 
 <!-- REPORTS-INDEX:END -->
 

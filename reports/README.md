@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2342 份报告** · **239 家公司** · **42 个专题** · 最近更新 2026-12-10
+**2352 份报告** · **239 家公司** · **43 个专题** · 最近更新 2026-12-10
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,11 +14,21 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-10 | [苹果（AAPL）研究报告](苹果/苹果-research-20261210.md) | 苹果 | 研究 |
 | 2026-12-10 | [英伟达（NASDAQ NVDA）FY2027 Q3 正式季报复核｜申报完成，治理与回款仍待验证](英伟达/英伟达-research-20261210.md) | 英伟达 | 研究 |
+| 2026-12-10 | [白酒行业漏斗研究报告](白酒周期/白酒-funnel-20261210.md) | 白酒周期 | 筛选 |
 | 2026-12-10 | [三星电子投资研究｜HBM回归，现金流已兑现，价格仍缺安全边际](存储/三星电子-research-20261210.md) | 存储 | 研究 |
+| 2026-12-10 | [券商行业漏斗筛选研究报告](券商行业/券商行业-funnel-20261210.md) | 券商行业 | 筛选 |
 | 2026-12-10 | [lululemon（NASDAQ: LULU）投资研究｜美洲同店继续下滑](lululemon/lululemon-research-20261210.md) | lululemon | 研究 |
 | 2026-12-10 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-10 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261210.md) | daily-monitor | 研究 |
+| 2026-12-10 | [中国神华（601088.SH / 01088.HK）研究报告](china-shenhua/中国神华-research-20261210.md) | 中国神华 | 研究 |
+| 2026-12-10 | [特斯拉（TSLA）研究报告](Tesla/Tesla-research-20261210.md) | Tesla | 研究 |
+| 2026-12-10 | [Sea Limited（NYSE: SE）研究报告](SE/SE-research-20261210.md) | SE | 研究 |
+| 2026-12-10 | [Rocket Lab（NASDAQ: RKLB）研究报告](RKLB/RKLB-research-20261210.md) | RKLB | 研究 |
+| 2026-12-10 | [英特尔（Intel，NASDAQ: INTC）研究报告](Intel/Intel-research-20261210.md) | Intel | 研究 |
+| 2026-12-10 | [Alphabet（GOOGL）研究报告](Google/Google-research-20261210.md) | Google | 研究 |
+| 2026-12-10 | [AppLovin（NASDAQ: APP）研究报告](AppLovin/AppLovin-research-20261210.md) | AppLovin | 研究 |
 | 2026-12-09 | [高速光互联行业漏斗研究报告](高速光互联/高速光互联-funnel-20261209.md) | 高速光互联 | 筛选 |
 | 2026-12-09 | [金盘科技（688676）研究报告](金盘科技/金盘科技-research-20261209.md) | 金盘科技 | 研究 |
 | 2026-12-09 | [英伟达（NASDAQ NVDA）投资研究｜复任之后，先等财务披露](英伟达/英伟达-research-20261209.md) | 英伟达 | 研究 |
@@ -44,16 +54,6 @@
 | 2026-12-06 | [Intuit（INTU）研究报告](Intuit/Intuit-research-20261206.md) | Intuit | 研究 |
 | 2026-12-06 | [AI 应用领域产业链投资研究报告](AI应用/AI应用领域产业链投资研究报告-20261206.md) | AI应用 | 研究 |
 | 2026-12-05 | [钧达股份（02865.HK／002865.SZ）研究报告](钧达股份/钧达股份-research-20261205.md) | 钧达股份 | 研究 |
-| 2026-12-05 | [钧达股份 A/H 股投资决策](钧达股份/钧达股份-decision-20261205.md) | 钧达股份 | 研究 |
-| 2026-12-05 | [赛力斯 A/H 股投资决策](赛力斯/赛力斯-decision-20261205.md) | 赛力斯 | 研究 |
-| 2026-12-05 | [英维克投资决策](英维克/英维克-decision-20261205.md) | 英维克 | 研究 |
-| 2026-12-05 | [美团-W（03690.HK）投资研究｜三季报后的现金回报](美团/美团-research-20261205.md) | 美团 | 研究 |
-| 2026-12-05 | [神火股份投资决策](神火股份/神火股份-decision-20261205.md) | 神火股份 | 研究 |
-| 2026-12-05 | [晶泰科技港股投资决策](晶泰科技/晶泰科技-decision-20261205.md) | 晶泰科技 | 研究 |
-| 2026-12-05 | [招商银行投资决策](招商银行/招商银行-decision-20261205.md) | 招商银行 | 研究 |
-| 2026-12-05 | [天齐锂业 A/H 股投资决策](天齐锂业/天齐锂业-decision-20261205.md) | 天齐锂业 | 研究 |
-| 2026-12-05 | [唯品会（NYSE: VIPS）投资研究｜三季报后重估现金安全边际](唯品会/唯品会-research-20261205.md) | 唯品会 | 研究 |
-| 2026-12-05 | [五粮液投资决策](五粮液/五粮液-decision-20261205.md) | 五粮液 | 研究 |
 
 ---
 
@@ -1222,6 +1222,24 @@
 </details>
 
 <details markdown="1">
+<summary><b>Google</b> · 12 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [Alphabet（GOOGL）研究报告](Google/Google-research-20261210.md) — 研究
+- `2026-11-06` [Alphabet／Google（GOOGL / GOOG）研究报告](Google/Google-research-20261106.md) — 研究
+- `2026-11-04` [谷歌（Alphabet）研究报告：搜索还在增长，AI 投入何时变成股东现金？](Google/谷歌研究报告-20261104.md) — 研究
+- `2026-07-23` [Alphabet（Google）财报精读 — 2026Q2](Google/Google-earnings-2026Q2.md) — 财报
+- `2026-07-23` [Alphabet（Google）巴菲特买入前 Checklist](Google/Google-checklist-20260723.md) — 研究
+- `2026-07-18` [Alphabet（Google）投资研究 — 最终报告](Google/最终报告.md) — 研究
+- `2026-07-18` [Alphabet（Google）巴菲特买入前 Checklist](Google/Google-checklist-20260718.md) — 研究
+- `2026-07-18` [Alphabet（Google）商业模式、护城河与用户价值分析](Google/01-商业模式分析-段永平视角.md) — 研究
+- `2026-07-18` [Alphabet（GOOGL/GOOG）财务与估值分析｜巴菲特视角](Google/02-财务估值分析-巴菲特视角.md) — 估值仓位
+- `2026-07-18` [Alphabet（GOOGL/GOOG）行业格局与竞争态势分析](Google/03-行业竞争分析-芒格视角.md) — 研究
+- `2026-07-18` [Alphabet（GOOGL/GOOG）投资风险与管理层质量评估](Google/04-风险管理层评估-李录视角.md) — 组织管理
+- `2026-06-23` [Alphabet (Google) 投资研究报告](Google/Google-Alphabet投资研究报告-20260623.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Mastercard</b> · 12 份 · 最近 2026-11-24</summary>
 
 - `2026-11-24` [Mastercard（MA）研究报告](Mastercard/Mastercard-research-20261124.md) — 研究
@@ -1334,23 +1352,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>Google</b> · 11 份 · 最近 2026-11-06</summary>
-
-- `2026-11-06` [Alphabet／Google（GOOGL / GOOG）研究报告](Google/Google-research-20261106.md) — 研究
-- `2026-11-04` [谷歌（Alphabet）研究报告：搜索还在增长，AI 投入何时变成股东现金？](Google/谷歌研究报告-20261104.md) — 研究
-- `2026-07-23` [Alphabet（Google）财报精读 — 2026Q2](Google/Google-earnings-2026Q2.md) — 财报
-- `2026-07-23` [Alphabet（Google）巴菲特买入前 Checklist](Google/Google-checklist-20260723.md) — 研究
-- `2026-07-18` [Alphabet（Google）投资研究 — 最终报告](Google/最终报告.md) — 研究
-- `2026-07-18` [Alphabet（Google）巴菲特买入前 Checklist](Google/Google-checklist-20260718.md) — 研究
-- `2026-07-18` [Alphabet（Google）商业模式、护城河与用户价值分析](Google/01-商业模式分析-段永平视角.md) — 研究
-- `2026-07-18` [Alphabet（GOOGL/GOOG）财务与估值分析｜巴菲特视角](Google/02-财务估值分析-巴菲特视角.md) — 估值仓位
-- `2026-07-18` [Alphabet（GOOGL/GOOG）行业格局与竞争态势分析](Google/03-行业竞争分析-芒格视角.md) — 研究
-- `2026-07-18` [Alphabet（GOOGL/GOOG）投资风险与管理层质量评估](Google/04-风险管理层评估-李录视角.md) — 组织管理
-- `2026-06-23` [Alphabet (Google) 投资研究报告](Google/Google-Alphabet投资研究报告-20260623.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>Qualcomm</b> · 11 份 · 最近 2026-11-19</summary>
 
 - `2026-11-19` [高通 Qualcomm（QCOM）研究报告](Qualcomm/Qualcomm-research-20261119.md) — 研究
@@ -1459,6 +1460,26 @@
 </details>
 
 <details markdown="1">
+<summary><b>SE</b> · 10 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [Sea Limited（NYSE: SE）研究报告](SE/SE-research-20261210.md) — 研究
+- `2026-10-31` [Sea Limited（NYSE:SE）研究报告](SE/SE-research-20261031.md) — 研究
+
+*Sea-Cloud*
+
+- `2026-10-20` [Sea Cloud 风险与管理层研究](SE/Sea-Cloud-20261020/04-风险管理层评估-李录视角.md) — 组织管理
+- `2026-10-20` [Sea Cloud 财务与资本配置研究](SE/Sea-Cloud-20261020/02-财务估值分析-巴菲特视角.md) — 估值仓位
+- `2026-10-20` [Sea Cloud 行业竞争研究](SE/Sea-Cloud-20261020/03-行业竞争分析-芒格视角.md) — 研究
+- `2026-10-20` [Sea Cloud 战略研究报告](SE/Sea-Cloud-20261020/最终报告.md) — 研究
+- `2026-10-20` [Sea Cloud 商业模式研究](SE/Sea-Cloud-20261020/01-商业模式分析-段永平视角.md) — 研究
+
+- `2026-10-08` [Sea Limited（SE）研究报告](SE/SE-thesis-drift-20261008.md) — 研究
+- `2026-09-01` [Sea Limited（SE）研究报告](SE/SE-research-20260901.md) — 研究
+- `2026-07-16` [Sea Limited（SE / Shopee）投资研究报告](SE/SE-research-20260716.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>liblibAI</b> · 10 份 · 最近 2026-06-21</summary>
 
 - `2026-06-21` [LiblibAI（演语科技）投资研究报告](liblibAI/liblibAI-research-20260621.md) — 研究
@@ -1507,25 +1528,6 @@
 - `2026-04-25` [永新股份风险评估与管理层质量评估 - 李录视角](永新股份-deepseek分析/04-风险管理层评估-李录视角.md) — 组织管理
 - `2026-04-25` [永新股份财务估值分析 - 巴菲特视角](永新股份-deepseek分析/02-财务估值分析-巴菲特视角.md) — 估值仓位
 - `2026-04-25` [永新股份商业模式分析 - 段永平视角](永新股份-deepseek分析/01-商业模式分析-段永平视角.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>SE</b> · 9 份 · 最近 2026-10-31</summary>
-
-- `2026-10-31` [Sea Limited（NYSE:SE）研究报告](SE/SE-research-20261031.md) — 研究
-
-*Sea-Cloud*
-
-- `2026-10-20` [Sea Cloud 风险与管理层研究](SE/Sea-Cloud-20261020/04-风险管理层评估-李录视角.md) — 组织管理
-- `2026-10-20` [Sea Cloud 财务与资本配置研究](SE/Sea-Cloud-20261020/02-财务估值分析-巴菲特视角.md) — 估值仓位
-- `2026-10-20` [Sea Cloud 行业竞争研究](SE/Sea-Cloud-20261020/03-行业竞争分析-芒格视角.md) — 研究
-- `2026-10-20` [Sea Cloud 战略研究报告](SE/Sea-Cloud-20261020/最终报告.md) — 研究
-- `2026-10-20` [Sea Cloud 商业模式研究](SE/Sea-Cloud-20261020/01-商业模式分析-段永平视角.md) — 研究
-
-- `2026-10-08` [Sea Limited（SE）研究报告](SE/SE-thesis-drift-20261008.md) — 研究
-- `2026-09-01` [Sea Limited（SE）研究报告](SE/SE-research-20260901.md) — 研究
-- `2026-07-16` [Sea Limited（SE / Shopee）投资研究报告](SE/SE-research-20260716.md) — 研究
 
 </details>
 
@@ -1880,6 +1882,18 @@
 </details>
 
 <details markdown="1">
+<summary><b>AppLovin</b> · 6 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [AppLovin（NASDAQ: APP）研究报告](AppLovin/AppLovin-research-20261210.md) — 研究
+- `2026-10-31` [AppLovin（NASDAQ:APP）研究报告](AppLovin/AppLovin-research-20261031.md) — 研究
+- `2026-10-07` [AppLovin（APP）近两周下跌归因报告](AppLovin/AppLovin-news-20261007.md) — 研究
+- `2026-08-31` [AppLovin（NASDAQ: APP）2026Q2 财报精读](AppLovin/AppLovin-earnings-2026Q2.md) — 财报
+- `2026-08-07` [AppLovin（APP）买入前 Checklist](AppLovin/AppLovin-checklist-20260807.md) — 研究
+- `2026-08-06` [AppLovin（NASDAQ: APP）投资研究报告](AppLovin/AppLovin-research-20260806.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>字节跳动</b> · 6 份 · 最近 2026-05-22</summary>
 
 
@@ -1948,17 +1962,6 @@
 - `2026-07-07` [深演智能（02723.HK）财务与估值分析](深演智能/02-财务估值分析-巴菲特视角.md) — 估值仓位
 - `2026-07-07` [深演智能（02723.HK）投资研究报告](深演智能/最终报告.md) — 研究
 - `2026-07-07` [深演智能（02723.HK）商业模式分析](深演智能/01-商业模式分析-段永平视角.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>AppLovin</b> · 5 份 · 最近 2026-10-31</summary>
-
-- `2026-10-31` [AppLovin（NASDAQ:APP）研究报告](AppLovin/AppLovin-research-20261031.md) — 研究
-- `2026-10-07` [AppLovin（APP）近两周下跌归因报告](AppLovin/AppLovin-news-20261007.md) — 研究
-- `2026-08-31` [AppLovin（NASDAQ: APP）2026Q2 财报精读](AppLovin/AppLovin-earnings-2026Q2.md) — 财报
-- `2026-08-07` [AppLovin（APP）买入前 Checklist](AppLovin/AppLovin-checklist-20260807.md) — 研究
-- `2026-08-06` [AppLovin（NASDAQ: APP）投资研究报告](AppLovin/AppLovin-research-20260806.md) — 研究
 
 </details>
 
@@ -2040,6 +2043,16 @@
 </details>
 
 <details markdown="1">
+<summary><b>Intel</b> · 4 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [英特尔（Intel，NASDAQ: INTC）研究报告](Intel/Intel-research-20261210.md) — 研究
+- `2026-11-06` [英特尔（Intel，NASDAQ: INTC）研究报告](Intel/Intel-research-20261106.md) — 研究
+- `2026-08-26` [英特尔（NASDAQ: INTC）研究报告](Intel/Intel-research-20260826.md) — 研究
+- `2026-06-23` [英特尔（NASDAQ: INTC）投资研究报告](Intel/Intel-investment-research-20260623.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>PayPal</b> · 4 份 · 最近 2026-11-29</summary>
 
 - `2026-11-29` [PayPal（NASDAQ: PYPL）研究报告](PayPal/PayPal-research-20261129.md) — 研究
@@ -2050,6 +2063,16 @@
 - `2026-06-07` [PayPal：8倍市盈率的支付巨头，是捡便宜还是接飞刀？](PayPal/《看懂PayPal》/01-PayPal-8倍PE的支付巨头是捡便宜还是接飞刀.md) — 深度系列
 
 - `2026-06-07` [PayPal（PYPL）深度研究报告](PayPal/PayPal-深度研究报告-20260607.md) — 深度系列
+
+</details>
+
+<details markdown="1">
+<summary><b>RKLB</b> · 4 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [Rocket Lab（NASDAQ: RKLB）研究报告](RKLB/RKLB-research-20261210.md) — 研究
+- `2026-10-31` [Rocket Lab Corporation（NASDAQ:RKLB）研究报告](RKLB/RKLB-research-20261031.md) — 研究
+- `2026-08-31` [Rocket Lab（NASDAQ: RKLB）投资研究报告](RKLB/RKLB-research-20260831.md) — 研究
+- `2026-06-24` [Rocket Lab USA (RKLB) 投资研究报告](RKLB/RKLB-investment-research.md) — 研究
 
 </details>
 
@@ -2070,6 +2093,16 @@
 - `2026-11-24` [SpaceX 2026-11-24 计算与交叉验证记录](SpaceX/SpaceX-validation-20261124.md) — 研究
 - `2026-06-23` [SpaceX (SPCX) 投资研究报告](SpaceX/SpaceX-research-20260623.md) — 研究
 - `2026-05-21` [一个季度烧掉88亿：逐字拆解SpaceX 280页招股书](SpaceX/SpaceX-IPO-招股书深度拆解-20260521.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Tesla</b> · 4 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [特斯拉（TSLA）研究报告](Tesla/Tesla-research-20261210.md) — 研究
+- `2026-07-23` [特斯拉（Tesla）财报精读 — 2026Q2](Tesla/Tesla-earnings-2026Q2.md) — 财报
+- `2026-07-02` [特斯拉（Tesla, TSLA）投资研究报告](Tesla/特斯拉投资研究报告-20260702.md) — 研究
+- `2026-06-24` [特斯拉（TSLA）投资研究报告](Tesla/Tesla-research-20260624.md) — 研究
 
 </details>
 
@@ -2164,6 +2197,16 @@
 </details>
 
 <details markdown="1">
+<summary><b>苹果</b> · 4 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [苹果（AAPL）研究报告](苹果/苹果-research-20261210.md) — 研究
+- `2026-10-19` [苹果（AAPL）投资研究报告](苹果/苹果投资研究报告-20261019.md) — 研究
+- `2026-08-01` [苹果（AAPL）FY2026 Q3 财报精读](苹果/苹果-earnings-FY2026Q3.md) — 财报
+- `2026-07-13` [苹果（AAPL）投资研究报告](苹果/苹果-research-20260713.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>赛力斯</b> · 4 份 · 最近 2026-12-05</summary>
 
 - `2026-12-05` [赛力斯 A/H 股投资决策](赛力斯/赛力斯-decision-20261205.md) — 研究
@@ -2231,15 +2274,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>Intel</b> · 3 份 · 最近 2026-11-06</summary>
-
-- `2026-11-06` [英特尔（Intel，NASDAQ: INTC）研究报告](Intel/Intel-research-20261106.md) — 研究
-- `2026-08-26` [英特尔（NASDAQ: INTC）研究报告](Intel/Intel-research-20260826.md) — 研究
-- `2026-06-23` [英特尔（NASDAQ: INTC）投资研究报告](Intel/Intel-investment-research-20260623.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>Palantir</b> · 3 份 · 最近 2026-11-26</summary>
 
 - `2026-11-26` [Palantir（PLTR）研究报告](Palantir/Palantir-research-20261126.md) — 研究
@@ -2258,29 +2292,11 @@
 </details>
 
 <details markdown="1">
-<summary><b>RKLB</b> · 3 份 · 最近 2026-10-31</summary>
-
-- `2026-10-31` [Rocket Lab Corporation（NASDAQ:RKLB）研究报告](RKLB/RKLB-research-20261031.md) — 研究
-- `2026-08-31` [Rocket Lab（NASDAQ: RKLB）投资研究报告](RKLB/RKLB-research-20260831.md) — 研究
-- `2026-06-24` [Rocket Lab USA (RKLB) 投资研究报告](RKLB/RKLB-investment-research.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>Rheinmetall</b> · 3 份 · 最近 2026-12-02</summary>
 
 - `2026-12-02` [莱茵金属 Rheinmetall（RHM.DE）投资研究精简版](Rheinmetall/Rheinmetall-research-20261202.md) — 研究
 - `2026-08-17` [莱茵金属（ETR:RHM）多头论证 —— 对既有看空报告的对抗性检验](Rheinmetall/Rheinmetall-多头论证-20260817.md) — 研究
 - `2026-08-17` [莱茵金属 Rheinmetall AG（ETR:RHM）投资研究报告](Rheinmetall/Rheinmetall-investment-research-20260817.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Tesla</b> · 3 份 · 最近 2026-07-23</summary>
-
-- `2026-07-23` [特斯拉（Tesla）财报精读 — 2026Q2](Tesla/Tesla-earnings-2026Q2.md) — 财报
-- `2026-07-02` [特斯拉（Tesla, TSLA）投资研究报告](Tesla/特斯拉投资研究报告-20260702.md) — 研究
-- `2026-06-24` [特斯拉（TSLA）投资研究报告](Tesla/Tesla-research-20260624.md) — 研究
 
 </details>
 
@@ -2389,15 +2405,6 @@
 - `2026-12-05` [英维克投资决策](英维克/英维克-decision-20261205.md) — 研究
 - `2026-07-07` [英维克（002837.SZ）投资研究报告](英维克/英维克-research-20260707.md) — 研究
 - `2026-07-06` [英维克（002837.SZ）投资研究报告](英维克/英维克投资研究报告-20260706.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>苹果</b> · 3 份 · 最近 2026-10-19</summary>
-
-- `2026-10-19` [苹果（AAPL）投资研究报告](苹果/苹果投资研究报告-20261019.md) — 研究
-- `2026-08-01` [苹果（AAPL）FY2026 Q3 财报精读](苹果/苹果-earnings-FY2026Q3.md) — 财报
-- `2026-07-13` [苹果（AAPL）投资研究报告](苹果/苹果-research-20260713.md) — 研究
 
 </details>
 
@@ -2614,6 +2621,14 @@
 
 - `2026-10-31` [中国核电（601985.SH）研究报告](中国核电/中国核电-research-20261031.md) — 研究
 - `2026-10-16` [中国核电（601985.SH）研究报告](中国核电/中国核电-research-20261016.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>中国神华</b> · 2 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [中国神华（601088.SH / 01088.HK）研究报告](china-shenhua/中国神华-research-20261210.md) — 研究
+- `2026-06-23` [中国神华（601088.SH / 1088.HK）投资研究报告](china-shenhua/china-shenhua-investment-research-20260623.md) — 研究
 
 </details>
 
@@ -3056,13 +3071,6 @@
 <summary><b>世运电路</b> · 1 份 · 最近 2026-11-29</summary>
 
 - `2026-11-29` [世运电路（603920.SH）研究报告](世运电路/世运电路-research-20261129.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>中国神华</b> · 1 份 · 最近 2026-06-23</summary>
-
-- `2026-06-23` [中国神华（601088.SH / 1088.HK）投资研究报告](china-shenhua/china-shenhua-investment-research-20260623.md) — 研究
 
 </details>
 
@@ -3675,6 +3683,16 @@
 </details>
 
 <details markdown="1">
+<summary><b>白酒周期</b> · 4 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [白酒行业漏斗研究报告](白酒周期/白酒-funnel-20261210.md) — 筛选
+- `2026-06-25` [白酒跌了65%，现在是黄金坑还是价值陷阱？](白酒周期/招商中证白酒指数C-公众号-20260625.md) — 公众号
+- `2026-06-25` [招商中证白酒指数C（012414）投资研究报告](白酒周期/招商中证白酒指数C-投资研究-20260625.md) — 研究
+- `2026-05-03` [白酒周期见底深度研究：还要多久走出来？](白酒周期/白酒周期见底研究-team-20260503.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>MiniMax-智谱对比</b> · 3 份 · 最近 2026-09-01</summary>
 
 - `2026-09-01` [智谱和 MiniMax，半年烧掉了几乎一样多的钱](MiniMax-智谱对比/智谱vsMiniMax-2026中报对比-公众号精简版-20260901.md) — 财报
@@ -3689,15 +3707,6 @@
 - `2026-09-12` [早期年度财务补录（用于重建长历史估值序列）](持仓估值分位与未来盈利-20260912/早期年度财务补录.md) — 估值仓位
 - `2026-09-12` [十家中概都便宜，只有两家不在历史低位](持仓估值分位与未来盈利-20260912/公众号-中概十公司估值分位与未来盈利-20260912.md) — 公众号
 - `2026-09-12` [中概十公司估值分位与未来盈利研究：腾讯、拼多多、快手、美团、阿里巴巴、京东、网易、百度、小米、携程](持仓估值分位与未来盈利-20260912/中概十公司估值分位与未来盈利研究-20260912.md) — 估值仓位
-
-</details>
-
-<details markdown="1">
-<summary><b>白酒周期</b> · 3 份 · 最近 2026-06-25</summary>
-
-- `2026-06-25` [白酒跌了65%，现在是黄金坑还是价值陷阱？](白酒周期/招商中证白酒指数C-公众号-20260625.md) — 公众号
-- `2026-06-25` [招商中证白酒指数C（012414）投资研究报告](白酒周期/招商中证白酒指数C-投资研究-20260625.md) — 研究
-- `2026-05-03` [白酒周期见底深度研究：还要多久走出来？](白酒周期/白酒周期见底研究-team-20260503.md) — 研究
 
 </details>
 
@@ -3786,6 +3795,13 @@
 <summary><b>全球高股息</b> · 1 份 · 最近 2026-12-06</summary>
 
 - `2026-12-06` [全球高股息标的产业链投资研究报告](全球高股息/全球高股息产业链投资研究报告-20261206.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>券商行业</b> · 1 份 · 最近 2026-12-10</summary>
+
+- `2026-12-10` [券商行业漏斗筛选研究报告](券商行业/券商行业-funnel-20261210.md) — 筛选
 
 </details>
 
