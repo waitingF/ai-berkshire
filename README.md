@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2355 份报告（含底稿）· 239 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-11。
+> 📊 全部 2356 份报告（含底稿）· 239 家公司 · 45 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-11。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,18 +676,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2355 份报告 · 239 家公司 · 44 个专题 · 更新至 2026-12-11
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2356 份报告 · 239 家公司 · 45 个专题 · 更新至 2026-12-11
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
+| 2026-12-11 | [中国《十五五》专栏 3 高端医疗器械产业链与研究机会](reports/高端医疗器械/高端医疗器械-industry-20261211.md) | 高端医疗器械 |
 | 2026-12-11 | [生物医药产业链投资研究报告](reports/生物医药/生物医药产业链投资研究报告-20261211.md) | 生物医药 |
 | 2026-12-11 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
 | 2026-12-11 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261211.md) | daily-monitor |
 | 2026-12-10 | [苹果（AAPL）研究报告](reports/苹果/苹果-research-20261210.md) | 苹果 |
 | 2026-12-10 | [英伟达（NASDAQ NVDA）FY2027 Q3 正式季报复核｜申报完成，治理与回款仍待验证](reports/英伟达/英伟达-research-20261210.md) | 英伟达 |
-| 2026-12-10 | [白酒行业漏斗研究报告](reports/白酒周期/白酒-funnel-20261210.md) | 白酒周期 |
 
 <!-- REPORTS-INDEX:END -->
 
