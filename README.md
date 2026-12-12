@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2355 份报告（含底稿）· 239 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-11。
+> 📊 全部 2366 份报告（含底稿）· 240 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-12。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,18 +676,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2355 份报告 · 239 家公司 · 44 个专题 · 更新至 2026-12-11
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2366 份报告 · 240 家公司 · 44 个专题 · 更新至 2026-12-12
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
-| 2026-12-11 | [生物医药产业链投资研究报告](reports/生物医药/生物医药产业链投资研究报告-20261211.md) | 生物医药 |
-| 2026-12-11 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
-| 2026-12-11 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261211.md) | daily-monitor |
-| 2026-12-10 | [苹果（AAPL）研究报告](reports/苹果/苹果-research-20261210.md) | 苹果 |
-| 2026-12-10 | [英伟达（NASDAQ NVDA）FY2027 Q3 正式季报复核｜申报完成，治理与回款仍待验证](reports/英伟达/英伟达-research-20261210.md) | 英伟达 |
-| 2026-12-10 | [白酒行业漏斗研究报告](reports/白酒周期/白酒-funnel-20261210.md) | 白酒周期 |
+| 2026-12-12 | [长江电力投资决策](reports/长江电力/长江电力-decision-20261212.md) | 长江电力 |
+| 2026-12-12 | [藏格矿业投资决策](reports/藏格矿业/藏格矿业-decision-20261212.md) | 藏格矿业 |
+| 2026-12-12 | [美的集团投资决策](reports/美的集团/美的集团-decision-20261212.md) | 美的集团 |
+| 2026-12-12 | [浦发银行投资决策](reports/浦发银行/浦发银行-decision-20261212.md) | 浦发银行 |
+| 2026-12-12 | [江波龙（301308.SZ／09976.HK）投资决策](reports/江波龙/江波龙-decision-20261212.md) | 江波龙 |
+| 2026-12-12 | [极视角投资决策](reports/极视角/极视角-decision-20261212.md) | 极视角 |
 
 <!-- REPORTS-INDEX:END -->
 
