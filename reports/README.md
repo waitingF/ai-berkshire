@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2368 份报告** · **242 家公司** · **44 个专题** · 最近更新 2026-12-14
+**2370 份报告** · **242 家公司** · **44 个专题** · 最近更新 2026-12-14
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,8 +14,11 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-14 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
+| 2026-12-14 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261214.md) | daily-monitor | 研究 |
 | 2026-12-14 | [Nebius Group（NASDAQ: NBIS）投资研究](Nebius%20Group/Nebius%20Group-research-20261214.md) | Nebius Group | 研究 |
 | 2026-12-14 | [博通 Broadcom（NASDAQ: AVGO）投资研究](Broadcom/Broadcom-research-20261214.md) | Broadcom | 研究 |
+| 2026-12-14 | [Albemarle（NYSE: ALB）投资研究](Albemarle/Albemarle-research-20261214.md) | Albemarle | 研究 |
 | 2026-12-12 | [长江电力投资决策](长江电力/长江电力-decision-20261212.md) | 长江电力 | 研究 |
 | 2026-12-12 | [藏格矿业投资决策](藏格矿业/藏格矿业-decision-20261212.md) | 藏格矿业 | 研究 |
 | 2026-12-12 | [美的集团投资决策](美的集团/美的集团-decision-20261212.md) | 美的集团 | 研究 |
@@ -28,7 +31,6 @@
 | 2026-12-12 | [赤子城科技投资决策](NewbornTown/赤子城科技-decision-20261212.md) | NewbornTown | 研究 |
 | 2026-12-12 | [大普微投资决策](DapuStor/大普微-decision-20261212.md) | 大普微 | 研究 |
 | 2026-12-11 | [生物医药产业链投资研究报告](生物医药/生物医药产业链投资研究报告-20261211.md) | 生物医药 | 研究 |
-| 2026-12-11 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-11 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261211.md) | daily-monitor | 研究 |
 | 2026-12-10 | [苹果（AAPL）研究报告](苹果/苹果-research-20261210.md) | 苹果 | 研究 |
 | 2026-12-10 | [英伟达（NASDAQ NVDA）FY2027 Q3 正式季报复核｜申报完成，治理与回款仍待验证](英伟达/英伟达-research-20261210.md) | 英伟达 | 研究 |
@@ -36,7 +38,6 @@
 | 2026-12-10 | [三星电子投资研究｜HBM回归，现金流已兑现，价格仍缺安全边际](存储/三星电子-research-20261210.md) | 存储 | 研究 |
 | 2026-12-10 | [券商行业漏斗筛选研究报告](券商行业/券商行业-funnel-20261210.md) | 券商行业 | 筛选 |
 | 2026-12-10 | [lululemon（NASDAQ: LULU）投资研究｜美洲同店继续下滑](lululemon/lululemon-research-20261210.md) | lululemon | 研究 |
-| 2026-12-10 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261210.md) | daily-monitor | 研究 |
 | 2026-12-10 | [中国神华（601088.SH / 01088.HK）研究报告](china-shenhua/中国神华-research-20261210.md) | 中国神华 | 研究 |
 | 2026-12-10 | [特斯拉（TSLA）研究报告](Tesla/Tesla-research-20261210.md) | Tesla | 研究 |
 | 2026-12-10 | [Sea Limited（NYSE: SE）研究报告](SE/SE-research-20261210.md) | SE | 研究 |
@@ -53,7 +54,6 @@
 | 2026-12-09 | [Veeva Systems（NYSE: VEEV）投资研究｜CRM 选型落定，迁移与价格仍待验证](Veeva/Veeva-research-20261209.md) | Veeva | 研究 |
 | 2026-12-09 | [Marvell Technology（NASDAQ: MRVL）投资研究](Marvell/Marvell-research-20261209.md) | Marvell | 研究 |
 | 2026-12-09 | [Guidewire（NYSE: GWRE）投资研究｜迁云兑现，收购回报待证](Guidewire/Guidewire-research-20261209.md) | Guidewire | 研究 |
-| 2026-12-09 | [伊顿（NYSE: ETN）研究报告](Eaton/Eaton-research-20261209.md) | Eaton | 研究 |
 
 ---
 
@@ -2035,6 +2035,16 @@
 </details>
 
 <details markdown="1">
+<summary><b>Albemarle</b> · 4 份 · 最近 2026-12-14</summary>
+
+- `2026-12-14` [Albemarle（NYSE: ALB）投资研究](Albemarle/Albemarle-research-20261214.md) — 研究
+- `2026-10-31` [Albemarle（NYSE:ALB）研究报告](Albemarle/Albemarle-research-20261031.md) — 研究
+- `2026-10-08` [Albemarle（ALB）研究报告](Albemarle/Albemarle-thesis-drift-20261008.md) — 研究
+- `2026-09-01` [Albemarle（NYSE: ALB）投资研究](Albemarle/Albemarle-research-20260901.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Clorox</b> · 4 份 · 最近 2026-11-30</summary>
 
 - `2026-11-30` [高乐氏 Clorox（NYSE: CLX）投资研究：一家停止增长的一流品牌公司，正在用杠杆买增长](Clorox/Clorox-research-20261130.md) — 研究
@@ -2254,15 +2264,6 @@
 - `2026-11-13` [AMD（NASDAQ:AMD）研究报告](AMD/AMD-research-20261113.md) — 研究
 - `2026-08-17` [AMD（NASDAQ: AMD）2026Q2 财报精读](AMD/AMD-earnings-2026Q2.md) — 财报
 - `2026-08-04` [AMD（NASDAQ: AMD）投资研究报告](AMD/AMD-research-20260804.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Albemarle</b> · 3 份 · 最近 2026-10-31</summary>
-
-- `2026-10-31` [Albemarle（NYSE:ALB）研究报告](Albemarle/Albemarle-research-20261031.md) — 研究
-- `2026-10-08` [Albemarle（ALB）研究报告](Albemarle/Albemarle-thesis-drift-20261008.md) — 研究
-- `2026-09-01` [Albemarle（NYSE: ALB）投资研究](Albemarle/Albemarle-research-20260901.md) — 研究
 
 </details>
 

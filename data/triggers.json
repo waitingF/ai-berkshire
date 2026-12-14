@@ -944,8 +944,9 @@
       "codes": {
         "US": "usALB"
       },
-      "source": "Albemarle investment-research 2026-10-31；完整八步、优先股摊薄及三年/十年估值复核",
+      "source": "Albemarle investment-research 2026-12-14；Q3、Kemerton 退出现金和完全转换估值复核；替代 2026-10-31 价带",
       "links": [
+        "reports/Albemarle/Albemarle-research-20261214.md",
         "reports/Albemarle/Albemarle-research-20261031.md",
         "reports/Albemarle/Albemarle-thesis-drift-20261008.md",
         "reports/Albemarle/Albemarle-research-20260901.md"
@@ -954,19 +955,19 @@
         {
           "label": "经营条件满足后的研究性分批复核带",
           "dir": "range",
-          "low": 60,
-          "high": 75,
+          "low": 55,
+          "high": 65,
           "market": "US",
           "action": "观望，满足条件后小额研究性分批",
-          "note": "2026-10-31三年中性折现现值79.15美元，完全转换EPS假设已下修；替代旧75–110监控带。须Q3实现价及单位现金利润稳定、剔时点因素现金可信、CGP3/CapEx纪律可核且转换后股数清晰。低于60先核论文破坏，不自动买入；长期研究组合单公司约2%上限不代表个人交易指令。"
+          "note": "三年基准现值73.65美元。须至少两个报告期验证实现价和单位调整后EBITDA止跌、剔时点因素后的现金覆盖维持性资本开支与股息，并核对CGP3、Kemerton支出和转换股本。低于55美元先查投资逻辑是否受损。"
         },
         {
           "label": "经营未同步增强的估值警戒线",
           "dir": "above",
-          "low": 150,
+          "low": 120,
           "market": "US",
           "action": "复核估值与仓位，不自动卖出",
-          "note": "若仅达中周期基准，≥150美元复核集中度；替代旧180警戒线。"
+          "note": "若中周期利润未同步上修，达到120美元时复核估值与集中度。"
         }
       ],
       "events": [
@@ -974,15 +975,23 @@
           "date": "2026-11-05",
           "type": "财报",
           "label": "2026Q3财报（官方11月4日纽约盘后；北京时间11月5日）",
-          "note": "核量价、Talison分红及营运资本时点、CGP3、净债务、普通股与优先股桥接；公司公布日为美东11/4，监控按上海日期11/5；电话会美东11/5 08:00即北京11/5 21:00。",
+          "note": "12月14日研究已核量价、合资分红时点、CGP3修复、净债务和股本。公司美东11月4日公布，11月5日进行电话会。",
           "market": "US",
-          "done": false
+          "done": true
         },
         {
           "date": "2027-02-01",
           "type": "复检",
           "label": "CEO继任生效与资本纪律复检",
           "note": "9月3日官方宣布Ragnar Udd于本日履职；继任确定不等于资本配置能力已证明，核董事会安排与资本回报",
+          "market": "US",
+          "done": false
+        },
+        {
+          "date": "2027-02-26",
+          "type": "复检",
+          "label": "年度经营数据与Kemerton退出支出复核",
+          "note": "人工检查窗口。全年财报如提前披露即提前复核；核实现价、单位利润、维持性资本开支、合资分红与退出现金预算。",
           "market": "US",
           "done": false
         },
