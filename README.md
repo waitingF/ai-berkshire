@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2357 份报告（含底稿）· 241 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-14。
+> 📊 全部 2368 份报告（含底稿）· 242 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-14。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,7 +676,7 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2357 份报告 · 241 家公司 · 44 个专题 · 更新至 2026-12-14
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2368 份报告 · 242 家公司 · 44 个专题 · 更新至 2026-12-14
 
 最近更新：
 
@@ -684,10 +684,10 @@ bash scripts/install-git-hooks.sh
 |------|------|------|
 | 2026-12-14 | [Nebius Group（NASDAQ: NBIS）投资研究](reports/Nebius%20Group/Nebius%20Group-research-20261214.md) | Nebius Group |
 | 2026-12-14 | [博通 Broadcom（NASDAQ: AVGO）投资研究](reports/Broadcom/Broadcom-research-20261214.md) | Broadcom |
-| 2026-12-11 | [生物医药产业链投资研究报告](reports/生物医药/生物医药产业链投资研究报告-20261211.md) | 生物医药 |
-| 2026-12-11 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
-| 2026-12-11 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261211.md) | daily-monitor |
-| 2026-12-10 | [苹果（AAPL）研究报告](reports/苹果/苹果-research-20261210.md) | 苹果 |
+| 2026-12-12 | [长江电力投资决策](reports/长江电力/长江电力-decision-20261212.md) | 长江电力 |
+| 2026-12-12 | [藏格矿业投资决策](reports/藏格矿业/藏格矿业-decision-20261212.md) | 藏格矿业 |
+| 2026-12-12 | [美的集团投资决策](reports/美的集团/美的集团-decision-20261212.md) | 美的集团 |
+| 2026-12-12 | [浦发银行投资决策](reports/浦发银行/浦发银行-decision-20261212.md) | 浦发银行 |
 
 <!-- REPORTS-INDEX:END -->
 
