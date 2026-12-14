@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "note": "标的触发监控 — 机器可读数据源。由 tools/trigger_scanner.py 每日读取，比对价位区间并检查事件到期。维护规则见 docs/2026-08-21-标的触发监控-design.md。价位/事件回填自 重点标的看板 与 标的跟踪表。",
   "targets": [
     {
@@ -14295,6 +14295,87 @@
         }
       ],
       "events": []
+    },
+    {
+      "id": "NBIS",
+      "name": "Nebius Group",
+      "group": "台账",
+      "codes": {
+        "US": "usNBIS"
+      },
+      "source": "2026-12-14 首次独立研究 reports/Nebius Group/Nebius Group-research-20261214.md，依据三年情景和经营复核条件登记。",
+      "links": [
+        "reports/Nebius Group/Nebius Group-research-20261214.md"
+      ],
+      "zones": [
+        {
+          "label": "有条件的分批评估带",
+          "dir": "range",
+          "market": "US",
+          "low": 50,
+          "high": 65,
+          "action": "观望，经营条件通过后评估分批",
+          "note": "美元。复核新泽西按期验收、预付到账和已承诺资产融资、剔除合作项后经常性现金收入及摊薄股数。跌破 50 美元先重估。"
+        },
+        {
+          "label": "估值与集中度复核线",
+          "dir": "above",
+          "market": "US",
+          "low": 105,
+          "action": "复核估值及持仓集中度",
+          "note": "美元。若每股现金流和融资条件未改善，检查集中度，不追价。"
+        }
+      ],
+      "events": [
+        {
+          "type": "复检",
+          "date": "2027-03-01",
+          "label": "二月 ARR 里程碑与年度披露人工复核（北京时间）",
+          "market": "US",
+          "note": "研究安排。核约定交付、2 月 ARR、预收款、现金缺口与摊薄，正式年报如提前披露则提前复核。"
+        }
+      ]
+    },
+    {
+      "id": "AVGO",
+      "name": "Broadcom（博通）",
+      "group": "台账",
+      "codes": {
+        "US": "usAVGO"
+      },
+      "source": "2026-12-14 首次独立研究 reports/Broadcom/Broadcom-research-20261214.md，依据三年情景和经营复核条件登记。",
+      "links": [
+        "reports/Broadcom/Broadcom-research-20261214.md"
+      ],
+      "zones": [
+        {
+          "label": "有条件的分批评估带",
+          "dir": "range",
+          "market": "US",
+          "low": 280,
+          "high": 315,
+          "action": "观望，经营条件通过后评估分批",
+          "note": "美元。核应收增速相对营收收敛、每股自由现金流、VCF 收款、机架担保规模与残值回收。跌破 280 美元先排查财务与项目变化。"
+        },
+        {
+          "label": "估值与集中度复核线",
+          "dir": "above",
+          "market": "US",
+          "low": 465,
+          "action": "复核估值及持仓集中度",
+          "note": "美元。重算股东现金和担保敞口，检查是否需要降低集中度。"
+        }
+      ],
+      "events": [
+        {
+          "type": "财报",
+          "date": "2027-03-04",
+          "label": "FY27 Q1 财报人工复核（北京时间）",
+          "market": "US",
+          "note": "12 月财报电话会暂定美东 3 月 3 日盘后。核 AI 芯片量产、VCF 收款、应收、每股自由现金和已生效机架担保；正式时间以 IR 为准。",
+          "source": "https://www.nasdaq.com/articles/broadcom-avgo-q4-2026-earnings-call-transcript"
+        }
+      ]
     }
   ]
 }

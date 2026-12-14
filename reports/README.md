@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2355 份报告** · **239 家公司** · **44 个专题** · 最近更新 2026-12-11
+**2357 份报告** · **241 家公司** · **44 个专题** · 最近更新 2026-12-14
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,6 +14,8 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-14 | [Nebius Group（NASDAQ: NBIS）投资研究](Nebius%20Group/Nebius%20Group-research-20261214.md) | Nebius Group | 研究 |
+| 2026-12-14 | [博通 Broadcom（NASDAQ: AVGO）投资研究](Broadcom/Broadcom-research-20261214.md) | Broadcom | 研究 |
 | 2026-12-11 | [生物医药产业链投资研究报告](生物医药/生物医药产业链投资研究报告-20261211.md) | 生物医药 | 研究 |
 | 2026-12-11 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-11 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261211.md) | daily-monitor | 研究 |
@@ -52,8 +54,6 @@
 | 2026-12-06 | [数字货币和加密货币产业链投资研究报告](数字货币和加密货币/数字货币和加密货币产业链投资研究报告-20261206.md) | 数字货币和加密货币 | 研究 |
 | 2026-12-06 | [华夏亚洲高息股票 ETF（港交所 03145）投资研究](华夏亚洲高息股票ETF/华夏亚洲高息股票ETF-research-20261206.md) | 华夏亚洲高息股票ETF | 研究 |
 | 2026-12-06 | [全球高股息标的产业链投资研究报告](全球高股息/全球高股息产业链投资研究报告-20261206.md) | 全球高股息 | 研究 |
-| 2026-12-06 | [中国移动（00941.HK／600941.SH）研究报告](中国移动/中国移动-research-20261206.md) | 中国移动 | 研究 |
-| 2026-12-06 | [Intuit（INTU）研究报告](Intuit/Intuit-research-20261206.md) | Intuit | 研究 |
 
 ---
 
@@ -2943,6 +2943,13 @@
 </details>
 
 <details markdown="1">
+<summary><b>Broadcom</b> · 1 份 · 最近 2026-12-14</summary>
+
+- `2026-12-14` [博通 Broadcom（NASDAQ: AVGO）投资研究](Broadcom/Broadcom-research-20261214.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Chemring</b> · 1 份 · 最近 2026-12-01</summary>
 
 - `2026-12-01` [Chemring Group（CHG.L）研究报告](Chemring/Chemring-research-20261201.md) — 研究
@@ -3009,6 +3016,13 @@
 <summary><b>MarketAxess</b> · 1 份 · 最近 2026-11-29</summary>
 
 - `2026-11-29` [MarketAxess（MKTX）研究报告](MarketAxess/MarketAxess-research-20261129.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Nebius Group</b> · 1 份 · 最近 2026-12-14</summary>
+
+- `2026-12-14` [Nebius Group（NASDAQ: NBIS）投资研究](Nebius%20Group/Nebius%20Group-research-20261214.md) — 研究
 
 </details>
 
