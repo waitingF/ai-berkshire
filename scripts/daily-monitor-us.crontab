@@ -1,0 +1,3 @@
+# US regular-session close plus ten minutes, Monday through Friday.
+CRON_TZ=America/New_York
+10 16 * * 1-5 /bin/bash scripts/run-daily-monitor-local.sh --env-only

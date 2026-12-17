@@ -4,7 +4,6 @@ set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 repo_root="$(cd "$script_dir/.." && pwd -P)"
-environment_file="${DAILY_MONITOR_ENV_FILE:-$HOME/.config/ai-berkshire/daily-monitor.env}"
 
 fail() {
   echo "错误：$*" >&2
@@ -13,14 +12,16 @@ fail() {
 
 usage() {
   cat <<'EOF'
-用法：scripts/run-daily-monitor-local.sh [--check]
+用法：scripts/run-daily-monitor-local.sh [--check] [--env-only]
 
 默认执行每日监控，并在报告成功生成后提交和推送机器生成的日报文件。
 --check 只同步专用 worktree 并校验监控配置，不运行监控或提交。
+--env-only 仅使用启动进程提供的环境变量，适用于 Codex Cloud。
 EOF
 }
 
 load_environment() {
+  local environment_file="${DAILY_MONITOR_ENV_FILE:-$HOME/.config/ai-berkshire/daily-monitor.env}"
   local fallback_environment_file="$repo_root/.env"
 
   if [[ -f "$environment_file" ]]; then
@@ -226,8 +227,6 @@ run_monitor() {
     *) fail "每日监控通知未完成；日报未提交。" ;;
   esac
 
-  git -C "$worktree_directory" config user.name "daily-monitor-local"
-  git -C "$worktree_directory" config user.email "daily-monitor-local@localhost"
   git -C "$worktree_directory" add reports/daily-monitor/ data/monitoring-state.json
   if git -C "$worktree_directory" diff --cached --quiet; then
     echo "日报与机器状态没有变化，无需提交。"
@@ -235,29 +234,33 @@ run_monitor() {
   fi
 
   monitor_date="$(TZ=Asia/Shanghai date '+%F')"
-  git -C "$worktree_directory" commit -m "每日监控 $monitor_date"
+  git -C "$worktree_directory" -c user.name=daily-monitor-local \
+    -c user.email=daily-monitor-local@localhost commit -m "每日监控 $monitor_date"
   push_monitor_commit
 }
 
 check_only=false
-if [[ $# -gt 1 ]]; then
-  usage >&2
-  exit 2
-fi
-case "${1:-}" in
-  "") ;;
-  --check) check_only=true ;;
-  --help | -h)
-    usage
-    exit 0
-    ;;
-  *)
-    usage >&2
-    exit 2
-    ;;
-esac
+env_only=false
+for option in "$@"; do
+  case "$option" in
+    --check) check_only=true ;;
+    --env-only) env_only=true ;;
+    --help | -h)
+      usage
+      exit 0
+      ;;
+    *)
+      usage >&2
+      exit 2
+      ;;
+  esac
+done
 
-load_environment
+if [[ "$env_only" == true ]]; then
+  echo "使用启动进程提供的环境变量。"
+else
+  load_environment
+fi
 resolve_python
 resolve_branch
 state_directory="${DAILY_MONITOR_STATE_DIR:-$HOME/Library/Application Support/ai-berkshire}"

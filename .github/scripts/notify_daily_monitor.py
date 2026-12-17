@@ -142,8 +142,6 @@ def _post_serverchan(url: str, data: dict[str, str]) -> str:
         [
             "/usr/bin/curl",
             "-s",
-            "--noproxy",
-            "*",
             "-X",
             "POST",
             "--data-urlencode",

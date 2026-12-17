@@ -1,0 +1,3 @@
+# Hong Kong regular-session close plus ten minutes, Monday through Friday.
+CRON_TZ=Asia/Hong_Kong
+10 16 * * 1-5 /bin/bash scripts/run-daily-monitor-local.sh --env-only
