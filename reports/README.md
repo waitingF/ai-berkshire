@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2373 份报告** · **242 家公司** · **44 个专题** · 最近更新 2026-12-15
+**2376 份报告** · **242 家公司** · **44 个专题** · 最近更新 2026-12-18
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,11 +14,12 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
-| 2026-12-15 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
-| 2026-12-15 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261215.md) | daily-monitor | 研究 |
+| 2026-12-18 | [奈飞（Netflix，NASDAQ: NFLX）投资研究](Netflix/奈飞-research-20261218.md) | Netflix | 研究 |
+| 2026-12-17 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
+| 2026-12-17 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261217.md) | daily-monitor | 研究 |
+| 2026-12-16 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261216.md) | daily-monitor | 研究 |
 | 2026-12-15 | [全球 AI 未来演进与投资方向](AI产业研究/全球AI未来演进与投资方向-industry-20261215.md) | AI产业研究 | 研究 |
 | 2026-12-14 | [理想汽车投资研究｜毛利率回升，持续造血仍待验证](理想汽车/理想汽车-research-20261214.md) | 理想汽车 | 研究 |
-| 2026-12-14 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261214.md) | daily-monitor | 研究 |
 | 2026-12-14 | [Nebius Group（NASDAQ: NBIS）投资研究](Nebius%20Group/Nebius%20Group-research-20261214.md) | Nebius Group | 研究 |
 | 2026-12-14 | [博通 Broadcom（NASDAQ: AVGO）投资研究](Broadcom/Broadcom-research-20261214.md) | Broadcom | 研究 |
 | 2026-12-14 | [Albemarle（NYSE: ALB）投资研究](Albemarle/Albemarle-research-20261214.md) | Albemarle | 研究 |
@@ -53,7 +54,6 @@
 | 2026-12-09 | [英伟达（NASDAQ NVDA）投资研究｜复任之后，先等财务披露](英伟达/英伟达-research-20261209.md) | 英伟达 | 研究 |
 | 2026-12-09 | [nVent Electric（NYSE:NVT）研究报告](nVent/nVent-research-20261209.md) | nVent | 研究 |
 | 2026-12-09 | [维谛技术（NYSE: VRT）研究报告](Vertiv/Vertiv-research-20261209.md) | Vertiv | 研究 |
-| 2026-12-09 | [Veeva Systems（NYSE: VEEV）投资研究｜CRM 选型落定，迁移与价格仍待验证](Veeva/Veeva-research-20261209.md) | Veeva | 研究 |
 
 ---
 
@@ -2494,6 +2494,14 @@
 </details>
 
 <details markdown="1">
+<summary><b>Netflix</b> · 2 份 · 最近 2026-12-18</summary>
+
+- `2026-12-18` [奈飞（Netflix，NASDAQ: NFLX）投资研究](Netflix/奈飞-research-20261218.md) — 研究
+- `2026-11-11` [奈飞（Netflix，NFLX）研究报告](Netflix/奈飞-research-20261111.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>NewbornTown</b> · 2 份 · 最近 2026-12-12</summary>
 
 - `2026-12-12` [赤子城科技投资决策](NewbornTown/赤子城科技-decision-20261212.md) — 研究
@@ -3091,13 +3099,6 @@
 <summary><b>Nebius Group</b> · 1 份 · 最近 2026-12-14</summary>
 
 - `2026-12-14` [Nebius Group（NASDAQ: NBIS）投资研究](Nebius%20Group/Nebius%20Group-research-20261214.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Netflix</b> · 1 份 · 最近 2026-11-11</summary>
-
-- `2026-11-11` [奈飞（Netflix，NFLX）研究报告](Netflix/奈飞-research-20261111.md) — 研究
 
 </details>
 
