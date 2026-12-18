@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2379 份报告（含底稿）· 243 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-18。
+> 📊 全部 2380 份报告（含底稿）· 243 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-18。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,7 +676,7 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2379 份报告 · 243 家公司 · 44 个专题 · 更新至 2026-12-18
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2380 份报告 · 243 家公司 · 44 个专题 · 更新至 2026-12-18
 
 最近更新：
 
@@ -684,6 +684,7 @@ bash scripts/install-git-hooks.sh
 |------|------|------|
 | 2026-12-18 | [蜜雪集团（02097.HK）投资研究｜门店扩张之后，单店产出能否回稳](reports/蜜雪集团/蜜雪集团-research-20261218.md) | 蜜雪集团 |
 | 2026-12-18 | [汽车之家投资研究｜分红兑现，核心业务仍待企稳](reports/汽车之家/汽车之家-research-20261218.md) | 汽车之家 |
+| 2026-12-18 | [中芯国际（688981.SH／00981.HK）精简研究｜订单改善，普通股现金仍待验证](reports/中芯国际/中芯国际-research-20261218.md) | 中芯国际 |
 | 2026-12-18 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
 | 2026-12-18 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261218.md) | daily-monitor |
 | 2026-12-18 | [奈飞（Netflix，NASDAQ: NFLX）投资研究](reports/Netflix/奈飞-research-20261218.md) | Netflix |
