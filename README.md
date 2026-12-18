@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2376 份报告（含底稿）· 242 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-18。
+> 📊 全部 2378 份报告（含底稿）· 242 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-18。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,17 +676,17 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2376 份报告 · 242 家公司 · 44 个专题 · 更新至 2026-12-18
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2378 份报告 · 242 家公司 · 44 个专题 · 更新至 2026-12-18
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
+| 2026-12-18 | [汽车之家投资研究｜分红兑现，核心业务仍待企稳](reports/汽车之家/汽车之家-research-20261218.md) | 汽车之家 |
+| 2026-12-18 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
+| 2026-12-18 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261218.md) | daily-monitor |
 | 2026-12-18 | [奈飞（Netflix，NASDAQ: NFLX）投资研究](reports/Netflix/奈飞-research-20261218.md) | Netflix |
-| 2026-12-17 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
-| 2026-12-17 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261217.md) | daily-monitor |
 | 2026-12-15 | [全球 AI 未来演进与投资方向](reports/AI产业研究/全球AI未来演进与投资方向-industry-20261215.md) | AI产业研究 |
-| 2026-12-14 | [理想汽车投资研究｜毛利率回升，持续造血仍待验证](reports/理想汽车/理想汽车-research-20261214.md) | 理想汽车 |
 
 <!-- REPORTS-INDEX:END -->
 
