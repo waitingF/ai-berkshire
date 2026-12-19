@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2383 份报告** · **243 家公司** · **44 个专题** · 最近更新 2026-12-19
+**2384 份报告** · **244 家公司** · **44 个专题** · 最近更新 2026-12-19
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -18,6 +18,7 @@
 | 2026-12-19 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261219.md) | daily-monitor | 研究 |
 | 2026-12-19 | [Reddit（NYSE:RDDT）投资决策](Reddit/Reddit-decision-20261219.md) | Reddit | 研究 |
 | 2026-12-19 | [诺和诺德（NYSE: NVO / Nasdaq Copenhagen: NOVO B）研究报告](Novo%20Nordisk/诺和诺德-research-20261219.md) | Novo Nordisk | 研究 |
+| 2026-12-19 | [Anthropic 投资研究（NASDAQ: ANT）](Anthropic/Anthropic-research-20261219.md) | Anthropic | 研究 |
 | 2026-12-18 | [蜜雪集团（02097.HK）投资研究｜门店扩张之后，单店产出能否回稳](蜜雪集团/蜜雪集团-research-20261218.md) | 蜜雪集团 | 研究 |
 | 2026-12-18 | [汽车之家投资研究｜分红兑现，核心业务仍待企稳](汽车之家/汽车之家-research-20261218.md) | 汽车之家 | 研究 |
 | 2026-12-18 | [中芯国际（688981.SH／00981.HK）精简研究｜订单改善，普通股现金仍待验证](中芯国际/中芯国际-research-20261218.md) | 中芯国际 | 研究 |
@@ -53,7 +54,6 @@
 | 2026-12-10 | [英特尔（Intel，NASDAQ: INTC）研究报告](Intel/Intel-research-20261210.md) | Intel | 研究 |
 | 2026-12-10 | [Alphabet（GOOGL）研究报告](Google/Google-research-20261210.md) | Google | 研究 |
 | 2026-12-10 | [AppLovin（NASDAQ: APP）研究报告](AppLovin/AppLovin-research-20261210.md) | AppLovin | 研究 |
-| 2026-12-10 | [Adobe（ADBE）重估：创意业务放缓后，现金流能支撑多少估值？](Adobe/Adobe-research-20261210.md) | Adobe | 研究 |
 
 ---
 
@@ -3012,6 +3012,13 @@
 <summary><b>Almonty-Industries</b> · 1 份 · 最近 2026-11-30</summary>
 
 - `2026-11-30` [Almonty Industries（NASDAQ: ALM）研究报告](Almonty-Industries/Almonty-Industries-research-20261130.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Anthropic</b> · 1 份 · 最近 2026-12-19</summary>
+
+- `2026-12-19` [Anthropic 投资研究（NASDAQ: ANT）](Anthropic/Anthropic-research-20261219.md) — 研究
 
 </details>
 
