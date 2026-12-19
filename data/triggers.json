@@ -14832,6 +14832,39 @@
           "note": "人工检查日。2026Q3 公司计划 2027 年 3–4 月发射，实际日程以公告为准。核发射、验收与网络商用节点。"
         }
       ]
+    },
+    {
+      "id": "ANT",
+      "name": "Anthropic（ANT）",
+      "group": "台账",
+      "codes": {
+        "US": "usANT"
+      },
+      "source": "2026-12-19 Anthropic 首次独立研究。以三年基准情景在 182.85 亿股及 170 亿股下的每股现值设定估值复核区间，研究结论为观望。",
+      "links": [
+        "reports/Anthropic/Anthropic-research-20261219.md"
+      ],
+      "zones": [
+        {
+          "label": "估值复核区间",
+          "dir": "range",
+          "market": "US",
+          "low": 57.84,
+          "high": 62.21,
+          "action": "继续观望，触价后复核估值",
+          "note": "美元。复算常态 GAAP 利润、扣租赁与预付款后的每股现金流及完全摊薄股数，核查算力利用率和最低采购付款。低于 57.84 美元先排查经营或摊薄变化。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2026-12-21",
+          "type": "公告",
+          "label": "纳入纳斯达克 100 指数生效",
+          "market": "US",
+          "note": "美东开盘前生效。人工复核调仓后净流向、成交与价格表现。",
+          "source": "https://www.nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual-december"
+        }
+      ]
     }
   ]
 }
