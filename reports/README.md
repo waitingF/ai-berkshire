@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2385 份报告** · **245 家公司** · **44 个专题** · 最近更新 2026-12-19
+**2390 份报告** · **250 家公司** · **44 个专题** · 最近更新 2026-12-19
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -16,9 +16,14 @@
 |------|------|------|------|
 | 2026-12-19 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-19 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261219.md) | daily-monitor | 研究 |
+| 2026-12-19 | [SoFi Technologies（NASDAQ: SOFI）研究报告](SoFi/SoFi-research-20261219.md) | SoFi | 研究 |
 | 2026-12-19 | [Reddit（NYSE:RDDT）投资决策](Reddit/Reddit-decision-20261219.md) | Reddit | 研究 |
 | 2026-12-19 | [诺和诺德（NYSE: NVO / Nasdaq Copenhagen: NOVO B）研究报告](Novo%20Nordisk/诺和诺德-research-20261219.md) | Novo Nordisk | 研究 |
+| 2026-12-19 | [Loar Holdings 投资研究｜适航认证能留住订单，并购回报决定股东收益](Loar%20Holdings/Loar%20Holdings-research-20261219.md) | Loar Holdings | 研究 |
+| 2026-12-19 | [Lightbridge Corporation（Nasdaq: LTBR）研究报告](Lightbridge%20Corporation/Lightbridge%20Corporation-research-20261219.md) | Lightbridge Corporation | 研究 |
 | 2026-12-19 | [Intuitive Machines（NASDAQ: LUNR）投资研究](Intuitive%20Machines/Intuitive%20Machines-research-20261219.md) | Intuitive Machines | 研究 |
+| 2026-12-19 | [Figure Technology Solutions（Nasdaq: FIGR）研究报告](Figure%20Technology%20Solutions/Figure%20Technology%20Solutions-research-20261219.md) | Figure Technology Solutions | 研究 |
+| 2026-12-19 | [BlackSky Technology（NYSE: BKSY）研究报告](BlackSky%20Technology/BlackSky%20Technology-research-20261219.md) | BlackSky Technology | 研究 |
 | 2026-12-19 | [Anthropic 投资研究（NASDAQ: ANT）](Anthropic/Anthropic-research-20261219.md) | Anthropic | 研究 |
 | 2026-12-18 | [蜜雪集团（02097.HK）投资研究｜门店扩张之后，单店产出能否回稳](蜜雪集团/蜜雪集团-research-20261218.md) | 蜜雪集团 | 研究 |
 | 2026-12-18 | [汽车之家投资研究｜分红兑现，核心业务仍待企稳](汽车之家/汽车之家-research-20261218.md) | 汽车之家 | 研究 |
@@ -49,11 +54,6 @@
 | 2026-12-10 | [券商行业漏斗筛选研究报告](券商行业/券商行业-funnel-20261210.md) | 券商行业 | 筛选 |
 | 2026-12-10 | [lululemon（NASDAQ: LULU）投资研究｜美洲同店继续下滑](lululemon/lululemon-research-20261210.md) | lululemon | 研究 |
 | 2026-12-10 | [中国神华（601088.SH / 01088.HK）研究报告](china-shenhua/中国神华-research-20261210.md) | 中国神华 | 研究 |
-| 2026-12-10 | [特斯拉（TSLA）研究报告](Tesla/Tesla-research-20261210.md) | Tesla | 研究 |
-| 2026-12-10 | [Sea Limited（NYSE: SE）研究报告](SE/SE-research-20261210.md) | SE | 研究 |
-| 2026-12-10 | [Rocket Lab（NASDAQ: RKLB）研究报告](RKLB/RKLB-research-20261210.md) | RKLB | 研究 |
-| 2026-12-10 | [英特尔（Intel，NASDAQ: INTC）研究报告](Intel/Intel-research-20261210.md) | Intel | 研究 |
-| 2026-12-10 | [Alphabet（GOOGL）研究报告](Google/Google-research-20261210.md) | Google | 研究 |
 
 ---
 
@@ -3030,6 +3030,13 @@
 </details>
 
 <details markdown="1">
+<summary><b>BlackSky Technology</b> · 1 份 · 最近 2026-12-19</summary>
+
+- `2026-12-19` [BlackSky Technology（NYSE: BKSY）研究报告](BlackSky%20Technology/BlackSky%20Technology-research-20261219.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Broadcom</b> · 1 份 · 最近 2026-12-14</summary>
 
 - `2026-12-14` [博通 Broadcom（NASDAQ: AVGO）投资研究](Broadcom/Broadcom-research-20261214.md) — 研究
@@ -3072,6 +3079,13 @@
 </details>
 
 <details markdown="1">
+<summary><b>Figure Technology Solutions</b> · 1 份 · 最近 2026-12-19</summary>
+
+- `2026-12-19` [Figure Technology Solutions（Nasdaq: FIGR）研究报告](Figure%20Technology%20Solutions/Figure%20Technology%20Solutions-research-20261219.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Fiserv</b> · 1 份 · 最近 2026-11-29</summary>
 
 - `2026-11-29` [Fiserv（FISV）研究报告](Fiserv/Fiserv-research-20261129.md) — 研究
@@ -3107,6 +3121,20 @@
 </details>
 
 <details markdown="1">
+<summary><b>Lightbridge Corporation</b> · 1 份 · 最近 2026-12-19</summary>
+
+- `2026-12-19` [Lightbridge Corporation（Nasdaq: LTBR）研究报告](Lightbridge%20Corporation/Lightbridge%20Corporation-research-20261219.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Loar Holdings</b> · 1 份 · 最近 2026-12-19</summary>
+
+- `2026-12-19` [Loar Holdings 投资研究｜适航认证能留住订单，并购回报决定股东收益](Loar%20Holdings/Loar%20Holdings-research-20261219.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>MarketAxess</b> · 1 份 · 最近 2026-11-29</summary>
 
 - `2026-11-29` [MarketAxess（MKTX）研究报告](MarketAxess/MarketAxess-research-20261129.md) — 研究
@@ -3124,6 +3152,13 @@
 <summary><b>RELX</b> · 1 份 · 最近 2026-11-30</summary>
 
 - `2026-11-30` [RELX（LSE: REL / NYSE: RELX）研究报告](RELX/RELX-research-20261130.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>SoFi</b> · 1 份 · 最近 2026-12-19</summary>
+
+- `2026-12-19` [SoFi Technologies（NASDAQ: SOFI）研究报告](SoFi/SoFi-research-20261219.md) — 研究
 
 </details>
 

@@ -4,6 +4,86 @@
   "note": "标的触发监控 — 机器可读数据源。由 tools/trigger_scanner.py 每日读取，比对价位区间并检查事件到期。维护规则见 docs/2026-08-21-标的触发监控-design.md。价位/事件回填自 重点标的看板 与 标的跟踪表。",
   "targets": [
     {
+      "id": "SOFI",
+      "name": "SoFi Technologies（SOFI）",
+      "group": "台账",
+      "codes": {
+        "US": "usSOFI"
+      },
+      "source": "2026-12-19 SoFi 首次覆盖。现价观望，三年基准折现价值 14.76 美元。按信用质量、资金成本和资本条件设置上下复核线。",
+      "links": [
+        "reports/SoFi/SoFi-research-20261219.md"
+      ],
+      "zones": [
+        {
+          "label": "条件分批评估带",
+          "dir": "range",
+          "low": 10,
+          "high": 11,
+          "market": "US",
+          "action": "触价并复核经营条件后评估",
+          "note": "美元。个人贷含逾期出售调整的净核销率低于 4.0%，银行 CET1 至少 13%，合并 NIM 至少 5.5%，核对 LPB 收费、现金对价及 2027 每股指引。跌破 10 美元先查变化。"
+        },
+        {
+          "label": "上行估值复核线",
+          "dir": "above",
+          "low": 18,
+          "market": "US",
+          "action": "复核估值与仓位",
+          "note": "美元。重算 2029 年每股盈利，核对有形资本回报、买方资金及信用损失变化。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-01-29",
+          "type": "财报复核",
+          "label": "2026Q4 及全年财报人工复核",
+          "market": "US",
+          "note": "第三方日历估计日期，以公司正式公告为准。核 Q4 调整后净营收与 2027 指引、个人贷核销、银行 CET1、存款成本及 LPB 现金回收。"
+        }
+      ]
+    },
+    {
+      "id": "LTBR",
+      "name": "Lightbridge Corporation（LTBR）",
+      "group": "台账",
+      "codes": {
+        "US": "usLTBR"
+      },
+      "source": "2026-12-19 首次覆盖。按三年基准现值 2.32 美元及商业化前融资不确定性设置价格复核条件，现价观望。",
+      "links": [
+        "reports/Lightbridge Corporation/Lightbridge Corporation-research-20261219.md"
+      ],
+      "zones": [
+        {
+          "label": "研究性复核带",
+          "dir": "range",
+          "market": "US",
+          "low": 1.7,
+          "high": 1.9,
+          "action": "观望，触价后核验再决定",
+          "note": "美元。核独立试验结果、具名客户或产业方的有约束力资金承诺，并确认至少两年已批准的现金支出有资金覆盖。跌破区间先排查资金和试验变化。"
+        },
+        {
+          "label": "上行估值复核线",
+          "dir": "above",
+          "market": "US",
+          "low": 4.5,
+          "action": "不追涨，复核仓位",
+          "note": "美元。核新增试验数据、项目出资和买方合同能否支撑更高每股价值。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-03-31",
+          "type": "研究复检",
+          "label": "FY2026 年报与试验工厂人工复核",
+          "market": "US",
+          "note": "内部检查日期。核年报、后续 ATM 发行、试验数据、试验厂合同与 2027 年合作研究计划。"
+        }
+      ]
+    },
+    {
       "id": "中国移动",
       "name": "中国移动",
       "group": "台账",
@@ -14863,6 +14943,126 @@
           "market": "US",
           "note": "美东开盘前生效。人工复核调仓后净流向、成交与价格表现。",
           "source": "https://www.nasdaq.com/press-release/anthropic-pbc-join-nasdaq-100-indexr-inclusion-coincide-annual-december"
+        }
+      ]
+    },
+    {
+      "id": "LOAR",
+      "name": "Loar Holdings",
+      "group": "台账",
+      "codes": {
+        "US": "usLOAR"
+      },
+      "source": "2026-12-19 首次覆盖。三年基准现值约38.87美元，依据安全边际设32–39美元条件复核带，65美元为上行仓位复核线。",
+      "links": [
+        "reports/Loar Holdings/Loar Holdings-research-20261219.md"
+      ],
+      "zones": [
+        {
+          "label": "条件建仓复核带",
+          "dir": "range",
+          "low": 32,
+          "high": 39,
+          "market": "US",
+          "action": "触价后核对经营条件，符合则评估分批建仓",
+          "note": "美元。核2027 GAAP EPS指引中值至少0.95美元，收购前TTM自由现金流改善，净债务/2027调整后EBITDA维持2.6倍以内并下降。低于32美元先核查盈利与融资。"
+        },
+        {
+          "label": "上行估值复核线",
+          "dir": "above",
+          "low": 65,
+          "market": "US",
+          "action": "观望并复核持仓风险",
+          "note": "美元。若持仓集中且盈利预期未改善，可评估减仓。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-03-05",
+          "type": "研究复检",
+          "label": "FY2026 财报与并购现金回报人工复核",
+          "market": "US",
+          "note": "研究检查日。核对FY2026财报、2027指引、LMB与Harper并表前后、有机增长、自由现金流、净债务和摊薄。财报提前公布则提前复核。"
+        }
+      ]
+    },
+    {
+      "id": "FIGR",
+      "name": "Figure Technology Solutions",
+      "group": "台账",
+      "codes": {
+        "US": "usFIGR"
+      },
+      "source": "2026-12-19 FIGR 首次公司研究。三年估值与完整信用周期验证共同决定复核条件。",
+      "links": [
+        "reports/Figure Technology Solutions/Figure Technology Solutions-research-20261219.md"
+      ],
+      "zones": [
+        {
+          "label": "条件分批评估带",
+          "dir": "range",
+          "low": 15,
+          "high": 17,
+          "market": "US",
+          "action": "验证经营条件后评估观察仓",
+          "note": "美元。核贷款现金周转、Q4成交及费率（公司指引下限分别为62亿美元和3.1%）、同口径信用表现和独立买家承接。低于15美元先排查融资和信用。"
+        },
+        {
+          "label": "上行估值复核线",
+          "dir": "above",
+          "low": 31,
+          "market": "US",
+          "action": "暂停追价，复核估值与持仓",
+          "note": "美元。复算净摊薄EPS、Kiavi完整季度现金贡献、Prime资金供给及费率。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-03-19",
+          "type": "研究复检",
+          "label": "FY2026 财报和 Kiavi 完整季度人工复核",
+          "market": "US",
+          "note": "人工复核日期。若年报先披露则提前检查成交、费率、各贷款池逾期、经营回款、股本与回购。"
+        }
+      ]
+    },
+    {
+      "id": "BKSY",
+      "name": "BlackSky Technology",
+      "group": "台账",
+      "codes": {
+        "US": "usBKSY"
+      },
+      "source": "2026-12-19 BlackSky Technology 首次覆盖。三年基准现值17.90美元，12–14美元为条件评估带，27美元为上行仓位复核线。",
+      "links": [
+        "reports/BlackSky Technology/BlackSky Technology-research-20261219.md"
+      ],
+      "zones": [
+        {
+          "label": "条件建仓评估带",
+          "dir": "range",
+          "low": 12,
+          "high": 14,
+          "market": "US",
+          "action": "复核经营条件后评估建仓或加仓",
+          "note": "美元。最近两季合计经营现金流扣购建及卫星现金投入非负，政府订单及国际里程碑按期确认并回款，无低价大额增发。另核对供应商融资及应付款，低于12美元先排查订单、融资及资产状态。"
+        },
+        {
+          "label": "上行估值复核线",
+          "dir": "above",
+          "low": 27,
+          "market": "US",
+          "action": "复核估值和观察仓，若仍为基准档可考虑减仓",
+          "note": "美元。核对Gen-3扩单、每股现金流、可转债及股数变化。"
+        }
+      ],
+      "events": [
+        {
+          "date": "2027-03-31",
+          "type": "研究复检",
+          "label": "FY2026 业绩、稀释和订单回款复核",
+          "market": "US",
+          "note": "自设人工日期。核Q4服务与回款、2027订单覆盖、EpochGeo对价、股本及2030可转债回售资金。若正式财报或重大融资先披露，提前核验。"
         }
       ]
     }
