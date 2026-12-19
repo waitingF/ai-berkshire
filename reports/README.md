@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2380 份报告** · **243 家公司** · **44 个专题** · 最近更新 2026-12-18
+**2383 份报告** · **243 家公司** · **44 个专题** · 最近更新 2026-12-19
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,13 +14,15 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-19 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
+| 2026-12-19 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261219.md) | daily-monitor | 研究 |
+| 2026-12-19 | [Reddit（NYSE:RDDT）投资决策](Reddit/Reddit-decision-20261219.md) | Reddit | 研究 |
+| 2026-12-19 | [诺和诺德（NYSE: NVO / Nasdaq Copenhagen: NOVO B）研究报告](Novo%20Nordisk/诺和诺德-research-20261219.md) | Novo Nordisk | 研究 |
 | 2026-12-18 | [蜜雪集团（02097.HK）投资研究｜门店扩张之后，单店产出能否回稳](蜜雪集团/蜜雪集团-research-20261218.md) | 蜜雪集团 | 研究 |
 | 2026-12-18 | [汽车之家投资研究｜分红兑现，核心业务仍待企稳](汽车之家/汽车之家-research-20261218.md) | 汽车之家 | 研究 |
 | 2026-12-18 | [中芯国际（688981.SH／00981.HK）精简研究｜订单改善，普通股现金仍待验证](中芯国际/中芯国际-research-20261218.md) | 中芯国际 | 研究 |
-| 2026-12-18 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-18 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261218.md) | daily-monitor | 研究 |
 | 2026-12-18 | [奈飞（Netflix，NASDAQ: NFLX）投资研究](Netflix/奈飞-research-20261218.md) | Netflix | 研究 |
-| 2026-12-17 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261217.md) | daily-monitor | 研究 |
 | 2026-12-15 | [全球 AI 未来演进与投资方向](AI产业研究/全球AI未来演进与投资方向-industry-20261215.md) | AI产业研究 | 研究 |
 | 2026-12-14 | [理想汽车投资研究｜毛利率回升，持续造血仍待验证](理想汽车/理想汽车-research-20261214.md) | 理想汽车 | 研究 |
 | 2026-12-14 | [Nebius Group（NASDAQ: NBIS）投资研究](Nebius%20Group/Nebius%20Group-research-20261214.md) | Nebius Group | 研究 |
@@ -52,8 +54,6 @@
 | 2026-12-10 | [Alphabet（GOOGL）研究报告](Google/Google-research-20261210.md) | Google | 研究 |
 | 2026-12-10 | [AppLovin（NASDAQ: APP）研究报告](AppLovin/AppLovin-research-20261210.md) | AppLovin | 研究 |
 | 2026-12-10 | [Adobe（ADBE）重估：创意业务放缓后，现金流能支撑多少估值？](Adobe/Adobe-research-20261210.md) | Adobe | 研究 |
-| 2026-12-09 | [高速光互联行业漏斗研究报告](高速光互联/高速光互联-funnel-20261209.md) | 高速光互联 | 筛选 |
-| 2026-12-09 | [金盘科技（688676）研究报告](金盘科技/金盘科技-research-20261209.md) | 金盘科技 | 研究 |
 
 ---
 
@@ -949,6 +949,31 @@
 </details>
 
 <details markdown="1">
+<summary><b>Novo Nordisk</b> · 15 份 · 最近 2026-12-19</summary>
+
+- `2026-12-19` [诺和诺德（NYSE: NVO / Nasdaq Copenhagen: NOVO B）研究报告](Novo%20Nordisk/诺和诺德-research-20261219.md) — 研究
+- `2026-10-31` [诺和诺德（NYSE:NVO）研究报告](Novo%20Nordisk/诺和诺德-research-20261031.md) — 研究
+- `2026-10-07` [诺和诺德（NVO）近两周下跌归因报告](Novo%20Nordisk/诺和诺德-news-20261007.md) — 研究
+- `2026-09-26` [诺和诺德（NYSE: NVO / CPH: NOVO.B）研究报告](Novo%20Nordisk/诺和诺德-research-20260926.md) — 研究
+- `2026-08-31` [Novo Nordisk（NYSE: NVO / NOVO-B）2026Q2 财报精读](Novo%20Nordisk/Novo%20Nordisk-earnings-2026Q2.md) — 财报
+- `2026-06-20` [Novo Nordisk (NVO) — 风险与管理层评估](Novo%20Nordisk/04-风险管理层评估-李录视角.md) — 组织管理
+- `2026-06-20` [Novo Nordisk (NVO) — 财务估值分析](Novo%20Nordisk/02-财务估值分析-巴菲特视角.md) — 估值仓位
+- `2026-06-20` [Novo Nordisk (NVO) — 行业竞争分析](Novo%20Nordisk/03-行业竞争分析-芒格视角.md) — 研究
+- `2026-06-20` [Novo Nordisk (NVO) — 商业模式分析](Novo%20Nordisk/01-商业模式分析-段永平视角.md) — 研究
+
+*《看懂诺和诺德》*
+
+- `2026-05-22` [竞争与威胁——礼来、仿制药与口服制剂](Novo%20Nordisk/《看懂诺和诺德》/04-竞争与威胁-礼来-仿制药与口服制剂.md) — 深度系列
+- `2026-05-22` [增长天花板——市场规模、产能扩张与新适应症](Novo%20Nordisk/《看懂诺和诺德》/03-增长天花板-市场规模-产能扩张与新适应症.md) — 深度系列
+- `2026-05-22` [减肥药革命的核心玩家](Novo%20Nordisk/《看懂诺和诺德》/01-开篇-减肥药革命的核心玩家.md) — 深度系列
+- `2026-05-22` [估值判断——高成长药企的低谷定价](Novo%20Nordisk/《看懂诺和诺德》/05-估值判断-高成长药企的低谷定价.md) — 深度系列
+- `2026-05-22` [GLP-1 帝国——司美格鲁肽的商业模式与护城河](Novo%20Nordisk/《看懂诺和诺德》/02-GLP-1帝国-司美格鲁肽的商业模式与护城河.md) — 深度系列
+
+- `2026-05-16` [Novo Nordisk (NVO) — 四大师综合研究报告](Novo%20Nordisk/最终报告.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Adobe</b> · 14 份 · 最近 2026-12-10</summary>
 
 - `2026-12-10` [Adobe（ADBE）重估：创意业务放缓后，现金流能支撑多少估值？](Adobe/Adobe-research-20261210.md) — 研究
@@ -996,30 +1021,6 @@
 - `2026-05-22` [广告机器——AI 驱动的注意力变现引擎](Meta/《看懂Meta》/02-广告机器-AI驱动的注意力变现引擎.md) — 深度系列
 - `2026-05-22` [估值判断——一道关于信任的数学题](Meta/《看懂Meta》/05-估值判断-一道关于信任的数学题.md) — 深度系列
 - `2026-05-22` [AI 与元宇宙——1,450 亿美元的豪赌与 836 亿美元的沉没成本](Meta/《看懂Meta》/03-AI与元宇宙-1450亿美元的豪赌与836亿美元的沉没成本.md) — 深度系列
-
-</details>
-
-<details markdown="1">
-<summary><b>Novo Nordisk</b> · 14 份 · 最近 2026-10-31</summary>
-
-- `2026-10-31` [诺和诺德（NYSE:NVO）研究报告](Novo%20Nordisk/诺和诺德-research-20261031.md) — 研究
-- `2026-10-07` [诺和诺德（NVO）近两周下跌归因报告](Novo%20Nordisk/诺和诺德-news-20261007.md) — 研究
-- `2026-09-26` [诺和诺德（NYSE: NVO / CPH: NOVO.B）研究报告](Novo%20Nordisk/诺和诺德-research-20260926.md) — 研究
-- `2026-08-31` [Novo Nordisk（NYSE: NVO / NOVO-B）2026Q2 财报精读](Novo%20Nordisk/Novo%20Nordisk-earnings-2026Q2.md) — 财报
-- `2026-06-20` [Novo Nordisk (NVO) — 风险与管理层评估](Novo%20Nordisk/04-风险管理层评估-李录视角.md) — 组织管理
-- `2026-06-20` [Novo Nordisk (NVO) — 财务估值分析](Novo%20Nordisk/02-财务估值分析-巴菲特视角.md) — 估值仓位
-- `2026-06-20` [Novo Nordisk (NVO) — 行业竞争分析](Novo%20Nordisk/03-行业竞争分析-芒格视角.md) — 研究
-- `2026-06-20` [Novo Nordisk (NVO) — 商业模式分析](Novo%20Nordisk/01-商业模式分析-段永平视角.md) — 研究
-
-*《看懂诺和诺德》*
-
-- `2026-05-22` [竞争与威胁——礼来、仿制药与口服制剂](Novo%20Nordisk/《看懂诺和诺德》/04-竞争与威胁-礼来-仿制药与口服制剂.md) — 深度系列
-- `2026-05-22` [增长天花板——市场规模、产能扩张与新适应症](Novo%20Nordisk/《看懂诺和诺德》/03-增长天花板-市场规模-产能扩张与新适应症.md) — 深度系列
-- `2026-05-22` [减肥药革命的核心玩家](Novo%20Nordisk/《看懂诺和诺德》/01-开篇-减肥药革命的核心玩家.md) — 深度系列
-- `2026-05-22` [估值判断——高成长药企的低谷定价](Novo%20Nordisk/《看懂诺和诺德》/05-估值判断-高成长药企的低谷定价.md) — 深度系列
-- `2026-05-22` [GLP-1 帝国——司美格鲁肽的商业模式与护城河](Novo%20Nordisk/《看懂诺和诺德》/02-GLP-1帝国-司美格鲁肽的商业模式与护城河.md) — 深度系列
-
-- `2026-05-16` [Novo Nordisk (NVO) — 四大师综合研究报告](Novo%20Nordisk/最终报告.md) — 研究
 
 </details>
 
@@ -1980,6 +1981,17 @@
 </details>
 
 <details markdown="1">
+<summary><b>Reddit</b> · 5 份 · 最近 2026-12-19</summary>
+
+- `2026-12-19` [Reddit（NYSE:RDDT）投资决策](Reddit/Reddit-decision-20261219.md) — 研究
+- `2026-10-31` [Reddit（NYSE:RDDT）研究报告](Reddit/Reddit-research-20261031.md) — 研究
+- `2026-10-08` [Reddit（RDDT）研究报告](Reddit/Reddit-thesis-drift-20261008.md) — 研究
+- `2026-08-31` [Reddit（NYSE: RDDT）2026Q2 财报精读](Reddit/Reddit-earnings-2026Q2.md) — 财报
+- `2026-07-31` [Reddit（RDDT）投资研究：稀缺社区资产，还是被 AI 抽干流量的高估值广告平台？](Reddit/Reddit-research-20260731.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>中芯国际</b> · 5 份 · 最近 2026-12-18</summary>
 
 - `2026-12-18` [中芯国际（688981.SH／00981.HK）精简研究｜订单改善，普通股现金仍待验证](中芯国际/中芯国际-research-20261218.md) — 研究
@@ -2097,16 +2109,6 @@
 - `2026-10-31` [Rocket Lab Corporation（NASDAQ:RKLB）研究报告](RKLB/RKLB-research-20261031.md) — 研究
 - `2026-08-31` [Rocket Lab（NASDAQ: RKLB）投资研究报告](RKLB/RKLB-research-20260831.md) — 研究
 - `2026-06-24` [Rocket Lab USA (RKLB) 投资研究报告](RKLB/RKLB-investment-research.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Reddit</b> · 4 份 · 最近 2026-10-31</summary>
-
-- `2026-10-31` [Reddit（NYSE:RDDT）研究报告](Reddit/Reddit-research-20261031.md) — 研究
-- `2026-10-08` [Reddit（RDDT）研究报告](Reddit/Reddit-thesis-drift-20261008.md) — 研究
-- `2026-08-31` [Reddit（NYSE: RDDT）2026Q2 财报精读](Reddit/Reddit-earnings-2026Q2.md) — 财报
-- `2026-07-31` [Reddit（RDDT）投资研究：稀缺社区资产，还是被 AI 抽干流量的高估值广告平台？](Reddit/Reddit-research-20260731.md) — 研究
 
 </details>
 
