@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2390 份报告** · **250 家公司** · **44 个专题** · 最近更新 2026-12-19
+**2391 份报告** · **250 家公司** · **44 个专题** · 最近更新 2026-12-21
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,6 +14,7 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-21 | [Accenture（NYSE: ACN）投资研究｜AI 项目增加，每股现金能否跟上？](Accenture/Accenture-research-20261221.md) | Accenture | 研究 |
 | 2026-12-19 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-19 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261219.md) | daily-monitor | 研究 |
 | 2026-12-19 | [SoFi Technologies（NASDAQ: SOFI）研究报告](SoFi/SoFi-research-20261219.md) | SoFi | 研究 |
@@ -53,7 +54,6 @@
 | 2026-12-10 | [三星电子投资研究｜HBM回归，现金流已兑现，价格仍缺安全边际](存储/三星电子-research-20261210.md) | 存储 | 研究 |
 | 2026-12-10 | [券商行业漏斗筛选研究报告](券商行业/券商行业-funnel-20261210.md) | 券商行业 | 筛选 |
 | 2026-12-10 | [lululemon（NASDAQ: LULU）投资研究｜美洲同店继续下滑](lululemon/lululemon-research-20261210.md) | lululemon | 研究 |
-| 2026-12-10 | [中国神华（601088.SH / 01088.HK）研究报告](china-shenhua/中国神华-research-20261210.md) | 中国神华 | 研究 |
 
 ---
 
@@ -1073,6 +1073,33 @@
 </details>
 
 <details markdown="1">
+<summary><b>Accenture</b> · 13 份 · 最近 2026-12-21</summary>
+
+- `2026-12-21` [Accenture（NYSE: ACN）投资研究｜AI 项目增加，每股现金能否跟上？](Accenture/Accenture-research-20261221.md) — 研究
+- `2026-10-31` [Accenture（NYSE:ACN）研究报告](Accenture/Accenture-research-20261031.md) — 研究
+- `2026-07-21` [Accenture（NYSE:ACN）财报精读 — FY2026 Q3](Accenture/Accenture-earnings-FY2026Q3.md) — 财报
+- `2026-07-21` [Accenture（ACN）投资论文追踪档案](Accenture/Accenture-thesis.md) — 研究
+
+*《看懂埃森哲》*
+
+- `2026-07-13` [咨询加外包的双轮驱动](Accenture/《看懂埃森哲》/02-商业模式-咨询加外包的双轮驱动.md) — 深度系列
+
+- `2026-06-20` [Accenture (ACN) 风险与管理层评估](Accenture/04-风险管理层评估-李录视角.md) — 组织管理
+- `2026-06-20` [Accenture (ACN) 财务与估值分析](Accenture/02-财务估值分析-巴菲特视角.md) — 估值仓位
+- `2026-06-20` [Accenture (ACN) 行业竞争分析](Accenture/03-行业竞争分析-芒格视角.md) — 研究
+- `2026-06-20` [Accenture (ACN) 商业模式分析](Accenture/01-商业模式分析-段永平视角.md) — 研究
+
+*《看懂埃森哲》*
+
+- `2026-05-22` [全球最大IT咨询公司的真面目](Accenture/《看懂埃森哲》/01-开篇-全球最大IT咨询公司的真面目.md) — 深度系列
+- `2026-05-22` [AI时代的护城河攻防战](Accenture/《看懂埃森哲》/03-竞争与增长-AI时代的护城河攻防战.md) — 深度系列
+- `2026-05-22` [14 倍 PE 是恐慌还是理性](Accenture/《看懂埃森哲》/04-风险与估值-14倍PE是恐慌还是理性.md) — 深度系列
+
+- `2026-05-16` [Accenture (ACN) 投资研究最终报告](Accenture/最终报告.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Progressive</b> · 13 份 · 最近 2026-11-25</summary>
 
 - `2026-11-25` [Progressive（PGR）研究报告](Progressive/Progressive-research-20261125.md) — 研究
@@ -1195,32 +1222,6 @@
 - `2026-04-09` [03 行业竞争分析 — 芒格视角](群核科技/群核科技-team-20260409/03-行业竞争分析-芒格视角.md) — 研究
 - `2026-04-09` [02 财务估值分析 — 巴菲特视角](群核科技/群核科技-team-20260409/02-财务估值分析-巴菲特视角.md) — 估值仓位
 - `2026-04-09` [01 商业模式分析 — 段永平视角](群核科技/群核科技-team-20260409/01-商业模式分析-段永平视角.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Accenture</b> · 12 份 · 最近 2026-10-31</summary>
-
-- `2026-10-31` [Accenture（NYSE:ACN）研究报告](Accenture/Accenture-research-20261031.md) — 研究
-- `2026-07-21` [Accenture（NYSE:ACN）财报精读 — FY2026 Q3](Accenture/Accenture-earnings-FY2026Q3.md) — 财报
-- `2026-07-21` [Accenture（ACN）投资论文追踪档案](Accenture/Accenture-thesis.md) — 研究
-
-*《看懂埃森哲》*
-
-- `2026-07-13` [咨询加外包的双轮驱动](Accenture/《看懂埃森哲》/02-商业模式-咨询加外包的双轮驱动.md) — 深度系列
-
-- `2026-06-20` [Accenture (ACN) 风险与管理层评估](Accenture/04-风险管理层评估-李录视角.md) — 组织管理
-- `2026-06-20` [Accenture (ACN) 财务与估值分析](Accenture/02-财务估值分析-巴菲特视角.md) — 估值仓位
-- `2026-06-20` [Accenture (ACN) 行业竞争分析](Accenture/03-行业竞争分析-芒格视角.md) — 研究
-- `2026-06-20` [Accenture (ACN) 商业模式分析](Accenture/01-商业模式分析-段永平视角.md) — 研究
-
-*《看懂埃森哲》*
-
-- `2026-05-22` [全球最大IT咨询公司的真面目](Accenture/《看懂埃森哲》/01-开篇-全球最大IT咨询公司的真面目.md) — 深度系列
-- `2026-05-22` [AI时代的护城河攻防战](Accenture/《看懂埃森哲》/03-竞争与增长-AI时代的护城河攻防战.md) — 深度系列
-- `2026-05-22` [14 倍 PE 是恐慌还是理性](Accenture/《看懂埃森哲》/04-风险与估值-14倍PE是恐慌还是理性.md) — 深度系列
-
-- `2026-05-16` [Accenture (ACN) 投资研究最终报告](Accenture/最终报告.md) — 研究
 
 </details>
 
