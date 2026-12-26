@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2401 份报告（含底稿）· 252 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-24。
+> 📊 全部 2404 份报告（含底稿）· 252 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-26。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,18 +676,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2401 份报告 · 252 家公司 · 44 个专题 · 更新至 2026-12-24
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2404 份报告 · 252 家公司 · 44 个专题 · 更新至 2026-12-26
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
+| 2026-12-26 | [美光科技（NASDAQ: MU）投资研究｜长约延长能见度，现金回报仍有周期](reports/存储/美光科技-research-20261226.md) | 存储 |
+| 2026-12-26 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
+| 2026-12-26 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261226.md) | daily-monitor |
 | 2026-12-24 | [沪电股份（002463.SZ）投资决策报告](reports/沪电股份/沪电股份-decision-20261224.md) | 沪电股份 |
-| 2026-12-24 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
-| 2026-12-24 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261224.md) | daily-monitor |
 | 2026-12-23 | [剑桥科技（603083.SH / 06166.HK）投资研究｜光模块放量之后，现金何时跟上](reports/剑桥科技/剑桥科技-research-20261223.md) | 剑桥科技 |
 | 2026-12-23 | [中信证券研究｜H 股折价与普通股资本回报](reports/中信证券/中信证券-research-20261223.md) | 中信证券 |
-| 2026-12-22 | [广发证券研究｜两家公募的盈利底盘与券商周期](reports/广发证券/广发证券-research-20261222.md) | 广发证券 |
 
 <!-- REPORTS-INDEX:END -->
 
