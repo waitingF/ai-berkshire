@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2409 份报告** · **252 家公司** · **44 个专题** · 最近更新 2026-12-26
+**2413 份报告** · **252 家公司** · **44 个专题** · 最近更新 2026-12-27
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,6 +14,10 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-27 | [金宝汤（Nasdaq: CPB）投资研究](金宝汤/金宝汤-research-20261227.md) | 金宝汤 | 研究 |
+| 2026-12-27 | [拼多多投资研究｜利润韧性与股东回报仍待验证](拼多多/拼多多-research-20261227.md) | 拼多多 | 研究 |
+| 2026-12-27 | [Planet Labs PBC（NYSE: PL）投资研究](Planet%20Labs/Planet%20Labs-research-20261227.md) | Planet Labs | 研究 |
+| 2026-12-27 | [耐克 NIKE, Inc.（NYSE · NKE）投资研究](Nike/Nike-research-20261227.md) | Nike | 研究 |
 | 2026-12-26 | [腾讯控股研究报告（2026-12-26）](腾讯/腾讯控股-research-20261226.md) | 腾讯 | 研究 |
 | 2026-12-26 | [沃尔玛（NASDAQ: WMT）投资研究](沃尔玛/沃尔玛-research-20261226.md) | 沃尔玛 | 研究 |
 | 2026-12-26 | [美光科技（NASDAQ: MU）投资研究｜长约延长能见度，现金回报仍有周期](存储/美光科技-research-20261226.md) | 存储 | 研究 |
@@ -50,18 +54,15 @@
 | 2026-12-12 | [长江电力投资决策](长江电力/长江电力-decision-20261212.md) | 长江电力 | 研究 |
 | 2026-12-12 | [藏格矿业投资决策](藏格矿业/藏格矿业-decision-20261212.md) | 藏格矿业 | 研究 |
 | 2026-12-12 | [美的集团投资决策](美的集团/美的集团-decision-20261212.md) | 美的集团 | 研究 |
-| 2026-12-12 | [浦发银行投资决策](浦发银行/浦发银行-decision-20261212.md) | 浦发银行 | 研究 |
-| 2026-12-12 | [江波龙（301308.SZ／09976.HK）投资决策](江波龙/江波龙-decision-20261212.md) | 江波龙 | 研究 |
-| 2026-12-12 | [极视角投资决策](极视角/极视角-decision-20261212.md) | 极视角 | 研究 |
-| 2026-12-12 | [春风动力投资决策](春风动力/春风动力-decision-20261212.md) | 春风动力 | 研究 |
 
 ---
 
 ## 按公司
 
 <details markdown="1">
-<summary><b>拼多多</b> · 90 份 · 最近 2026-11-20</summary>
+<summary><b>拼多多</b> · 91 份 · 最近 2026-12-27</summary>
 
+- `2026-12-27` [拼多多投资研究｜利润韧性与股东回报仍待验证](拼多多/拼多多-research-20261227.md) — 研究
 - `2026-11-20` [拼多多2026Q3财报精读：利润超预期来自降费，收入零增长才是核心问题](拼多多/拼多多-earnings-2026Q3-精读-20261120.md) — 财报
 - `2026-11-19` [PDD Holdings（NASDAQ:PDD）研究报告](拼多多/PDD-Holdings-research-20261119.md) — 研究
 - `2026-10-31` [拼多多（NASDAQ:PDD）研究报告](拼多多/拼多多-research-20261031.md) — 研究
@@ -2294,11 +2295,29 @@
 </details>
 
 <details markdown="1">
+<summary><b>Nike</b> · 3 份 · 最近 2026-12-27</summary>
+
+- `2026-12-27` [耐克 NIKE, Inc.（NYSE · NKE）投资研究](Nike/Nike-research-20261227.md) — 研究
+- `2026-12-07` [耐克（NYSE: NKE）研究报告](Nike/Nike-research-20261207.md) — 研究
+- `2026-08-17` [耐克 Nike Inc.（NYSE: NKE，B类股）投资研究报告](Nike/Nike-investment-research-20260817.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Palantir</b> · 3 份 · 最近 2026-11-26</summary>
 
 - `2026-11-26` [Palantir（PLTR）研究报告](Palantir/Palantir-research-20261126.md) — 研究
 - `2026-08-31` [Palantir（PLTR）2026Q2 财报精读](Palantir/Palantir-earnings-2026Q2.md) — 财报
 - `2026-08-01` [Palantir（PLTR）研究报告](Palantir/Palantir-research-20260801.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>Planet Labs</b> · 3 份 · 最近 2026-12-27</summary>
+
+- `2026-12-27` [Planet Labs PBC（NYSE: PL）投资研究](Planet%20Labs/Planet%20Labs-research-20261227.md) — 研究
+- `2026-11-25` [Planet Labs PBC（PL）研究报告](Planet%20Labs/Planet%20Labs-research-20261125.md) — 研究
+- `2026-09-08` [Planet Labs（PL）研究报告](Planet%20Labs/Planet%20Labs-research-20260908.md) — 研究
 
 </details>
 
@@ -2552,14 +2571,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>Nike</b> · 2 份 · 最近 2026-12-07</summary>
-
-- `2026-12-07` [耐克（NYSE: NKE）研究报告](Nike/Nike-research-20261207.md) — 研究
-- `2026-08-17` [耐克 Nike Inc.（NYSE: NKE，B类股）投资研究报告](Nike/Nike-investment-research-20260817.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>Nittobo</b> · 2 份 · 最近 2026-12-04</summary>
 
 - `2026-12-04` [日东纺绩 Nittobo（东证 Prime 3110）投资研究](Nittobo/Nittobo-3110-research-20261204.md) — 研究
@@ -2580,14 +2591,6 @@
 
 - `2026-11-30` [NuScale Power（NYSE: SMR）研究报告](NuScale/NuScale-research-20261130.md) — 研究
 - `2026-07-08` [NuScale Power（NYSE: SMR）投资研究报告](NuScale/NuScale-research-20260708.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Planet Labs</b> · 2 份 · 最近 2026-11-25</summary>
-
-- `2026-11-25` [Planet Labs PBC（PL）研究报告](Planet%20Labs/Planet%20Labs-research-20261125.md) — 研究
-- `2026-09-08` [Planet Labs（PL）研究报告](Planet%20Labs/Planet%20Labs-research-20260908.md) — 研究
 
 </details>
 
@@ -3004,6 +3007,14 @@
 
 - `2026-12-12` [藏格矿业投资决策](藏格矿业/藏格矿业-decision-20261212.md) — 研究
 - `2026-07-07` [藏格矿业（000408.SZ）投资研究报告](藏格矿业/藏格矿业投资研究报告.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>金宝汤</b> · 2 份 · 最近 2026-12-27</summary>
+
+- `2026-12-27` [金宝汤（Nasdaq: CPB）投资研究](金宝汤/金宝汤-research-20261227.md) — 研究
+- `2026-12-01` [金宝汤（CPB）研究报告](金宝汤/金宝汤-research-20261201.md) — 研究
 
 </details>
 
@@ -3455,13 +3466,6 @@
 <summary><b>通富微电</b> · 1 份 · 最近 2026-12-03</summary>
 
 - `2026-12-03` [通富微电投资决策报告](通富微电/通富微电-decision-20261203.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>金宝汤</b> · 1 份 · 最近 2026-12-01</summary>
-
-- `2026-12-01` [金宝汤（CPB）研究报告](金宝汤/金宝汤-research-20261201.md) — 研究
 
 </details>
 
