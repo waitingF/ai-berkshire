@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2413 份报告（含底稿）· 252 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-27。
+> 📊 全部 2417 份报告（含底稿）· 254 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-27。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,7 +676,7 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2413 份报告 · 252 家公司 · 44 个专题 · 更新至 2026-12-27
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2417 份报告 · 254 家公司 · 44 个专题 · 更新至 2026-12-27
 
 最近更新：
 
@@ -684,10 +684,10 @@ bash scripts/install-git-hooks.sh
 |------|------|------|
 | 2026-12-27 | [金宝汤（Nasdaq: CPB）投资研究](reports/金宝汤/金宝汤-research-20261227.md) | 金宝汤 |
 | 2026-12-27 | [拼多多投资研究｜利润韧性与股东回报仍待验证](reports/拼多多/拼多多-research-20261227.md) | 拼多多 |
-| 2026-12-27 | [Planet Labs PBC（NYSE: PL）投资研究](reports/Planet%20Labs/Planet%20Labs-research-20261227.md) | Planet Labs |
-| 2026-12-27 | [耐克 NIKE, Inc.（NYSE · NKE）投资研究](reports/Nike/Nike-research-20261227.md) | Nike |
-| 2026-12-26 | [腾讯控股研究报告（2026-12-26）](reports/腾讯/腾讯控股-research-20261226.md) | 腾讯 |
-| 2026-12-26 | [沃尔玛（NASDAQ: WMT）投资研究](reports/沃尔玛/沃尔玛-research-20261226.md) | 沃尔玛 |
+| 2026-12-27 | [台达电（TWSE 2308）投资研究](reports/台达电/台达电-research-20261227.md) | 台达电 |
+| 2026-12-27 | [南亚科技（TWSE 2408）投资研究](reports/南亚科技/南亚科技-research-20261227.md) | 南亚科技 |
+| 2026-12-27 | [华邦电子（TWSE 2344）投资研究｜营收再创新高，现价仍要求跨周期盈利](reports/华邦电子/华邦电子-research-20261227.md) | 华邦电子 |
+| 2026-12-27 | [光圣（光紅建聖股份有限公司，EZconn Corporation，TWSE 6442）投资研究](reports/光圣/光圣-research-20261227.md) | 光圣 |
 
 <!-- REPORTS-INDEX:END -->
 
