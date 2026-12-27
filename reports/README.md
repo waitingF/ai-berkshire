@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2406 份报告** · **252 家公司** · **44 个专题** · 最近更新 2026-12-26
+**2409 份报告** · **252 家公司** · **44 个专题** · 最近更新 2026-12-26
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -19,6 +19,8 @@
 | 2026-12-26 | [美光科技（NASDAQ: MU）投资研究｜长约延长能见度，现金回报仍有周期](存储/美光科技-research-20261226.md) | 存储 | 研究 |
 | 2026-12-26 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-26 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261226.md) | daily-monitor | 研究 |
+| 2026-12-26 | [Progressive（NYSE:PGR）投资研究](Progressive/Progressive-research-20261226.md) | Progressive | 研究 |
+| 2026-12-26 | [博通 Broadcom 投资研究（NASDAQ: AVGO）](Broadcom/Broadcom-research-20261226.md) | Broadcom | 研究 |
 | 2026-12-25 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261225.md) | daily-monitor | 研究 |
 | 2026-12-24 | [沪电股份（002463.SZ）投资决策报告](沪电股份/沪电股份-decision-20261224.md) | 沪电股份 | 研究 |
 | 2026-12-23 | [剑桥科技（603083.SH / 06166.HK）投资研究｜光模块放量之后，现金何时跟上](剑桥科技/剑桥科技-research-20261223.md) | 剑桥科技 | 研究 |
@@ -52,8 +54,6 @@
 | 2026-12-12 | [江波龙（301308.SZ／09976.HK）投资决策](江波龙/江波龙-decision-20261212.md) | 江波龙 | 研究 |
 | 2026-12-12 | [极视角投资决策](极视角/极视角-decision-20261212.md) | 极视角 | 研究 |
 | 2026-12-12 | [春风动力投资决策](春风动力/春风动力-decision-20261212.md) | 春风动力 | 研究 |
-| 2026-12-12 | [中科飞测投资决策](skyverse-tech/中科飞测-decision-20261212.md) | 中科飞测 | 研究 |
-| 2026-12-12 | [绿的谐波投资决策](leaderdrive/绿的谐波-decision-20261212.md) | 绿的谐波 | 研究 |
 
 ---
 
@@ -1026,6 +1026,33 @@
 </details>
 
 <details markdown="1">
+<summary><b>Progressive</b> · 14 份 · 最近 2026-12-26</summary>
+
+- `2026-12-26` [Progressive（NYSE:PGR）投资研究](Progressive/Progressive-research-20261226.md) — 研究
+- `2026-11-25` [Progressive（PGR）研究报告](Progressive/Progressive-research-20261125.md) — 研究
+- `2026-11-25` [Progressive 研究验证记录](Progressive/Progressive-validation-20261125.md) — 研究
+- `2026-09-27` [Progressive（PGR）研究报告](Progressive/Progressive-research-20260927.md) — 研究
+- `2026-08-31` [Progressive（NYSE:PGR）财报精读 — 2026Q2](Progressive/Progressive-earnings-2026Q2.md) — 财报
+- `2026-07-21` [Progressive Corporation (PGR) 投资研究最终报告](Progressive/最终报告.md) — 研究
+
+*《看懂前进保险》*
+
+- `2026-07-13` [从老二到老大之后怎么办](Progressive/《看懂前进保险》/03-竞争与增长-从老二到老大之后怎么办.md) — 深度系列
+
+- `2026-06-20` [Progressive Corporation (PGR) 风险与管理层评估](Progressive/04-风险管理层评估-李录视角.md) — 组织管理
+- `2026-06-20` [Progressive Corporation (PGR) 财务与估值分析](Progressive/02-财务估值分析-巴菲特视角.md) — 估值仓位
+- `2026-06-20` [Progressive Corporation (PGR) 行业竞争分析](Progressive/03-行业竞争分析-芒格视角.md) — 研究
+- `2026-06-20` [Progressive Corporation (PGR) 商业模式分析](Progressive/01-商业模式分析-段永平视角.md) — 研究
+
+*《看懂前进保险》*
+
+- `2026-05-22` [美国车险之王的诞生](Progressive/《看懂前进保险》/01-开篇-美国车险之王的诞生.md) — 深度系列
+- `2026-05-22` [一家伪装成保险公司的数据公司](Progressive/《看懂前进保险》/02-商业模式-一家伪装成保险公司的数据公司.md) — 深度系列
+- `2026-05-21` [10 倍 PE 到底贵不贵](Progressive/《看懂前进保险》/04-风险与估值-10倍PE到底贵不贵.md) — 深度系列
+
+</details>
+
+<details markdown="1">
 <summary><b>中国平安</b> · 14 份 · 最近 2026-10-31</summary>
 
 - `2026-10-31` [中国平安：分红仍有支撑，营运利润增长需要拆开看](中国平安/中国平安-research-20261031.md) — 研究
@@ -1097,32 +1124,6 @@
 - `2026-05-22` [14 倍 PE 是恐慌还是理性](Accenture/《看懂埃森哲》/04-风险与估值-14倍PE是恐慌还是理性.md) — 深度系列
 
 - `2026-05-16` [Accenture (ACN) 投资研究最终报告](Accenture/最终报告.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Progressive</b> · 13 份 · 最近 2026-11-25</summary>
-
-- `2026-11-25` [Progressive（PGR）研究报告](Progressive/Progressive-research-20261125.md) — 研究
-- `2026-11-25` [Progressive 研究验证记录](Progressive/Progressive-validation-20261125.md) — 研究
-- `2026-09-27` [Progressive（PGR）研究报告](Progressive/Progressive-research-20260927.md) — 研究
-- `2026-08-31` [Progressive（NYSE:PGR）财报精读 — 2026Q2](Progressive/Progressive-earnings-2026Q2.md) — 财报
-- `2026-07-21` [Progressive Corporation (PGR) 投资研究最终报告](Progressive/最终报告.md) — 研究
-
-*《看懂前进保险》*
-
-- `2026-07-13` [从老二到老大之后怎么办](Progressive/《看懂前进保险》/03-竞争与增长-从老二到老大之后怎么办.md) — 深度系列
-
-- `2026-06-20` [Progressive Corporation (PGR) 风险与管理层评估](Progressive/04-风险管理层评估-李录视角.md) — 组织管理
-- `2026-06-20` [Progressive Corporation (PGR) 财务与估值分析](Progressive/02-财务估值分析-巴菲特视角.md) — 估值仓位
-- `2026-06-20` [Progressive Corporation (PGR) 行业竞争分析](Progressive/03-行业竞争分析-芒格视角.md) — 研究
-- `2026-06-20` [Progressive Corporation (PGR) 商业模式分析](Progressive/01-商业模式分析-段永平视角.md) — 研究
-
-*《看懂前进保险》*
-
-- `2026-05-22` [美国车险之王的诞生](Progressive/《看懂前进保险》/01-开篇-美国车险之王的诞生.md) — 深度系列
-- `2026-05-22` [一家伪装成保险公司的数据公司](Progressive/《看懂前进保险》/02-商业模式-一家伪装成保险公司的数据公司.md) — 深度系列
-- `2026-05-21` [10 倍 PE 到底贵不贵](Progressive/《看懂前进保险》/04-风险与估值-10倍PE到底贵不贵.md) — 深度系列
 
 </details>
 
@@ -2479,6 +2480,14 @@
 </details>
 
 <details markdown="1">
+<summary><b>Broadcom</b> · 2 份 · 最近 2026-12-26</summary>
+
+- `2026-12-26` [博通 Broadcom 投资研究（NASDAQ: AVGO）](Broadcom/Broadcom-research-20261226.md) — 研究
+- `2026-12-14` [博通 Broadcom（NASDAQ: AVGO）投资研究](Broadcom/Broadcom-research-20261214.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>CMOC</b> · 2 份 · 最近 2026-11-29</summary>
 
 - `2026-11-29` [洛阳钼业（603993.SH）研究报告](CMOC/CMOC-research-20261129.md) — 研究
@@ -3054,13 +3063,6 @@
 <summary><b>BlackSky Technology</b> · 1 份 · 最近 2026-12-19</summary>
 
 - `2026-12-19` [BlackSky Technology（NYSE: BKSY）研究报告](BlackSky%20Technology/BlackSky%20Technology-research-20261219.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>Broadcom</b> · 1 份 · 最近 2026-12-14</summary>
-
-- `2026-12-14` [博通 Broadcom（NASDAQ: AVGO）投资研究](Broadcom/Broadcom-research-20261214.md) — 研究
 
 </details>
 
@@ -4115,7 +4117,7 @@
 | 池子 | 文件数 | 最近更新 |
 |------|--------|----------|
 | [bottleneck-map](bottleneck-map) | 487 | 2026-07-16 |
-| [晨星深度低估](晨星深度低估) | 33 | 2026-12-04 |
+| [晨星深度低估](晨星深度低估) | 34 | 2026-12-26 |
 | [破净&晨星潜在涨幅高](破净&晨星潜在涨幅高) | 6 | 2026-12-01 |
 | [晨星估值筛选](晨星估值筛选) | 5 | 2026-08-17 |
 
