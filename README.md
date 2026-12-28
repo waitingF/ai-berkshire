@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2422 份报告（含底稿）· 254 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-27。
+> 📊 全部 2425 份报告（含底稿）· 254 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-28。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,18 +676,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2422 份报告 · 254 家公司 · 44 个专题 · 更新至 2026-12-27
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2425 份报告 · 254 家公司 · 44 个专题 · 更新至 2026-12-28
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
+| 2026-12-28 | [Rocket Lab（NASDAQ: RKLB）研究报告](reports/RKLB/RKLB-research-20261228.md) | RKLB |
+| 2026-12-28 | [MarketAxess（原 NASDAQ: MKTX）投资研究与收购复盘](reports/MarketAxess/MarketAxess-research-20261228.md) | MarketAxess |
+| 2026-12-28 | [AppLovin（NASDAQ: APP）投资研究](reports/AppLovin/AppLovin-research-20261228.md) | AppLovin |
 | 2026-12-27 | [鹏鼎控股（002938.SZ）投资研究](reports/鹏鼎控股/鹏鼎控股-research-20261227.md) | 鹏鼎控股 |
 | 2026-12-27 | [金宝汤（Nasdaq: CPB）投资研究](reports/金宝汤/金宝汤-research-20261227.md) | 金宝汤 |
 | 2026-12-27 | [澜起科技（688008.SH / 06809.HK）投资研究](reports/澜起科技/澜起科技-research-20261227.md) | 澜起科技 |
-| 2026-12-27 | [滴滴全球研究：国内出行保持盈利，集团现金流仍待验证](reports/滴滴/滴滴-research-20261227.md) | 滴滴 |
-| 2026-12-27 | [山西汾酒（600809.SH）投资研究报告](reports/汾酒/山西汾酒-research-20261227.md) | 汾酒 |
-| 2026-12-27 | [拼多多投资研究｜利润韧性与股东回报仍待验证](reports/拼多多/拼多多-research-20261227.md) | 拼多多 |
 
 <!-- REPORTS-INDEX:END -->
 

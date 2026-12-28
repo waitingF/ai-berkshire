@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2422 份报告** · **254 家公司** · **44 个专题** · 最近更新 2026-12-27
+**2425 份报告** · **254 家公司** · **44 个专题** · 最近更新 2026-12-28
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,6 +14,9 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-28 | [Rocket Lab（NASDAQ: RKLB）研究报告](RKLB/RKLB-research-20261228.md) | RKLB | 研究 |
+| 2026-12-28 | [MarketAxess（原 NASDAQ: MKTX）投资研究与收购复盘](MarketAxess/MarketAxess-research-20261228.md) | MarketAxess | 研究 |
+| 2026-12-28 | [AppLovin（NASDAQ: APP）投资研究](AppLovin/AppLovin-research-20261228.md) | AppLovin | 研究 |
 | 2026-12-27 | [鹏鼎控股（002938.SZ）投资研究](鹏鼎控股/鹏鼎控股-research-20261227.md) | 鹏鼎控股 | 研究 |
 | 2026-12-27 | [金宝汤（Nasdaq: CPB）投资研究](金宝汤/金宝汤-research-20261227.md) | 金宝汤 | 研究 |
 | 2026-12-27 | [澜起科技（688008.SH / 06809.HK）投资研究](澜起科技/澜起科技-research-20261227.md) | 澜起科技 | 研究 |
@@ -51,9 +54,6 @@
 | 2026-12-19 | [Figure Technology Solutions（Nasdaq: FIGR）研究报告](Figure%20Technology%20Solutions/Figure%20Technology%20Solutions-research-20261219.md) | Figure Technology Solutions | 研究 |
 | 2026-12-19 | [BlackSky Technology（NYSE: BKSY）研究报告](BlackSky%20Technology/BlackSky%20Technology-research-20261219.md) | BlackSky Technology | 研究 |
 | 2026-12-19 | [Anthropic 投资研究（NASDAQ: ANT）](Anthropic/Anthropic-research-20261219.md) | Anthropic | 研究 |
-| 2026-12-18 | [蜜雪集团（02097.HK）投资研究｜门店扩张之后，单店产出能否回稳](蜜雪集团/蜜雪集团-research-20261218.md) | 蜜雪集团 | 研究 |
-| 2026-12-18 | [汽车之家投资研究｜分红兑现，核心业务仍待企稳](汽车之家/汽车之家-research-20261218.md) | 汽车之家 | 研究 |
-| 2026-12-18 | [中芯国际（688981.SH／00981.HK）精简研究｜订单改善，普通股现金仍待验证](中芯国际/中芯国际-research-20261218.md) | 中芯国际 | 研究 |
 
 ---
 
@@ -1764,6 +1764,19 @@
 </details>
 
 <details markdown="1">
+<summary><b>AppLovin</b> · 7 份 · 最近 2026-12-28</summary>
+
+- `2026-12-28` [AppLovin（NASDAQ: APP）投资研究](AppLovin/AppLovin-research-20261228.md) — 研究
+- `2026-12-10` [AppLovin（NASDAQ: APP）研究报告](AppLovin/AppLovin-research-20261210.md) — 研究
+- `2026-10-31` [AppLovin（NASDAQ:APP）研究报告](AppLovin/AppLovin-research-20261031.md) — 研究
+- `2026-10-07` [AppLovin（APP）近两周下跌归因报告](AppLovin/AppLovin-news-20261007.md) — 研究
+- `2026-08-31` [AppLovin（NASDAQ: APP）2026Q2 财报精读](AppLovin/AppLovin-earnings-2026Q2.md) — 财报
+- `2026-08-07` [AppLovin（APP）买入前 Checklist](AppLovin/AppLovin-checklist-20260807.md) — 研究
+- `2026-08-06` [AppLovin（NASDAQ: APP）投资研究报告](AppLovin/AppLovin-research-20260806.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>DeepSeek</b> · 7 份 · 最近 2026-11-02</summary>
 
 - `2026-11-02` [DeepSeek Super-agent 深度技术研究](DeepSeek/DeepSeek-Super-agent-深度技术研究-20261102.md) — 研究
@@ -1890,18 +1903,6 @@
 </details>
 
 <details markdown="1">
-<summary><b>AppLovin</b> · 6 份 · 最近 2026-12-10</summary>
-
-- `2026-12-10` [AppLovin（NASDAQ: APP）研究报告](AppLovin/AppLovin-research-20261210.md) — 研究
-- `2026-10-31` [AppLovin（NASDAQ:APP）研究报告](AppLovin/AppLovin-research-20261031.md) — 研究
-- `2026-10-07` [AppLovin（APP）近两周下跌归因报告](AppLovin/AppLovin-news-20261007.md) — 研究
-- `2026-08-31` [AppLovin（NASDAQ: APP）2026Q2 财报精读](AppLovin/AppLovin-earnings-2026Q2.md) — 财报
-- `2026-08-07` [AppLovin（APP）买入前 Checklist](AppLovin/AppLovin-checklist-20260807.md) — 研究
-- `2026-08-06` [AppLovin（NASDAQ: APP）投资研究报告](AppLovin/AppLovin-research-20260806.md) — 研究
-
-</details>
-
-<details markdown="1">
 <summary><b>字节跳动</b> · 6 份 · 最近 2026-05-22</summary>
 
 
@@ -1982,6 +1983,17 @@
 - `2026-06-27` [长江电力（600900.SH）投资研究报告](长江电力/长江电力投资研究报告.md) — 研究
 - `2026-06-27` [长江电力（600900.SH）投资研究报告](长江电力/长江电力投资研究报告-20260627.md) — 研究
 - `2026-06-24` [长江电力（600900.SH）四大师综合投资研究报告](长江电力/Yangtze-Power-research-20260624.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>RKLB</b> · 5 份 · 最近 2026-12-28</summary>
+
+- `2026-12-28` [Rocket Lab（NASDAQ: RKLB）研究报告](RKLB/RKLB-research-20261228.md) — 研究
+- `2026-12-10` [Rocket Lab（NASDAQ: RKLB）研究报告](RKLB/RKLB-research-20261210.md) — 研究
+- `2026-10-31` [Rocket Lab Corporation（NASDAQ:RKLB）研究报告](RKLB/RKLB-research-20261031.md) — 研究
+- `2026-08-31` [Rocket Lab（NASDAQ: RKLB）投资研究报告](RKLB/RKLB-research-20260831.md) — 研究
+- `2026-06-24` [Rocket Lab USA (RKLB) 投资研究报告](RKLB/RKLB-investment-research.md) — 研究
 
 </details>
 
@@ -2115,16 +2127,6 @@
 - `2026-06-07` [PayPal：8倍市盈率的支付巨头，是捡便宜还是接飞刀？](PayPal/《看懂PayPal》/01-PayPal-8倍PE的支付巨头是捡便宜还是接飞刀.md) — 深度系列
 
 - `2026-06-07` [PayPal（PYPL）深度研究报告](PayPal/PayPal-深度研究报告-20260607.md) — 深度系列
-
-</details>
-
-<details markdown="1">
-<summary><b>RKLB</b> · 4 份 · 最近 2026-12-10</summary>
-
-- `2026-12-10` [Rocket Lab（NASDAQ: RKLB）研究报告](RKLB/RKLB-research-20261210.md) — 研究
-- `2026-10-31` [Rocket Lab Corporation（NASDAQ:RKLB）研究报告](RKLB/RKLB-research-20261031.md) — 研究
-- `2026-08-31` [Rocket Lab（NASDAQ: RKLB）投资研究报告](RKLB/RKLB-research-20260831.md) — 研究
-- `2026-06-24` [Rocket Lab USA (RKLB) 投资研究报告](RKLB/RKLB-investment-research.md) — 研究
 
 </details>
 
@@ -2562,6 +2564,14 @@
 
 - `2026-12-04` [IBM（NYSE: IBM）研究报告](IBM/IBM-research-20261204.md) — 研究
 - `2026-07-14` [IBM（NYSE: IBM）投资研究报告](IBM/IBM-research-20260714.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>MarketAxess</b> · 2 份 · 最近 2026-12-28</summary>
+
+- `2026-12-28` [MarketAxess（原 NASDAQ: MKTX）投资研究与收购复盘](MarketAxess/MarketAxess-research-20261228.md) — 研究
+- `2026-11-29` [MarketAxess（MKTX）研究报告](MarketAxess/MarketAxess-research-20261129.md) — 研究
 
 </details>
 
@@ -3200,13 +3210,6 @@
 <summary><b>Loar Holdings</b> · 1 份 · 最近 2026-12-19</summary>
 
 - `2026-12-19` [Loar Holdings 投资研究｜适航认证能留住订单，并购回报决定股东收益](Loar%20Holdings/Loar%20Holdings-research-20261219.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>MarketAxess</b> · 1 份 · 最近 2026-11-29</summary>
-
-- `2026-11-29` [MarketAxess（MKTX）研究报告](MarketAxess/MarketAxess-research-20261129.md) — 研究
 
 </details>
 

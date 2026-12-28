@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "标的触发监控 — 机器可读数据源。由 tools/trigger_scanner.py 每日读取，比对价位区间并检查事件到期。维护规则见 docs/2026-08-21-标的触发监控-design.md。价位/事件回填自 重点标的看板 与 标的跟踪表。",
   "targets": [
     {
@@ -1239,8 +1239,9 @@
       "codes": {
         "US": "usRKLB"
       },
-      "source": "2026-12-10 完整研究为现行价格依据，接续 2026-10-31。以 Q3 财务、参与股与远期预付款、截至 12 月的合同及固定价交付证据重估。独立与 Iridium 条件并购现金价值分列。",
+      "source": "2026-12-28 完整研究，接续 12 月 10 日。Iridium 已于 12 月 17 日交割，按已交割合并范围及换股、付现、债务和维护资本重估。沿用 7–8 美元条件带与 35 美元持仓复核线。",
       "links": [
+        "reports/RKLB/RKLB-research-20261228.md",
         "reports/RKLB/RKLB-research-20261210.md",
         "reports/RKLB/RKLB-research-20261031.md",
         "reports/RKLB/RKLB-research-20260831.md"
@@ -1252,8 +1253,8 @@
           "low": 7,
           "high": 8,
           "label": "工程资本核实后的条件研究带",
-          "action": "证据通过后研究首笔约0.25%，总仓参考≤1%",
-          "note": "USD。核 Neutron 资格与资金路径、系统毛利和回款、Iridium 交割条件及完整稀释，重算可分配现金。条件并购现金基准 11.14，永久额外维护支出压力约 8.47。低于 7 先查永久停飞、融资、牌照和客户损失。"
+          "action": "证据通过后研究首笔约 0.25%，研究总仓参考不超过 1%",
+          "note": "USD。核 Neutron 资格、资金、系统毛利回款、Iridium 实际交易股数、净债、替换卫星的维护资本及分配现金。合并现金基准 11.30 美元，永久额外维护开支压力约 8.63 美元。低于 7 美元先查永久性损伤和资金缺口。"
         },
         {
           "market": "US",
@@ -1261,7 +1262,7 @@
           "low": 35,
           "label": "估值与集中度复核线",
           "action": "无现金盈利模型升级时复核超配并评估缩减",
-          "note": "USD。12 月 9 日收盘 58.06，现价观望并复核超配。35 约为最高三年基准现值的 1.64 倍。警戒触发后结合交付、每股现金和股份数再判断。"
+          "note": "USD。12 月 24 日收盘 56.44 美元，三年基准现值 20.44 美元。结合交付、每股现金及合并股本复核估值和集中度。"
         }
       ],
       "events": [
@@ -1304,8 +1305,9 @@
           "type": "复检",
           "label": "NASA 火星通信采购争议进展",
           "market": "US",
-          "note": "GAO 案卷 B-424825.1 裁决到期日，查是否结案与后续采购动作。只有新授标才改变 RKLB 合同确认。",
-          "source": "https://www.gao.gov/docket/b-424825.1"
+          "note": "GAO 已于 12 月 18 日驳回 B-424825.1，公开删节版待发布。维持原采购结果，按后续正式授标跟踪。",
+          "source": "https://www.gao.gov/docket/b-424825.1",
+          "done": true
         },
         {
           "date": "2027-03-15",
@@ -1326,7 +1328,43 @@
           "type": "复检",
           "label": "Iridium预期2027中交割窗口研究复核",
           "market": "US",
-          "note": "人工检查公司预期的年中窗口。查监管与正式交割、现金 27 美元及换股区间、奖励股份、总债务及网络更新资本需求。"
+          "note": "交割窗口已被 12 月 17 日实际交割替代。每股 IRDM 换 27 美元现金加 0.4000 股 RKLB。合并后跟踪另设节点。",
+          "done": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm"
+        },
+        {
+          "date": "2026-12-15",
+          "type": "并购",
+          "label": "Iridium 收购取得 FCC 批准",
+          "note": "Rocket Lab 披露已取得全部必要监管批准，随后于 12 月 17 日交割。",
+          "market": "US",
+          "source": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002424/g086076_8k.htm",
+          "done": true
+        },
+        {
+          "date": "2026-12-17",
+          "type": "并购",
+          "label": "Iridium 交割已完成",
+          "note": "12 月 15 日披露获 FCC 核准，12 月 17 日交割。复核换股、现金对价和承接债务。",
+          "market": "US",
+          "source": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm",
+          "done": true
+        },
+        {
+          "date": "2027-03-05",
+          "type": "复检",
+          "label": "Iridium 财务与合并备考披露复核",
+          "note": "北京时间人工检查日，核 8-K/A 或其他正式披露中的收购会计、净债、股本、现金费用及历史备考口径。",
+          "market": "US",
+          "source": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm"
+        },
+        {
+          "date": "2027-06-30",
+          "type": "复检",
+          "label": "Iridium 合并盈利和星座维护资本复核",
+          "note": "检查购买价分摊、债务和利息、合并利润及净股份、经常现金流、整合成本和星座更新承诺。",
+          "market": "US",
+          "source": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm"
         }
       ]
     },
@@ -2292,8 +2330,9 @@
       "codes": {
         "US": "usAPP"
       },
-      "source": "AppLovin 20261210 完整研究（Q3 财报及 12 月电商与治理复核），替代 20261031 的 200–230 和 350 美元监控线",
+      "source": "2026-12-28 完整研究更新 12 月 24 日收盘、Criteo 拟议收购、内华达迁册与经营复核。275–310 美元条件研究带接续 12 月 10 日的 280–320 美元；400 美元集中度复核线延续。",
       "links": [
+        "reports/AppLovin/AppLovin-research-20261228.md",
         "reports/AppLovin/AppLovin-research-20261210.md",
         "reports/AppLovin/AppLovin-research-20261031.md",
         "reports/AppLovin/AppLovin-earnings-2026Q2.md",
@@ -2305,19 +2344,19 @@
         {
           "label": "有条件的小仓分批复核带",
           "dir": "range",
-          "low": 280,
-          "high": 320,
+          "low": 275,
+          "high": 310,
           "market": "US",
-          "action": "复核经营后才考虑小仓分批；低于280美元先检验投资论点",
-          "note": "Q4收入须达到23.65亿美元指引下限，滚动现金转化未结构性恶化，消费广告增量效果可检验且无实质权限或合规限制。单一标的按总资产5%研究上限复核。"
+          "action": "经营和并购条件通过后才研究性分批，低于 275 美元先核实论点",
+          "note": "核 Q4 营收指引下限 23.65 亿美元、现金转化、商户增量效果、平台权限及 Criteo 交易和净现金。"
         },
         {
           "label": "估值及集中度高位复核线",
           "dir": "above",
           "low": 400,
           "market": "US",
-          "action": "复核估值与集中持仓，经营仅达基准时暂停加仓",
-          "note": "本次三年中性折现348.96美元，加权342.86美元。400美元启动复核，组合现仓若高于5%先处理集中度。"
+          "action": "复核估值及集中度，经营仅达基准时暂停加仓",
+          "note": "12 月 24 日收盘 505.65 美元。三年估值基准在现价下无安全边际。"
         }
       ],
       "events": [
@@ -2349,15 +2388,33 @@
           "date": "2026-12-17",
           "type": "复检",
           "label": "迁册及商户质量人工复核",
-          "note": "核内华达迁册实际生效、公司对商户质量的正式回应、平台审核及可核司法文件。自定研究节点。",
-          "market": "US"
+          "note": "本次复核已确认 AppLovin 迁册于 12 月 18 日生效。商户质量、平台权限和司法事项按 2027 年新节点持续复核。",
+          "market": "US",
+          "done": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000082/app-20261218.htm"
         },
         {
           "date": "2027-02-15",
           "type": "复检",
           "label": "FY2026 财报及经营条件人工复核",
-          "note": "自定研究节点，正式财报日以IR为准。核官方披露或日期公告、Q4指引兑现、滚动现金转化、Q1指引和净股数。",
+          "note": "自定研究节点，正式财报日以 IR 为准。核 Q4 指引、现金转化、Q1 指引、净股数、商户投放质量与 Criteo 进展。",
           "market": "US"
+        },
+        {
+          "date": "2026-12-29",
+          "type": "事件",
+          "label": "Criteo 美国迁册股东会",
+          "note": "跟踪 Criteo 股东表决。这一表决涉及 Criteo 自身迁册，正式收购协议和后续合并批准另核。",
+          "market": "US",
+          "source": "https://www.sec.gov/Archives/edgar/data/1576427/000162828026070665/criteosa-defm14a.htm"
+        },
+        {
+          "date": "2027-01-04",
+          "type": "复检",
+          "label": "Criteo 拟议收购及现金纪律复核",
+          "note": "自定检查。核 Criteo 迁册投票结果、法国员工咨询、是否行权和签署正式合并协议。",
+          "market": "US",
+          "source": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm"
         }
       ]
     },
@@ -9126,41 +9183,33 @@
       "id": "MarketAxess",
       "name": "MarketAxess",
       "group": "台账",
-      "codes": {
-        "US": "usMKTX"
-      },
-      "source": "2026-11-29重研 reports/MarketAxess/MarketAxess-research-20261129.md 为当前价格依据；ICE每股167美元现金收购协议有效期间，158美元及以下仅作有条件事件策略评估，165美元及以上回避新建仓。其间观望。历史晨星报告留档。",
+      "codes": {},
+      "source": "2026-12-28 交割复盘。ICE 于 12 月 18 日按每股 167 美元现金完成收购，MKTX 当日开盘前停牌并提交 Form 25。原 158／165 美元价带结束，保留历史报告和结案记录。",
       "links": [
+        "reports/MarketAxess/MarketAxess-research-20261228.md",
         "reports/MarketAxess/MarketAxess-research-20261129.md",
         "reports/晨星深度低估/MarketAxess-宽护城河-低估77%/研究报告.md"
       ],
-      "zones": [
-        {
-          "label": "并购价差复核带",
-          "dir": "below",
-          "high": 158,
-          "market": "US",
-          "action": "有条件评估",
-          "note": "仅适用原协议有效时。先确认剩余审批和价差变宽原因，再重算交割概率、时间及失败下行；条件满足时研究仓位上限0.5%。"
-        },
-        {
-          "label": "并购价差警戒线",
-          "dir": "above",
-          "low": 165,
-          "market": "US",
-          "action": "回避新建仓",
-          "note": "仅适用原协议有效时。现有仓位比较税后卖出与等候收现；延期、负面审批或对价变更后立即复核。"
-        }
-      ],
+      "zones": [],
       "events": [
         {
           "date": "2027-03-31",
           "type": "复核",
           "label": "ICE现金收购一季度交割复核",
-          "note": "若尚未交割，核验双方SEC披露、剩余批准、诉讼与预计时间；交割或终止时人工复核并停用旧价带。",
-          "market": "US"
+          "note": "12 月 18 日已提前交割。原一季度人工检查结束；每股 167 美元现金，原 Nasdaq:MKTX 在开盘前停牌。",
+          "done": true,
+          "source": "https://www.sec.gov/Archives/edgar/data/1278021/000119312526502190/d192178d8k.htm"
+        },
+        {
+          "date": "2026-12-18",
+          "type": "并购",
+          "label": "ICE 完成现金收购，MKTX 停止交易",
+          "note": "核对双方公告及 Form 25。原证券已转换为接受现金对价的权利，旧价带结束。",
+          "source": "https://www.sec.gov/Archives/edgar/data/1278021/000119312526502190/d192178d8k.htm",
+          "done": true
         }
-      ]
+      ],
+      "quote_unavailable_reason": "2026-12-18 被 ICE 收购并停止交易，原 Nasdaq 代码 MKTX。"
     },
     {
       "id": "Marvell",
