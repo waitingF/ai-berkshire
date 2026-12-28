@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2425 份报告（含底稿）· 254 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-28。
+> 📊 全部 2428 份报告（含底稿）· 254 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-28。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,18 +676,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2425 份报告 · 254 家公司 · 44 个专题 · 更新至 2026-12-28
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2428 份报告 · 254 家公司 · 44 个专题 · 更新至 2026-12-28
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
+| 2026-12-28 | [思格新能（06656.HK）投资决策](reports/思格新能/思格新能-decision-20261228.md) | 思格新能 |
+| 2026-12-28 | [三环集团（300408.SZ／06951.HK）投资决策](reports/三环集团/三环集团-decision-20261228.md) | 三环集团 |
+| 2026-12-28 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
+| 2026-12-28 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261228.md) | daily-monitor |
 | 2026-12-28 | [Rocket Lab（NASDAQ: RKLB）研究报告](reports/RKLB/RKLB-research-20261228.md) | RKLB |
 | 2026-12-28 | [MarketAxess（原 NASDAQ: MKTX）投资研究与收购复盘](reports/MarketAxess/MarketAxess-research-20261228.md) | MarketAxess |
-| 2026-12-28 | [AppLovin（NASDAQ: APP）投资研究](reports/AppLovin/AppLovin-research-20261228.md) | AppLovin |
-| 2026-12-27 | [鹏鼎控股（002938.SZ）投资研究](reports/鹏鼎控股/鹏鼎控股-research-20261227.md) | 鹏鼎控股 |
-| 2026-12-27 | [金宝汤（Nasdaq: CPB）投资研究](reports/金宝汤/金宝汤-research-20261227.md) | 金宝汤 |
-| 2026-12-27 | [澜起科技（688008.SH / 06809.HK）投资研究](reports/澜起科技/澜起科技-research-20261227.md) | 澜起科技 |
 
 <!-- REPORTS-INDEX:END -->
 
