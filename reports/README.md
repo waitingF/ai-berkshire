@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2431 份报告** · **254 家公司** · **44 个专题** · 最近更新 2026-12-30
+**2433 份报告** · **256 家公司** · **44 个专题** · 最近更新 2026-12-30
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,6 +14,8 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-30 | [鸣鸣很忙（港交所 01768）投资研究](鸣鸣很忙/鸣鸣很忙-research-20261230.md) | 鸣鸣很忙 | 研究 |
+| 2026-12-30 | [万辰集团（深交所 300972）投资研究](万辰集团/万辰集团-research-20261230.md) | 万辰集团 | 研究 |
 | 2026-12-30 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
 | 2026-12-30 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261230.md) | daily-monitor | 研究 |
 | 2026-12-30 | [比亚迪 A 股与 H 股投资研究](BYD/比亚迪-research-20261230.md) | BYD | 研究 |
@@ -52,8 +54,6 @@
 | 2026-12-19 | [Reddit（NYSE:RDDT）投资决策](Reddit/Reddit-decision-20261219.md) | Reddit | 研究 |
 | 2026-12-19 | [诺和诺德（NYSE: NVO / Nasdaq Copenhagen: NOVO B）研究报告](Novo%20Nordisk/诺和诺德-research-20261219.md) | Novo Nordisk | 研究 |
 | 2026-12-19 | [Loar Holdings 投资研究｜适航认证能留住订单，并购回报决定股东收益](Loar%20Holdings/Loar%20Holdings-research-20261219.md) | Loar Holdings | 研究 |
-| 2026-12-19 | [Lightbridge Corporation（Nasdaq: LTBR）研究报告](Lightbridge%20Corporation/Lightbridge%20Corporation-research-20261219.md) | Lightbridge Corporation | 研究 |
-| 2026-12-19 | [Intuitive Machines（NASDAQ: LUNR）投资研究](Intuitive%20Machines/Intuitive%20Machines-research-20261219.md) | Intuitive Machines | 研究 |
 
 ---
 
@@ -3273,6 +3273,13 @@
 </details>
 
 <details markdown="1">
+<summary><b>万辰集团</b> · 1 份 · 最近 2026-12-30</summary>
+
+- `2026-12-30` [万辰集团（深交所 300972）投资研究](万辰集团/万辰集团-research-20261230.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>世运电路</b> · 1 份 · 最近 2026-11-29</summary>
 
 - `2026-11-29` [世运电路（603920.SH）研究报告](世运电路/世运电路-research-20261129.md) — 研究
@@ -3514,6 +3521,13 @@
 <summary><b>飞利浦</b> · 1 份 · 最近 2026-11-30</summary>
 
 - `2026-11-30` [飞利浦（NYSE: PHG）研究报告](飞利浦/飞利浦-research-20261130.md) — 研究
+
+</details>
+
+<details markdown="1">
+<summary><b>鸣鸣很忙</b> · 1 份 · 最近 2026-12-30</summary>
+
+- `2026-12-30` [鸣鸣很忙（港交所 01768）投资研究](鸣鸣很忙/鸣鸣很忙-research-20261230.md) — 研究
 
 </details>
 

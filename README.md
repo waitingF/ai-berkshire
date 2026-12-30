@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2431 份报告（含底稿）· 254 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-30。
+> 📊 全部 2433 份报告（含底稿）· 256 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-30。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -676,18 +676,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2431 份报告 · 254 家公司 · 44 个专题 · 更新至 2026-12-30
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2433 份报告 · 256 家公司 · 44 个专题 · 更新至 2026-12-30
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
+| 2026-12-30 | [鸣鸣很忙（港交所 01768）投资研究](reports/鸣鸣很忙/鸣鸣很忙-research-20261230.md) | 鸣鸣很忙 |
+| 2026-12-30 | [万辰集团（深交所 300972）投资研究](reports/万辰集团/万辰集团-research-20261230.md) | 万辰集团 |
 | 2026-12-30 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
 | 2026-12-30 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20261230.md) | daily-monitor |
 | 2026-12-30 | [比亚迪 A 股与 H 股投资研究](reports/BYD/比亚迪-research-20261230.md) | BYD |
 | 2026-12-28 | [思格新能（06656.HK）投资决策](reports/思格新能/思格新能-decision-20261228.md) | 思格新能 |
-| 2026-12-28 | [三环集团（300408.SZ／06951.HK）投资决策](reports/三环集团/三环集团-decision-20261228.md) | 三环集团 |
-| 2026-12-28 | [Rocket Lab（NASDAQ: RKLB）研究报告](reports/RKLB/RKLB-research-20261228.md) | RKLB |
 
 <!-- REPORTS-INDEX:END -->
 
