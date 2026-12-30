@@ -478,4 +478,8 @@ B级瓶颈（有压力）：
 
 ### 独立专题定稿后
 
+#### 每日监控同步
+
+仅对独立深研定稿中有明确价位或已核实买入前提的标的逐家执行。小时扫描、信号和观察名单跳过。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 独立专题成品通过核验后，在仓库根目录执行 `python3 tools/reports_index.py --index-topic-report "<成品报告路径>"`，确认报告归入「专题」。`reports/bottleneck-map/` 里的扫描、总图与观察名单继续按筛选池流程维护。

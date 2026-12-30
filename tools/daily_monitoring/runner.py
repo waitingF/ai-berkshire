@@ -10,8 +10,9 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Callable
 
+from .buy_review import evaluate_buy_review
 from .config import load_targets
-from .context import primary_research_report
+from .context import primary_research_report, review_evidence_report
 from .models import MonitorItem, RunResult, SourceHealth
 from .report import write_reports
 from .state import load_state, save_state_atomic
@@ -165,6 +166,13 @@ def run_monitor(options: MonitorOptions, services: MonitorServices) -> RunResult
             )
 
     for target in targets:
+        selected = primary_research_report(options.root, options.report_dir, target)
+        research = {}
+        if selected:
+            research = {
+                "research_link": selected[0],
+                "research_date": selected[1].isoformat() if selected[1] else None,
+            }
         zones = zones_by_target[target["id"]]
         if not zones:
             quote_gap = target.get("quote_unavailable_reason") if not target.get("codes") else None
@@ -179,7 +187,7 @@ def run_monitor(options: MonitorOptions, services: MonitorServices) -> RunResult
                     title=label, status="NO_QUOTE" if quote_gap else "NO_ZONE",
                     why_now=quote_gap or "仅展示行情；未登记有效价格区间，无法判断价格优先级。",
                     metadata={"market": market, "price": _quote_price(quotes.get(str(code))),
-                              "zone_label": label},
+                              "zone_label": label, **research},
                 ))
         for zone in zones:
             code = (target.get("codes") or {}).get(zone.get("market"))
@@ -198,7 +206,18 @@ def run_monitor(options: MonitorOptions, services: MonitorServices) -> RunResult
                 message=message,
             )
             if monitor_item:
-                items.append(monitor_item)
+                enriched = replace(monitor_item, metadata={
+                    **monitor_item.metadata, **research, "action": zone.get("action", ""),
+                })
+                review = zone.get("buy_review")
+                source = (review or {}).get("evidence_report")
+                evidence = review_evidence_report(
+                    options.root, options.report_dir, source
+                ) if source else None
+                enriched.metadata["buy_review"] = evaluate_buy_review(
+                    enriched, review, options.today, evidence=evidence
+                )
+                items.append(enriched)
             state["price_states"][key] = {
                 "status": current,
                 "updated_at": options.today.isoformat(),
@@ -216,29 +235,6 @@ def run_monitor(options: MonitorOptions, services: MonitorServices) -> RunResult
             "quote_time": quote.get("time"), "quote_source": quote.get("source"),
         })
 
-    research_reports = {
-        str(target.get("id") or ""): {
-            "research_link": selected[0],
-            "research_date": selected[1].isoformat() if selected[1] else None,
-        }
-        for target in targets
-        if (
-            selected := primary_research_report(
-                options.root,
-                options.report_dir,
-                target,
-            )
-        )
-    }
-    items = [
-        replace(
-            item,
-            metadata={**item.metadata, **research_reports[item.target_id]},
-        )
-        if item.target_id in research_reports
-        else item
-        for item in items
-    ]
     notifications = tuple(item for item in items if item.notify)
     provisional = RunResult(
         status="DEGRADED" if degraded else "OK",

@@ -239,6 +239,10 @@ python3 tools/financial_rigor.py three-scenario \
 - **单公司**：`reports/{公司名}/{公司名}-checklist-{YYYYMMDD}.md`（目录不存在则创建）
 - **多公司对比**：`reports/多公司对比-checklist-{YYYYMMDD}.md`（放 reports/ 根目录）
 
+## 每日监控同步（定稿后必须执行）
+
+逐家公司复核买入的硬性条件和一票否决项。总分或排名不能代替实绩，无新价位时保留定价报告。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 ## 输出格式要求
 
 1. 每家公司独立成章，包含：六关评分表 + 核心数据表 + 关键风险（3-5条）+ 镜子测试 + 明确结论

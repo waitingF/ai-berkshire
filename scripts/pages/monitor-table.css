@@ -305,14 +305,68 @@ body:has(.monitor-page) .site-header { position: relative; }
 .monitor-priority + .monitor-state-label { margin-inline-start: 7px; }
 .monitor-mobile-label { display: none; }
 
+.monitor-guide {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.monitor-priority-filters [data-priority-filter="ready"] { color: var(--accent-strong); }
+.monitor-priority-filters [data-priority-filter="ready"] [data-count] { color: inherit; }
+.monitor-review summary { cursor: pointer; padding: 3px 0; white-space: nowrap; font-weight: 650; }
+.monitor-review summary:hover { text-decoration: underline; }
+.monitor-review-zone { margin: 10px 0 6px; font-weight: 680; }
+.monitor-checks {
+  border-left: 2px solid var(--line-strong);
+  padding-left: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: normal;
+}
+
+.monitor-checks strong { color: var(--text); }
+.monitor-checks br { display: block; }
+.monitor-checks br + strong { display: inline-block; margin-top: 7px; }
+.monitor-review [data-check-status="已满足"] { color: #206044; }
+.monitor-review [data-check-status="未满足"] { color: #97342b; }
+.monitor-review [data-check-status="待核实"] { color: #805212; }
+.monitor-buy-label { color: var(--muted); font-size: 13px; white-space: nowrap; }
+[data-buy-result="已满足"] { background: #f0f7f2; }
+[data-buy-result="已满足"] .monitor-buy-label {
+  display: inline-block;
+  background: #216046;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
 .monitor-dashboard :is(a, button, input, select, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 @media (min-width: 861px) {
+  [data-monitor-reviews] .monitor-review { width: 17%; min-width: 175px; }
+  .monitor-review details { contain: inline-size; }
+  .monitor-review-panel {
+    --panel-width: min(55vw, 660px);
+    width: var(--panel-width);
+    margin-inline-start: calc(100% - var(--panel-width));
+    padding: 4px 0 8px;
+  }
+  [data-monitor-reviews] tr:has(details[open]) > * { vertical-align: top; }
+  [data-monitor-reviews] .monitor-state-label { white-space: nowrap; }
   /* Size the first column from its visible names and give spare space to the other columns. */
   [data-monitor-dashboard-table] thead th:first-child { width: 1px; }
   .monitor-name { inline-size: max-content; max-inline-size: 10em; }
   [data-monitor-dashboard-table] :is(.monitor-price, .monitor-distance) { white-space: nowrap; }
   [data-monitor-dashboard-table] .monitor-condition { overflow-wrap: normal; }
+}
+
+@media (min-width: 861px) and (max-width: 1030px) {
+  .monitor-page { --page-gutter: 12px; }
+  [data-monitor-reviews] :is(th, td) { padding-inline: 5px; }
+  [data-monitor-reviews] .monitor-name { max-inline-size: 7em; }
+  [data-monitor-reviews] .monitor-state-label { display: block; margin: 2px 0 0; }
 }
 
 @media (max-width: 860px) {
@@ -332,6 +386,9 @@ body:has(.monitor-page) .site-header { position: relative; }
   .monitor-other-market select { width: 100%; margin-top: 6px; }
   .monitor-dashboard-tools { padding: 6px 0 3px; }
   .monitor-tool-row { display: grid; gap: 3px; }
+  .monitor-guide { font-size: 12px; }
+  .monitor-priority-filters { justify-content: space-between; flex-wrap: wrap; }
+  .monitor-priority-filters .monitor-filter-label { display: none; }
   .monitor-priority-filters { gap: 4px; }
   .monitor-priority-filters button { padding: 5px 7px; }
   .monitor-results-bar { min-height: 42px; }
@@ -354,6 +411,16 @@ body:has(.monitor-page) .site-header { position: relative; }
     font-size: 13px;
   }
   [data-monitor-dashboard-table] tbody tr:hover { background: var(--surface); }
+  [data-monitor-reviews] tbody tr {
+    grid-template-areas: "target price status" "condition condition distance" "buy date date" "review review review";
+  }
+  [data-monitor-reviews] .monitor-research-date { justify-self: end; }
+  [data-monitor-reviews] .monitor-buy { grid-area: buy; white-space: nowrap; }
+  [data-monitor-reviews] .monitor-review { grid-area: review; min-width: 0; }
+  [data-monitor-reviews] .monitor-review details { border-top: 1px solid var(--line); }
+  [data-monitor-reviews] .monitor-review summary { padding-top: 6px; }
+  [data-monitor-reviews] [data-buy-result="已满足"] { border-color: #7fa58e; }
+
   [data-monitor-dashboard-table] tbody :is(th, td) { border: 0; padding: 0; }
   [data-monitor-dashboard-table] .monitor-target { grid-area: target; min-width: 0; font-size: 14px; }
   [data-monitor-dashboard-table] .monitor-price { grid-area: price; white-space: nowrap; }
@@ -383,4 +450,7 @@ body:has(.monitor-page) .site-header { position: relative; }
   .monitor-priority-filters button, .monitor-results-bar p, .monitor-clear, .monitor-sort select { font-size: 12px; }
   .monitor-results-actions { gap: 3px; }
   .monitor-code, .monitor-currency { margin-inline-start: 3px; }
+  .monitor-priority-filters { gap: 0; }
+  .monitor-priority-filters button { padding-inline: 3px; }
+  .monitor-priority-filters [data-count] { margin-left: 0; }
 }

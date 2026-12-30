@@ -242,6 +242,10 @@ python3 tools/report_audit.py verdict \
 
 **【准出】** 全部通过 → 报告可发布；**【打回】** 有不通过 → 修正后重审。
 
+### 主线程同步每日监控
+
+仅由主线程在最终报告通过审计后登记，报告头标明研究日期。按最终结论核对首笔、加仓和红线，分视角草稿不得写入。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 可公开的最终报告准出后，在仓库根目录执行 `python3 tools/reports_index.py --index-company-report "<最终报告.md 路径>"`，确认报告归入对应公司。若文件名无日期，在报告头补充 `date: YYYY-MM-DD`。登记和索引刷新由主线程完成。
 
 ### 第十步：清理团队

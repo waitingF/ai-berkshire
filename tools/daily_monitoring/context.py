@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Iterable
 from urllib.parse import quote
 
+from .buy_review import valid_evidence_path
 from .models import MonitorItem
 
 
@@ -180,6 +181,20 @@ def primary_research_report(
     relative = os.path.relpath(best_path, start=Path(report_dir).resolve())
     link = quote(Path(relative).as_posix(), safe="/-._~")
     return link, (best_recency if best_recency != date.min else None)
+
+
+def review_evidence_report(
+    root: Path, report_dir: Path, relative: str
+) -> tuple[str, date | None] | None:
+    """Resolve a public local evidence report without changing the valuation link."""
+    if not valid_evidence_path(relative):
+        return None
+    candidate, error = _safe_local_path(root, relative)
+    if error or not candidate or not valid_evidence_path(candidate.relative_to(root.resolve()).as_posix()):
+        return None
+    if not candidate.is_file() or not candidate.stat().st_size:
+        return None
+    return primary_research_report(root, report_dir, {"links": [relative]})
 
 
 def primary_research_link(

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .buy_review import validate_buy_review
 from .quotes import YAHOO_MARKETS, yahoo_symbol
 
 SUPPORTED_DISCLOSURE_SOURCES = frozenset({"cninfo", "hkex", "sec"})
@@ -45,6 +46,11 @@ def validate_price_zones(target: dict[str, Any]) -> list[str]:
         direction = str(zone.get("dir", "range"))
         low = zone.get("low")
         high = zone.get("high")
+
+        try:
+            validate_buy_review(zone)
+        except (ValueError, TypeError) as exc:
+            errors.append(f"{target_id}：zone「{label}」buy_review 配置错误：{exc}")
 
         if market not in codes:
             errors.append(

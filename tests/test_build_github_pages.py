@@ -124,6 +124,28 @@ class BuildGitHubPagesTest(unittest.TestCase):
         self.assertEqual(rows[3][-2][-1].text, "—")
         self.assertIn('data-monitor-table=""', builder.render_markdown(source, monitor_tables=True))
 
+    def test_dashboard_shows_review_evidence_and_distinguishes_broken_floor(self):
+        builder = load_builder_module()
+        source = (
+            "# 每日监控\n\n"
+            "| 优先级 | 标的 | 最新研究报告日期 | 市场 | 监控区间 | 条件 | 现价 | 距边界 | 状态 | 币种 | 价格位置 | 经营等条件 | 买入条件 | 核验明细 |\n"
+            + "|" + "---|" * 14 + "\n"
+            "| P0 | 甲 | 2026-12-01 | A | 研究带 | [8, 10] | 9 | 10% | TRIGGERED | CNY | 区间内 | 已满足 · 通过 1/1 | 已满足 | **已满足** 回款达标 [经营核验报告](../earnings.md) |\n"
+            "| P0 | 乙 | 2026-12-01 | A | 研究带 | [8, 10] | 7 | 30% | TRIGGERED | CNY | 跌破下沿 | 待核实 | 跌破下沿 | **研究备注** 需重估 |\n"
+        )
+        rendered = builder.render_markdown(source, monitor_tables=True, monitor_dashboard=True)
+        dashboard = ElementTree.fromstring(rendered)
+        self.assertIsNotNone(dashboard.find(".//table[@data-monitor-reviews]"))
+        first, second = dashboard.findall(".//tbody/tr")
+        self.assertEqual(first.get("data-price-match"), "true")
+        self.assertEqual(first.get("data-buy-result"), "已满足")
+        self.assertIn("通过 1/1", "".join(first.find(".//summary").itertext()))
+        self.assertIn("回款达标", "".join(first.find(".//details").itertext()))
+        self.assertEqual(first.find(".//details//a").get("href"), "../earnings.html")
+        self.assertEqual(second.get("data-price-match"), "false")
+        self.assertEqual(second.find(".//*[@class='monitor-state-label']").text, "跌破下沿")
+        self.assertIn("需重估", "".join(second.find(".//details").itertext()))
+
     def test_latest_dashboard_renders_a_snapshot_without_records(self):
         builder = load_builder_module()
         source = "# 每日监控\n\n## 价格监控\n\n无已登记标的的价格监控记录。\n"

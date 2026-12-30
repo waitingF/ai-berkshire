@@ -1,6 +1,6 @@
 ---
 name: trigger-monitor
-description: Use when a research report contains an explicit price band, review date, earnings checkpoint, or other trigger that must be registered and validated for daily monitoring.
+description: Use after company research, investment decisions, earnings or thesis reviews to sync operating evidence to daily monitoring, including unchanged price bands, and register price or event triggers.
 ---
 
 ## DeepSeek Harness adapter note
@@ -16,16 +16,16 @@ This skill is generated from `skills/trigger-monitor.md` so Claude Code, Codex, 
 
 # 标的触发监控：价位登记 + 事件跟踪
 
-对所有研究流程的产出执行**触发点登记**：凡报告含明确买卖/观望建议价位带、或复检/财报节点，必须登记到 `data/triggers.json`，并说明每日扫描与本地预检方式。
+研究开始时按代码和市场查 `data/triggers.json`，把现有价带、经营门槛、红线和证据缺口列入本次核对范围。公开报告定稿并通过适用的审计后，直接完成登记和验证，价格不变也要核对经营条件。
 
 **核心原则：未登记价格不在监控内；事件登记仅供人工复核，当前每日监控不自动扫描或提醒事件。**
 
 ## 价带与监控主索引同源
 
 - 切换监控主报告时，同时核对并更新该标的的 `zones`、`action`、`note` 和上行警戒线，使日报链接与实际监控条件一致。`source` 写明价格依据报告、日期及替代关系。
-- 主索引采用最新包含明确价带的公司研究或财报精读。无交易价带的访谈、Checklist、单独压力情景作为辅助材料，在 `source` 注明路径，不以较新日期覆盖价格依据报告。
+- 主索引采用最新包含明确价带的公司研究或财报精读。无新价带的财报、Checklist、复检等只更新经营证据时，把路径放在 `buy_review.evidence_report`，保留定价用的 `links`、`source`、价格与动作。
 - 最新财报若明确延续原方案或要求进入其引用的原研究带，可以继承该区间；`links` 保留被引用报告，`source` 和 `note` 交代数值出处及最新经营前提。
-- 最新有效判断没有明确价格区间且未继承旧价带时，保留报告和人工复核记录，令 `zones` 为空。PE/PS 条件只记入说明，不猜测静态价格。
+- 定稿明确撤销原定价方案且没有替代或继承区间时，保留报告和人工复核记录，令 `zones` 为空。PE/PS 条件只记入说明，不猜测静态价格。
 - 上行警戒采用报告明确给出的价格复核阈值；旧线没有新报告依据时停用，不能把模型乐观目标价临时改成卖出线。
 
 ## 何时登记（强制时机）
@@ -33,11 +33,12 @@ This skill is generated from `skills/trigger-monitor.md` so Claude Code, Codex, 
 | 时机 | 动作 |
 |------|------|
 | 研究报告产出时 | 含**明确买卖/观望价位带**或**复检节点** → 立即登记 |
-| 复检/财报完成后 | 对应事件加 `"done": true`（保留留档，不再提醒） |
+| 公司研究、投资决策、财报或投资逻辑复检定稿 | 对所有下行价带逐项同步 `zones[].buy_review`，含原先只有备注的价带。仅对实际完成的对应事件标 `"done": true` |
+| 多公司或专题定稿 | 对给出具体行动价位或核实了公司级必要条件的标的逐家执行。跳过仅列名、排名、行业判断的公司 |
 | 人工复核 | 根据研究报告核对 `data/triggers.json` 并补漏登记 |
 | 价位带修正 | 直接改 JSON 后跑 `--check` |
 
-**不登记的场景**：只有分析、无明确价位/节点建议的报告；估值类触发（PE/PS 线依赖财务数据，仅在 note 注明，不设 zone）。
+无下行价带且本次没有明确价位时，保留已有记录，只登记明确节点。仅有 PE/PS 倍数不推算股价。草稿、未通过审计、历史对比、纯筛选、传闻、私有组合或用户指定仅本地的材料不能更新公开经营核验。
 
 ## 如何登记（改 data/triggers.json）
 
@@ -74,6 +75,47 @@ This skill is generated from `skills/trigger-monitor.md` so Claude Code, Codex, 
 ]
 ```
 
+### 价带的经营等条件（buy_review）
+
+从定稿的买入前提、硬性否决项及原价带的 `note` 提取必要条件，逐一核对原清单，不因新报告漏提而删项。仅有研究观察区间时用 `review`。没有可验证的必要条件时登记「首笔前提待明确」为 `pending`，写明缺口。各市场独立核对。下例为写入后的价带。
+
+```json
+{
+  "label": "条件评估带", "market": "US", "dir": "range", "low": 10, "high": 16,
+  "action": "核验后评估首笔", "note": "12 美元以上仅复核，跌破 10 美元先重估。",
+  "buy_review": {
+    "scope": "entry", "entry_high": 12,
+    "evidence_report": "reports/示例/示例-earnings-2026Q3.md",
+    "as_of": "2026-11-27", "valid_until": "2027-02-25",
+    "checks": [
+      {"label": "毛利率", "op": ">=", "threshold": 36, "unit": "%", "actual": 37.31, "evidence": "2026Q3"},
+      {"label": "游戏收入同比恢复", "status": "fail", "evidence": "2026Q3 同比下降 6.51%"},
+      {"label": "现金流与付款健康", "status": "pending", "evidence": "缺完整现金流和付款明细"}
+    ]
+  }
+}
+```
+
+- `scope` 用 `entry` 表示首笔条件，`review` 表示仅触发研究复核，`add` 表示所列条件只适用于加仓。后两类不会进入「全部满足」。若首笔上限更低，用 `entry_high` 收窄，保留原价格提醒。不要把加仓门槛、风险承受能力或仓位建议当成已经通过的首笔条件。
+- `as_of` 取 `evidence_report` 的核验日期，不早于定价报告。旧清单未指定该字段时仍按最新定价报告核对。`valid_until` 为最后有效日（含），按最早需复查的条件确定。沿用仍有效的旧证据须标明原出处和期间，不得借本次更新延长其有效期。无法重新证实、口径变动或已经过期的项目改为待核实，不沿用通过结论。
+- `checks` 必须非空，逐项填 `label` 和 `evidence`。同口径数值填 `op`（`>`、`>=`、`<`、`<=`）、`threshold`、`unit`、`actual`，百分数用 36 表示 36%。缺实绩填 `null`，勿用预测、累计数或相近指标替代。定性或多期条件填 `status`（`pass`、`fail`、`pending`），在依据中写明期间、观测结果或缺口。连续期数不足时不能判为通过。
+- 表中显示已通过项数和总项数。只要有明确失败项即未满足。其余存在未知项时为待核实。未登记清单的旧区间展示原研究备注，不能将自由文本作为通过依据。保持价格通知和机器状态独立。
+
+### 定稿后执行研究同步（必须）
+
+1. 先按上述规则处理明确变动的价位、链接和事件。核对公开定稿路径位于 `reports/`，正文能识别公司名、标的 ID 或行情代码，并标明实际的 `研究日期：YYYY-MM-DD` 或 `最新追踪更新：YYYY-MM-DD`。期间名、下次复检日和运行日不能替代核验日期。
+2. 对有下行价带的公司，由本次研究的执行者按定稿整理临时 JSON 并完成同步，无需用户另行调用登记 Skill。键覆盖该标的全部下行市场，值为上例 `buy_review` 去掉自动写入的 `as_of` 和 `evidence_report`，例如 `{"US":{"scope":"review","valid_until":"2027-02-25","checks":[{"label":"现金流转正","status":"pending","evidence":"缺本季现金流量表"}]}}`。不要把临时文件写进报告或仓库。
+3. 在仓库根目录设置 `target_id` 为现有 ID、`report` 为定稿相对路径、`reviews` 为该临时文件路径。主线程逐家公司执行，先写入后只读回查。若已同步到同一定稿且逐项一致，可只回查。
+
+```bash
+python3 tools/sync_buy_reviews.py --target "$target_id" --report "$report" --apply "$reviews"
+python3 tools/sync_buy_reviews.py --target "$target_id" --report "$report"
+```
+
+工具只写该标的各下行价带的核验对象及文件级 `updated`，不提取报告文本中的判断。仅当定稿明确改变门槛、适用范围或首笔上限，核对依据后才在写入命令加 `--replace-rules`。不因校验失败而放宽门槛。失败时修正再复查，未解决须报告原因。
+
+4. 完成下方「改完必做」。在最终回复的「每日监控同步」中逐市场列出价带变化、核验日期、通过数/总数、未满足和待核实项及校验结果。无适用价带或未通过准出时交代跳过原因。区分本地登记和页面发布，行情不可用时只报告经营核验。
+
 ### ② 加/改事件（events）
 
 ```json
@@ -96,19 +138,21 @@ This skill is generated from `skills/trigger-monitor.md` so Claude Code, Codex, 
 ### 改完必做
 
 1. 更新文件顶部 `"updated": "YYYY-MM-DD"`
-2. `python3 tools/daily_monitor.py --check` 确认配置与机器状态合法
+2. 执行 `python3 tools/trigger_scanner.py --check` 和 `python3 tools/daily_monitor.py --check`，确认配置与机器状态合法
 3. 用临时状态与报告目录定点验证，避免污染正式运行状态：
 
 ```bash
 runtime_dir=$(mktemp -d)
-python3 tools/daily_monitor.py --watch 标的名 \
+python3 tools/daily_monitor.py --watch "$target_id" \
   --state-file "$runtime_dir/state.json" \
   --report-dir "$runtime_dir/reports"
 ```
 
+对照定稿核对临时 Markdown 和 JSON 的定价链接、经营核验链接、各市场的价格边界及 `metadata.buy_review` 逐项状态和最终结果。不能把价格触发或经营条件单独通过说成全部满足。
+
 ## 每日扫描与提醒
 
-- **扫描**：`python3 tools/daily_monitor.py`（主动刷新 `reports/daily-monitor/` 中的日期报告与 latest Markdown/JSON，只运行价格监控）
+- **扫描**：`python3 tools/daily_monitor.py`（主动刷新 `reports/daily-monitor/` 中的日期报告与 latest Markdown/JSON，运行价格监控并按已登记研究核对买入条件）
 - **GitHub Actions**：`.github/workflows/daily-monitor.yml` 按 workflow 中的工作日配置运行；只通知价格状态与行情源健康度变化，未配置 `SERVERCHAN_SENDKEY` 则跳过通知
 
 ## 提交前本地预检

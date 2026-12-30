@@ -439,6 +439,10 @@ python3 tools/report_audit.py verdict \
 
 **【准出】** 全部通过 → 可发布；**【打回】** 有不通过 → 修正后重审。
 
+## 每日监控同步（定稿后必须执行）
+
+仅由 Team Lead 在审计通过后使用标明研究日期的 `{公司名}-earnings-{期间}.md` 定稿，逐项核对实绩与红线。分稿、编辑稿和评审意见不得写入。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 ## 与现有 Skill 的关系
 
 | Skill | 定位 | 何时用 |

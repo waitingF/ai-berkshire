@@ -201,3 +201,7 @@ python3 tools/report_audit.py verdict --results '<verified JSON>' --report {comp
 ```
 
 Fix failed items and repeat the audit. Clearly retain unresolved gaps and lower confidence rather than filling them with assumptions.
+
+## Daily monitoring after release
+
+For each audited public report, follow `skills/trigger-monitor.md` to review `zones[].buy_review` in `data/triggers.json` for every downside market, even when prices are unchanged. Check dividend coverage, cash flow and any blocking conditions against actuals. Run `tools/sync_buy_reviews.py` to apply and verify applicable checks, validate both monitors and inspect an isolated run. Report results or the reason for skipping under “每日监控同步”.

@@ -283,6 +283,10 @@ python3 tools/report_audit.py verdict \
 
 **【准出】** 全部通过 → 报告可发布；**【打回】** 有不通过 → 修正后重审。
 
+## 每日监控同步（定稿后必须执行）
+
+专题通过核验后，逐家处理给出行动价位或有已核实经营门槛的公司。仅列产业链位置或行业景气度时跳过。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 ## 定稿后更新专题索引
 
 校验通过后，若成品应进入本仓库研究库，在仓库根目录执行 `python3 tools/reports_index.py --index-topic-report "<成品报告路径>"`，确认报告出现在 `reports/index.json` 的「专题」分组。工具将暂存指定成品，登记新专题并刷新索引。用户指定仅本地存放的报告继续按其指定位置交付。

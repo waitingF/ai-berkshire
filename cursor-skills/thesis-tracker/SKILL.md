@@ -216,6 +216,10 @@ This skill is generated from `skills/thesis-tracker.md` so Claude Code, Codex, a
 
 ---
 
+## 每日监控同步（定稿后必须执行）
+
+在 A5 或 B7 保存后核对假设、红线及原买入前提。追踪时在论文中记录 `最新追踪更新：YYYY-MM-DD` 和逐项证据，不能仅用论文健康度判定通过。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 ## 关键原则
 
 - **买入前就写好卖出条件** — 冷静时做的决策比恐慌时做的好

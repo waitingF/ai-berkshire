@@ -32,7 +32,7 @@ DEFAULT_REPORT_DIR = ROOT / "reports" / "daily-monitor"
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="每日价格监控：读取已登记价格区间与腾讯 / Yahoo Finance 行情快照。"
+        description="每日监控：根据已登记价格区间、经营证据及腾讯 / Yahoo Finance 行情核验买入条件。"
     )
     parser.add_argument("--check", action="store_true", help="只读校验配置和状态")
     parser.add_argument(
@@ -77,8 +77,12 @@ def _offline_services(fixtures: Path) -> MonitorServices:
 def _check_configuration(state_file: Path) -> int:
     targets = load_targets(DEFAULT_TRIGGERS)
     state = load_state(state_file)
+    zones = [zone for target in targets for zone in target.get("zones") or []
+             if zone.get("dir", "range") != "above"]
+    reviewed = sum("buy_review" in zone for zone in zones)
     print(
         f"配置校验通过：{len(targets)} 个标的；"
+        f"已登记逐项核验 {reviewed}/{len(zones)} 个下行区间；"
         f"monitoring-state schema={state['schema']}。"
     )
     return 0

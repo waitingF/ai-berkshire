@@ -35,7 +35,7 @@ reports/
 ├── AI产业研究/AI-轮动判断-20260509.md — AI 主题综合判断可归入 AI产业研究/
 ├── 重点标的看板.md            — 历史重点标的总览（只读归档）
 ├── 标的跟踪表.md          — 历史买卖建议与复盘（只读归档）
-├── daily-monitor/             — 当前每日价格监控（公告与事件监控已移除）
+├── daily-monitor/             — 当前每日价格与买入条件监控（公告与事件监控已移除）
 ├── trigger-scan/              — 历史触发扫描归档（不再更新、不再作为 Pages 活动入口）
 ├── portfolio-latest.md       — 组合报告放根目录
 └── 多公司对比-checklist-20260408.md — 多公司报告放根目录
@@ -43,15 +43,16 @@ reports/
 
 研究和复核标的时，将 `reports/重点标的看板.md` 和 `reports/标的跟踪表.md` 视为只读归档。新增价位和复检节点按每日监控规则登记。
 
-## 每日监控（价格）
+## 每日监控（价格与买入条件）
 
 - **数据源**：`data/triggers.json`（结构化触发区间 + 事件），设计见 `docs/2026-08-21-标的触发监控-design.md`
 - **扫描**：`python3 tools/daily_monitor.py`；`--watch` 定点扫描，`--check` 只读校验
-- **范围**：仅价格区间与腾讯行情；公告采集、AI 判断、研报缺口检查和事件监控已从运行流程移除
+- **范围**：基于腾讯及 Yahoo Finance 行情核对价带，按各下行区间的 `buy_review` 和研究证据核验首笔条件，登记方法见 `skills/trigger-monitor.md`。保留原价格提醒。无自动公告采集、AI 判断、研报缺口检查和事件监控
 - **自动任务**：沿用 GitHub Actions 与本机 launchd 配置；运行时间以各自配置为准
 - **主动刷新**：直接运行 `python3 tools/daily_monitor.py`，不依赖 DeepSeek 或 SEC 凭证；Server酱通知仍使用 `SERVERCHAN_SENDKEY`
 - **报告**：`reports/daily-monitor/daily-monitor-{YYYYMMDD}.md` + latest Markdown/JSON
 - **状态**：`data/monitoring-state.json` 为机器状态，与人工配置 `data/triggers.json` 分离；只更新价格与行情健康度，已有公告、事件和研究状态保留
+- **研究同步**：公司研究、决策、财报和投资逻辑复检定稿时，价带不变也按 `skills/trigger-monitor.md` 用 `tools/sync_buy_reviews.py` 逐市场写入并回查 `zones[].buy_review`。单独更新经营证据时保留定价链接，回复中交代未满足和待核实项。
 - **登记规则**：研究报告产出**明确买卖/观望建议价位带或复检节点**时，必须登记到 `data/triggers.json`（新报告用 `/trigger-monitor` skill 协助登记：新增 zone/event 或新建 target），并更新 `updated` 字段；复检完成的事件标 `"done": true`。**未登记价格不在监控内；已登记事件仅供人工复核，当前每日监控不提醒事件**。改完先跑 `bash scripts/prepush-check.sh` 本地验证（零通知），确认后再提交。
 
 ## 报告命名规范

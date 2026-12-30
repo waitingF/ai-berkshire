@@ -232,6 +232,10 @@ This skill is generated from `skills/news-pulse.md` so Claude Code and Codex use
 
 使用 TeamDelete 清理团队资源。
 
+## 每日监控同步（定稿后必须执行）
+
+仅当公开定稿用正式披露核实了已登记公司的买入前提或红线时同步。异动归因、传闻及未核消息不得改变核验。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 ## 关键原则
 
 1. **快胜过全**——这个 skill 的核心价值是 10-15 分钟内给出归因判断，不要陷入深度分析（那是其他 skill 的职责）

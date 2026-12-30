@@ -64,3 +64,19 @@ test("priority and each search term must match within the chosen market", () => 
   assert.deepEqual(matching("P0", ["alphabet"]), []);
   assert.deepEqual(matching("all", []), [0, 3]);
 });
+
+test("price eligibility excludes a broken floor and readiness requires all entry checks", () => {
+  const entries = [
+    { priceMatch: false, buyResult: "跌破下沿" },
+    { priceMatch: true, buyResult: "未满足" },
+    { priceMatch: true, buyResult: "待核实" },
+    { priceMatch: true, buyResult: "仅核加仓" },
+    { priceMatch: true, buyResult: "已满足" },
+  ].map((row, index) => ({ ...row, index, priority: "P0", text: "现金流" }));
+  const matches = (filter, terms = []) => entries
+    .filter((row) => matchesDashboardFilters(row, filter, terms)).map((row) => row.index);
+  assert.deepEqual(matches("P0"), [0, 1, 2, 3, 4]);
+  assert.deepEqual(matches("price"), [1, 2, 3, 4]);
+  assert.deepEqual(matches("ready", ["现金流"]), [4]);
+  assert.deepEqual(matches("ready", ["其他"]), []);
+});

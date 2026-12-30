@@ -97,4 +97,8 @@
 
 ## 独立专题交付
 
+### 每日监控同步
+
+仅对独立专题定稿中给出行动价位或核实了具体买入前提的公司逐家执行，跳过单纯行业判断。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 按独立专题交付仓库报告时，优先复用该赛道的现有专题目录，默认写入 `reports/{行业专题目录}/{行业名}-era-alpha-{YYYYMMDD}.md`。完成数据核验后，在仓库根目录执行 `python3 tools/reports_index.py --index-topic-report "<成品报告路径>"`，确认报告归入「专题」。工具将暂存指定成品，登记新专题并刷新索引。

@@ -80,13 +80,19 @@ DeepSeek Harness users.
   review/earnings checkpoint must register it in `data/triggers.json`
   (zones/events; see `skills/trigger-monitor.md`). **Unregistered price zones are not
   monitored; registered events are retained for manual review only.**
+- At research, earnings and thesis sign-off, follow `skills/trigger-monitor.md`
+  to apply and verify each target’s downside `zones[].buy_review` with
+  `tools/sync_buy_reviews.py`, even when prices stay unchanged. Preserve pricing
+  links for evidence-only updates. Report missing or unverified conditions.
 - After updating `data/triggers.json`, bump the `updated` field and run
-  `python3 tools/trigger_scanner.py --check`.
+  `python3 tools/trigger_scanner.py --check` and `python3 tools/daily_monitor.py --check`.
 - Before pushing any change touching `data/triggers.json` or
   `tools/trigger_scanner.py`, run `bash scripts/prepush-check.sh` (local
   validation, no notifications) and get explicit user confirmation to commit.
-- Daily monitor: `python3 tools/daily_monitor.py` refreshes only `价格监控`
-  from registered price zones and Tencent quotes. Announcement collection, AI
+- Daily monitor: `python3 tools/daily_monitor.py` refreshes `价格监控`
+  using Tencent and Yahoo Finance quotes. Maintain per-zone `buy_review` checks
+  and evidence with the research report (see `skills/trigger-monitor.md`).
+  Price alerts stay independent of these checks. Announcement collection, AI
   triage, research-gap checks and event monitoring are removed from this flow.
   Keep existing announcement/event state intact. Schedules are configured in
   `.github/workflows/daily-monitor.yml` and local launchd settings.
@@ -95,8 +101,8 @@ DeepSeek Harness users.
   them. Do not commit downloaded PDFs, full announcement text, extracted text,
   complete model prompts, or secrets.
 - Pages pins `reports/daily-monitor/daily-monitor-latest.md` as "每日监控".
-  The active page displays prices only; historical combined daily reports and
-  trigger-scan files remain browsable as archives.
+  The active page displays prices and registered buying conditions. Historical
+  combined daily reports and trigger-scan files remain browsable as archives.
 - Treat `reports/重点标的看板.md` and `reports/标的跟踪表.md` as read-only
   archives during company research and review. Pages keeps their direct URLs
   for historical references and omits them from the homepage and shared navigation.

@@ -313,6 +313,10 @@ python3 tools/report_audit.py verdict \
 
 ## 后续动作
 
+### 每日监控同步
+
+对终选中有明确价带或已核实公司级买入前提的标的逐家处理，纯筛选和排名跳过。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 校验通过后，若成品应进入本仓库研究库，在仓库根目录执行 `python3 tools/reports_index.py --index-topic-report "<成品报告路径>"`，确认报告归入「专题」。独立目录会自动登记，根目录报告进入「综合与横评」。仅传入成品报告路径。
 
 漏斗终选 3 家后，对每家可单独执行：

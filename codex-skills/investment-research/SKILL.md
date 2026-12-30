@@ -369,6 +369,10 @@ python3 tools/terminal_value.py audit \
 
 报告若含明确买入/观望/回避价位带或复检、财报节点，按 `skills/trigger-monitor.md` 登记到 `data/triggers.json`。先用交易所及代码、中英文名称、既有报告链接查找同一公司；已有 target 时更新其 `links`、`zones`、`events` 与 `source`，保留既有 `id` 和有效历史记录，不得按中英文名重复建标的。完成后更新 `updated` 并运行 `python3 tools/trigger_scanner.py --check`。
 
+### 同步经营条件（必须执行）
+
+研究开始时读取已有门槛。准出后将首笔前提、否决项和实绩逐项对照，证据不足标待核实。按 `skills/trigger-monitor.md` 逐市场核对 `data/triggers.json` 的 `zones[].buy_review`，即使价带不变也要执行 `tools/sync_buy_reviews.py` 写入并回查适用清单，运行两个配置校验命令和隔离的 `--watch` 验证。在最终回复列出「每日监控同步」结果或跳过原因。
+
 ## 定稿后更新公司索引
 
 可公开的公司研究成品完成准出与适用的触发点登记后，在仓库根目录执行 `python3 tools/reports_index.py --index-company-report "<成品报告路径>"`，确认报告归入对应公司。工具将暂存指定成品，登记新公司并刷新索引。

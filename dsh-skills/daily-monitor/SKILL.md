@@ -1,6 +1,6 @@
 ---
 name: daily-monitor
-description: Use when the user asks to refresh, validate, interpret, troubleshoot, or configure the repository's daily price monitoring workflow.
+description: Use when the user asks to refresh, validate, interpret, troubleshoot, or configure the repository's daily price and buy-condition monitoring workflow.
 ---
 
 ## DeepSeek Harness adapter note
@@ -16,7 +16,7 @@ This skill is generated from `skills/daily-monitor.md` so Claude Code, Codex, Cu
 
 # 每日监控：价格监控
 
-对 `$ARGUMENTS` 执行价格监控。输入为 `data/triggers.json` 中的价格区间和腾讯 / Yahoo Finance 行情快照；结果用于研究复核，不构成买卖或仓位结论。
+对 `$ARGUMENTS` 执行价格监控。输入为 `data/triggers.json` 中的价格区间、经营等条件及研究证据和腾讯 / Yahoo Finance 行情快照；结果用于研究复核，不构成买卖或仓位结论。
 
 ## 执行契约
 
@@ -25,6 +25,14 @@ This skill is generated from `skills/daily-monitor.md` so Claude Code, Codex, Cu
 3. 主动刷新：`python3 tools/daily_monitor.py`；该命令直接更新日期报告、latest Markdown/JSON 和价格机器状态，无需 AI 或公告源凭证。
 4. 读取 `reports/daily-monitor/daily-monitor-latest.md` 与同名 JSON；页面展示所有已登记标的的 `价格监控`，包含价格区间、现价、距边界、状态、币种、行情时间、行情源和已登记本地研究链接。同一标的多个价格区间分别展示；未登记有效价格区间的标的展示行情、标注未评级。
 5. 解释 P0/P1/P2 和行情源健康度。达到区间只触发研究复核，不能自动改变 thesis、人工登记或组合。
+
+## 买入条件核验
+
+- 先筛「价格符合」，查看现价在闭区间内或不高于单边上限的标的。P0 也包含跌破下沿的标的，这些记录要先复核，不进入「价格符合」。
+- 展开「经营等条件」查看已通过项数、逐项结果、实绩、依据及有效期。经营等数据来自 [触发点登记](trigger-monitor.md) 的 `zones[].buy_review`，每日只重算已登记数据，不自动拉取财报。没有清单的旧价带保留原备注并显示待核实。
+- 「全部满足」要求在首笔范围内（包括较窄的 `entry_high`）、核验日期与依据报告一致且不早于定价报告、核验未过期且所有必要条件通过。仅作研究复核或仅适用于加仓的条件不会进入该筛选。行情异常、经营条件待核实或过期时不能作通过判断。
+- 经营核验可单独引用财报或复检定稿 `evidence_report`，不改变价格依据。没有单列报告时，沿用定价报告日期。发现缺口请在研究定稿时按 `skills/trigger-monitor.md` 同步，日报不回写清单。
+- JSON 逐条查看 `metadata.buy_review` 下的 `price_status`、`checks`、`conditions_status` 和 `result`，只有 `result=pass` 表示首笔条件全部满足。条件变化不会产生新的价格通知。
 
 ## 范围与状态
 

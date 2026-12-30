@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
+import html
 import json
 import math
 import os
+import re
 from dataclasses import asdict, replace
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Iterable
 from zoneinfo import ZoneInfo
 
+from .buy_review import CHECK_LABELS, PRICE_LABELS, RESULT_LABELS, SCOPE_LABELS
 from .models import MonitorItem, ReportPaths, RunResult
 from .transitions import PRIORITY_RANK
 
@@ -136,6 +139,56 @@ def _target_name(item: MonitorItem) -> str:
     return f"[{label}]({link})"
 
 
+def _plain(value: str) -> str:
+    # Keep research text literal inside Markdown tables, including comparisons.
+    text = html.escape(" ".join(value.split()), quote=False)
+    return re.sub(r"([\\`*_\[\]~])", r"\\\1", text)
+
+
+def _review_cells(item: MonitorItem) -> tuple[str, str, str, str]:
+    meta = item.metadata
+    review = meta.get("buy_review")
+    if not review or item.status in {"NO_ZONE", "NO_QUOTE"}:
+        return ("-", "-", "-", "-")
+    checks = review["checks"]
+    passed = sum(row["status"] == "pass" for row in checks)
+    summary = CHECK_LABELS[review["conditions_status"]]
+    details = []
+    if checks:
+        summary += f" · 通过 {passed}/{len(checks)}"
+        scope = SCOPE_LABELS[review["scope"]]
+        if "entry_high" in review:
+            scope += f"（≤ {review['entry_high']:.2f}）"
+        if reason := review.get("reason"):
+            details.append(f"**待更新** {reason}，原结论暂停使用。")
+        basis = f"{review['as_of']} 研究"
+        if link := review.get("evidence_link"):
+            basis = f"[{review['as_of']} 经营核验报告]({link})"
+        details.append(f"**{scope}** 依据 {basis}，核验有效至 {review['valid_until']}")
+        for check in checks:
+            label = _plain(check["label"])
+            if "op" in check:
+                unit = _plain(check["unit"])
+                op = {">=": "≥", "<=": "≤"}.get(check["op"], check["op"])
+                label += f" {op} {check['threshold']}{unit}"
+                if check.get("actual") is not None:
+                    label += f"（实绩 {check['actual']}{unit}）"
+            evidence = _plain(check["evidence"])
+            details.append(f"**{CHECK_LABELS[check['status']]}** {label} · {evidence}")
+    else:
+        details.append("**待核实** 尚未逐项登记核验结果。")
+    if note := meta.get("note"):
+        details.append(f"**研究备注** {_plain(note)}")
+    if action := meta.get("action"):
+        details.append(f"**原报告动作** {_plain(action)}")
+    if time := meta.get("quote_time"):
+        details.append(f"**行情** {_plain(str(time))} 北京时间")
+    return (
+        PRICE_LABELS[review["price_status"]], summary,
+        RESULT_LABELS[review["result"]], "\n".join(details),
+    )
+
+
 def _render_price_table(items: Iterable[MonitorItem]) -> list[str]:
     visible = [
         item
@@ -145,6 +198,8 @@ def _render_price_table(items: Iterable[MonitorItem]) -> list[str]:
     lines = [
         "> 价格优先级：P0=达到研究复核条件；P1=距对应边界≤5%或行情待核验；P2=尚未接近或条件已解除；-=未登记价格区间或暂无可用行情，不评级。展示全部已登记标的；无行情代码时保留研究入口并注明原因，上涨警戒线不参与。",
         "> 排序：P0 → P1 → P2 → 未评级；P0 按距边界百分比从大到小，P1/P2 从小到大，让接近价格区间的标的优先显示。距离=|现价−触发边界|÷触发边界，区间条件取上界。缺失距离排同级末尾，同一标的多个价格区间分别展示。优先级只表示复核紧迫度，不代表交易信号。",
+        "> 买入条件仅在现价落入首笔评估范围且全部经营等条件在有效期内通过时显示已满足。P0 包含跌破下沿的记录。仅复核、仅加仓不作为首笔买入。",
+        "> 经营等条件显示通过数 / 总数，按已登记的研究证据核验，不实时抓取财报。有明确不达标项即未满足，其余证据不足、过期或未登记的情况为待核实。",
         "> 最新研究报告日期仅比较标的已登记的本地报告；优先取报告中的日期标注，其次取文件名，无法判定显示 -。",
         "> 价格以本地市场币种展示，GBp 为英镑便士（100 GBp = 1 GBP）。Yahoo Finance 行情可能延迟。",
         "",
@@ -154,8 +209,8 @@ def _render_price_table(items: Iterable[MonitorItem]) -> list[str]:
         return lines
     lines.extend(
         [
-            "| 优先级 | 标的 | 最新研究报告日期 | 市场 | 监控区间 | 条件 | 现价 | 距边界 | 状态 | 币种 |",
-            "|---|---|---|---|---|---:|---:|---:|---|---|",
+            "| 优先级 | 标的 | 最新研究报告日期 | 市场 | 监控区间 | 条件 | 现价 | 距边界 | 状态 | 币种 | 价格位置 | 经营等条件 | 买入条件 | 核验明细 |",
+            "|---|---|---|---|---|---:|---:|---:|---|---|---|---|---|---|",
         ]
     )
     for item in visible:
@@ -178,6 +233,7 @@ def _render_price_table(items: Iterable[MonitorItem]) -> list[str]:
             _price_gap(item),
             status,
             metadata.get("currency") or "-",
+            *_review_cells(item),
         )
         lines.append("| " + " | ".join(_markdown_cell(cell) for cell in cells) + " |")
     lines.append("")

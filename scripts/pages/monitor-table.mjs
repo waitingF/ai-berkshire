@@ -25,7 +25,10 @@ export function matchesDashboardMarket(row, market, otherMarket = "") {
 }
 
 export function matchesDashboardFilters(row, priority, terms) {
-  return (priority === "all" || row.priority === priority) && terms.every((term) => row.text.includes(term));
+  if (!terms.every((term) => row.text.includes(term))) return false;
+  if (priority === "price") return row.priceMatch;
+  if (priority === "ready") return row.priceMatch && row.buyResult === "已满足";
+  return priority === "all" || row.priority === priority;
 }
 
 function initDashboard(dashboard) {
@@ -33,9 +36,10 @@ function initDashboard(dashboard) {
   const tbody = table.tBodies[0];
   const normalize = (text) => text.normalize("NFKC").trim().toLocaleLowerCase("zh-CN");
   const rows = Array.from(tbody.rows, (row, index) => {
-    const { market, priority, researchDate, monitorAliases, monitorStatus } = row.dataset;
+    const { market, priority, researchDate, monitorAliases, monitorStatus, priceMatch, buyResult } = row.dataset;
     const text = normalize(`${row.textContent} ${monitorAliases} ${market} ${marketNames[market] || ""} ${monitorStatus}`);
-    return { row, index, market, priority, text, date: /^\d{4}-\d{2}-\d{2}$/.test(researchDate) ? researchDate : "" };
+    return { row, index, market, priority, text, priceMatch: priceMatch === "true", buyResult,
+      date: /^\d{4}-\d{2}-\d{2}$/.test(researchDate) ? researchDate : "" };
   });
   const markets = ["all", ...mainMarkets, "other"];
   const storageKey = "ai-berkshire.monitor.market";
@@ -79,11 +83,14 @@ function initDashboard(dashboard) {
     <div class="monitor-tool-row">
       <label class="monitor-dashboard-search">
         <span class="monitor-sr-only">搜索监控记录</span>
-        <input type="search" autocomplete="off" placeholder="搜索名称或股票代码" aria-describedby="monitor-dashboard-status">
+        <input type="search" autocomplete="off" placeholder="搜索名称、代码或条件" aria-describedby="monitor-dashboard-status">
       </label>
-      <div class="monitor-priority-filters" role="group" aria-label="筛选优先级">
-        <button type="button" data-priority-filter="all">全部状态</button>
-        <button type="button" data-priority-filter="P0">P0 <span class="monitor-filter-label">达到条件</span> <span data-count></span></button>
+      <div class="monitor-priority-filters" role="group" aria-label="筛选价格或买入条件">
+        <button type="button" data-priority-filter="all">全部</button>
+        ${table.hasAttribute("data-monitor-reviews") ? `
+          <button type="button" data-priority-filter="price">价格符合 <span data-count></span></button>
+          <button type="button" data-priority-filter="ready">全部满足 <span data-count></span></button>` : ""}
+        <button type="button" data-priority-filter="P0">P0 <span class="monitor-filter-label">价格复核</span> <span data-count></span></button>
         <button type="button" data-priority-filter="P1">P1 <span class="monitor-filter-label">需关注</span> <span data-count></span></button>
       </div>
     </div>
@@ -144,6 +151,7 @@ function initDashboard(dashboard) {
     table.hidden = visible === 0;
     empty.hidden = visible > 0;
     empty.textContent = rows.length ? "没有匹配的监控记录。请试试其他筛选条件。" : "暂无已登记的价格监控记录。";
+    if (priority === "ready" && rows.length) empty.textContent = "当前筛选范围内，没有同时满足价格和全部首笔买入条件的记录。";
     if (dateHeader) {
       const state = dateSortStates[sort.value];
       dateHeader.setAttribute("aria-sort", state.direction);
@@ -157,7 +165,7 @@ function initDashboard(dashboard) {
       const value = button.dataset.priorityFilter;
       button.setAttribute("aria-pressed", String(value === priority));
       const count = button.querySelector("[data-count]");
-      if (count) count.textContent = scoped.filter((entry) => entry.priority === value).length;
+      if (count) count.textContent = scoped.filter((entry) => matchesDashboardFilters(entry, value, terms)).length;
     }
   };
 

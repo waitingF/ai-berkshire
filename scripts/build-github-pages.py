@@ -223,11 +223,19 @@ def render_monitor_row(row: Element, columns: list[str]) -> Element:
     }
     status_label = status_labels.get(status, status)
     display_status = qualifier if qualifier == "已解除" else status_label
+    has_review = "买入条件" in values
+    position = values.get("价格位置", "-")
+    if has_review and status == "TRIGGERED" and position != "-":
+        display_status = position
     result = Element("tr", {
         "role": "row", "data-market": market, "data-priority": priority,
         "data-research-date": values["最新研究报告日期"], "data-monitor-status": values["状态"],
         "data-monitor-aliases": row.get("data-monitor-aliases", ""),
     })
+
+    if has_review:
+        result.set("data-price-match", "true" if position in {"区间内", "符合上限"} else "false")
+        result.set("data-buy-result", values["买入条件"])
 
     target = SubElement(result, "th", {"scope": "row", "role": "rowheader", "class": "monitor-target"})
     link = cells["标的"].find("a")
@@ -246,6 +254,8 @@ def render_monitor_row(row: Element, columns: list[str]) -> Element:
         cell = SubElement(result, "td", {"class": f"monitor-{css_name}", "role": "cell"})
         SubElement(cell, "span", {"class": "monitor-mobile-label", "aria-hidden": "true"}).text = label
         value = values[label]
+        if has_review and css_name == "condition":
+            cell.set("title", values["监控区间"])
         SubElement(cell, "span").text = "—" if value == "-" else value
         if css_name == "price" and value != "-" and values["币种"] not in {"", "-"}:
             SubElement(cell, "span", {"class": "monitor-currency"}).text = values["币种"]
@@ -258,10 +268,33 @@ def render_monitor_row(row: Element, columns: list[str]) -> Element:
     if qualifier and qualifier != display_status:
         state_label.set("title", qualifier)
 
-    for css_name, column, label in (
-        ("research-date", "最新研究报告日期", "研究日期"),
-        ("zone", "监控区间", "区间"),
-    ):
+    if has_review:
+        review = SubElement(result, "td", {"class": "monitor-review", "role": "cell"})
+        summary = values["经营等条件"]
+        if summary != "-":
+            details = SubElement(review, "details")
+            toggle = SubElement(details, "summary", {"data-check-status": summary.split()[0]})
+            SubElement(toggle, "span", {"class": "monitor-mobile-label"}).text = "经营等条件"
+            SubElement(toggle, "span").text = summary
+            panel = SubElement(details, "div", {"class": "monitor-review-panel"})
+            SubElement(panel, "div", {"class": "monitor-review-zone"}).text = values["监控区间"]
+            content = SubElement(panel, "div", {"class": "monitor-checks"})
+            # Preserve Markdown emphasis and line breaks from the report.
+            content.text = cells["核验明细"].text
+            content.extend(cells["核验明细"])
+            for key in content.findall("strong"):
+                if key.text in {"已满足", "未满足", "待核实"}:
+                    key.set("data-check-status", key.text)
+        else:
+            review.text = "—"
+        buy = SubElement(result, "td", {"class": "monitor-buy", "role": "cell"})
+        SubElement(buy, "span", {"class": "monitor-mobile-label"}).text = "买入条件"
+        SubElement(buy, "span", {"class": "monitor-buy-label"}).text = "—" if values["买入条件"] == "-" else values["买入条件"]
+
+    trailing = [("research-date", "最新研究报告日期", "研究日期")]
+    if not has_review:
+        trailing.append(("zone", "监控区间", "区间"))
+    for css_name, column, label in trailing:
         cell = SubElement(result, "td", {"class": f"monitor-{css_name}", "role": "cell"})
         SubElement(cell, "span", {"class": "monitor-mobile-label", "aria-hidden": "true"}).text = label
         value = values[column]
@@ -313,11 +346,23 @@ def render_monitor_dashboard(root: Element, source: Element, columns: list[str])
     SubElement(context, "a", {"href": "index.html"}).text = "历史记录"
 
     table_attrib = {"data-monitor-dashboard-table": "", "role": "table", "aria-label": "价格监控记录"}
+    has_review = "买入条件" in columns
+    if has_review:
+        table_attrib["aria-label"] = "价格及买入条件监控记录"
+        table_attrib["data-monitor-reviews"] = ""
+        SubElement(dashboard, "p", {"class": "monitor-guide"}).text = (
+            "点击「经营等条件」查看逐项依据。「全部满足」只含首笔价格和经营等条件均通过的标的。"
+            "经营数据按研究报告更新。"
+        )
     if previous_section is not None and previous_section.get("id"):
         table_attrib["id"] = previous_section.get("id")
     table = SubElement(dashboard, "table", table_attrib)
     header = SubElement(SubElement(table, "thead", {"role": "rowgroup"}), "tr", {"role": "row"})
-    for label in ("标的 / 代码", "现价", "触发条件", "距边界", "复核状态", "最新研究日期", "区间"):
+    headers = (
+        ("标的 / 代码", "现价", "价格条件", "距边界", "价格状态", "经营等条件", "买入条件", "最新研究日期")
+        if has_review else ("标的 / 代码", "现价", "触发条件", "距边界", "复核状态", "最新研究日期", "区间")
+    )
+    for label in headers:
         cell = SubElement(header, "th", {"scope": "col", "role": "columnheader"})
         cell.text = label
         if label == "最新研究日期":
