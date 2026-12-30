@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2428 份报告** · **254 家公司** · **44 个专题** · 最近更新 2026-12-28
+**2431 份报告** · **254 家公司** · **44 个专题** · 最近更新 2026-12-30
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,10 +14,12 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-30 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
+| 2026-12-30 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261230.md) | daily-monitor | 研究 |
+| 2026-12-30 | [比亚迪 A 股与 H 股投资研究](BYD/比亚迪-research-20261230.md) | BYD | 研究 |
+| 2026-12-29 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261229.md) | daily-monitor | 研究 |
 | 2026-12-28 | [思格新能（06656.HK）投资决策](思格新能/思格新能-decision-20261228.md) | 思格新能 | 研究 |
 | 2026-12-28 | [三环集团（300408.SZ／06951.HK）投资决策](三环集团/三环集团-decision-20261228.md) | 三环集团 | 研究 |
-| 2026-12-28 | [每日监控 · 价格监控](daily-monitor/daily-monitor-latest.md) | daily-monitor | 研究 |
-| 2026-12-28 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261228.md) | daily-monitor | 研究 |
 | 2026-12-28 | [Rocket Lab（NASDAQ: RKLB）研究报告](RKLB/RKLB-research-20261228.md) | RKLB | 研究 |
 | 2026-12-28 | [MarketAxess（原 NASDAQ: MKTX）投资研究与收购复盘](MarketAxess/MarketAxess-research-20261228.md) | MarketAxess | 研究 |
 | 2026-12-28 | [AppLovin（NASDAQ: APP）投资研究](AppLovin/AppLovin-research-20261228.md) | AppLovin | 研究 |
@@ -37,7 +39,6 @@
 | 2026-12-26 | [腾讯控股研究报告（2026-12-26）](腾讯/腾讯控股-research-20261226.md) | 腾讯 | 研究 |
 | 2026-12-26 | [沃尔玛（NASDAQ: WMT）投资研究](沃尔玛/沃尔玛-research-20261226.md) | 沃尔玛 | 研究 |
 | 2026-12-26 | [美光科技（NASDAQ: MU）投资研究｜长约延长能见度，现金回报仍有周期](存储/美光科技-research-20261226.md) | 存储 | 研究 |
-| 2026-12-26 | [每日监控 · 价格监控](daily-monitor/daily-monitor-20261226.md) | daily-monitor | 研究 |
 | 2026-12-26 | [Progressive（NYSE:PGR）投资研究](Progressive/Progressive-research-20261226.md) | Progressive | 研究 |
 | 2026-12-26 | [博通 Broadcom 投资研究（NASDAQ: AVGO）](Broadcom/Broadcom-research-20261226.md) | Broadcom | 研究 |
 | 2026-12-24 | [沪电股份（002463.SZ）投资决策报告](沪电股份/沪电股份-decision-20261224.md) | 沪电股份 | 研究 |
@@ -53,7 +54,6 @@
 | 2026-12-19 | [Loar Holdings 投资研究｜适航认证能留住订单，并购回报决定股东收益](Loar%20Holdings/Loar%20Holdings-research-20261219.md) | Loar Holdings | 研究 |
 | 2026-12-19 | [Lightbridge Corporation（Nasdaq: LTBR）研究报告](Lightbridge%20Corporation/Lightbridge%20Corporation-research-20261219.md) | Lightbridge Corporation | 研究 |
 | 2026-12-19 | [Intuitive Machines（NASDAQ: LUNR）投资研究](Intuitive%20Machines/Intuitive%20Machines-research-20261219.md) | Intuitive Machines | 研究 |
-| 2026-12-19 | [Figure Technology Solutions（Nasdaq: FIGR）研究报告](Figure%20Technology%20Solutions/Figure%20Technology%20Solutions-research-20261219.md) | Figure Technology Solutions | 研究 |
 
 ---
 
@@ -2301,6 +2301,15 @@
 </details>
 
 <details markdown="1">
+<summary><b>BYD</b> · 3 份 · 最近 2026-12-30</summary>
+
+- `2026-12-30` [比亚迪 A 股与 H 股投资研究](BYD/比亚迪-research-20261230.md) — 研究
+- `2026-12-04` [比亚迪（002594.SZ）投资决策](BYD/比亚迪-decision-20261204.md) — 研究
+- `2026-06-24` [比亚迪（BYD）投资研究报告](BYD/BYD-research-20260624.md) — 研究
+
+</details>
+
+<details markdown="1">
 <summary><b>Credo</b> · 3 份 · 最近 2026-12-07</summary>
 
 - `2026-12-07` [Credo Technology（CRDO）研究报告](Credo/Credo-research-20261207.md) — 研究
@@ -2502,14 +2511,6 @@
 
 - `2026-11-18` [Archrock（AROC）研究报告](Archrock/Archrock-research-20261118.md) — 研究
 - `2026-08-05` [Archrock（NYSE: AROC）投资研究](Archrock/Archrock-research-20260805.md) — 研究
-
-</details>
-
-<details markdown="1">
-<summary><b>BYD</b> · 2 份 · 最近 2026-12-04</summary>
-
-- `2026-12-04` [比亚迪（002594.SZ）投资决策](BYD/比亚迪-decision-20261204.md) — 研究
-- `2026-06-24` [比亚迪（BYD）投资研究报告](BYD/BYD-research-20260624.md) — 研究
 
 </details>
 
