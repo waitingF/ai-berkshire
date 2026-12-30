@@ -139,6 +139,9 @@ class SyncBuyReviewsTest(unittest.TestCase):
         revised["H"]["valid_until"] = "2027-03-01"
         self.reject("延长", updates=revised)
         revised = copy.deepcopy(self.updates)
+        revised["A"]["entry_low"] = 11
+        self.reject("replace-rules", updates=revised)
+        revised = copy.deepcopy(self.updates)
         revised["A"]["checks"][0]["threshold"] = 28
         self.reject("replace-rules", updates=revised)
         self.sync(updates=revised, replace_rules=True)

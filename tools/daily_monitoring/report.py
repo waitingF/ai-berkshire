@@ -157,7 +157,11 @@ def _review_cells(item: MonitorItem) -> tuple[str, str, str, str]:
     if checks:
         summary += f" · 通过 {passed}/{len(checks)}"
         scope = SCOPE_LABELS[review["scope"]]
-        if "entry_high" in review:
+        if "entry_low" in review and "entry_high" in review:
+            scope += f"（{review['entry_low']:.2f}–{review['entry_high']:.2f}）"
+        elif "entry_low" in review:
+            scope += f"（≥ {review['entry_low']:.2f}）"
+        elif "entry_high" in review:
             scope += f"（≤ {review['entry_high']:.2f}）"
         if reason := review.get("reason"):
             details.append(f"**待更新** {reason}，原结论暂停使用。")

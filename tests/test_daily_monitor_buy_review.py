@@ -48,6 +48,18 @@ class BuyReviewTest(unittest.TestCase):
         self.assertEqual(evaluate(narrow, price=13)["result"], "review")
         self.assertEqual(evaluate(None)["result"], "pending")
 
+    def test_review_ceiling_can_have_a_narrower_entry_band(self):
+        zone = {"dir": "below", "high": 54}
+        narrowed = {**REVIEW, "entry_low": 42, "entry_high": 46}
+        for price, result in [(41.99, "review"), (42, "pass"), (46, "pass"), (47, "review"),
+                              (54, "review"), (54.01, "above_limit")]:
+            with self.subTest(price=price):
+                actual = evaluate(narrowed, price=price, zone=zone)
+                self.assertEqual(actual["result"], result)
+                self.assertEqual(actual["entry_low"], 42)
+                self.assertEqual(actual["conditions_status"], "pass")
+        self.assertEqual(evaluate({**REVIEW, "entry_low": 12}, price=11)["result"], "review")
+
     def test_metric_comparisons_and_unknowns_never_override_failure(self):
         for op, expected in [(">=", "pass"), (">", "fail"), ("<=", "pass"), ("<", "fail")]:
             with self.subTest(op=op):
@@ -77,6 +89,8 @@ class BuyReviewTest(unittest.TestCase):
 
         self.assertEqual(errors(REVIEW), [])
         invalid = [
+            {"entry_low": 9}, {"entry_low": 17}, {"entry_low": 13, "entry_high": 12},
+            {"entry_low": True}, {"scope": "review", "entry_low": 12},
             {"checks": []}, {"scope": "buy"}, {"entry_high": 17}, {"entry_high": 9},
             {"valid_until": "2026-11-30"}, {"as_of": "2026-02-30"}, {"result": "pass"},
         ]
@@ -96,7 +110,7 @@ class BuyReviewTest(unittest.TestCase):
             triggers = root / "triggers.json"
             target = {
                 "id": "样例", "codes": {"H": "hk00001", "A": "sz000001"},
-                "zones": [{**ZONE, "buy_review": REVIEW},
+                "zones": [{**ZONE, "buy_review": {**REVIEW, "entry_low": 11, "entry_high": 13}},
                           {**ZONE, "market": "A", "note": "现金流 > 0 | 未核实 <script>"}],
                 "links": ["reports/sample-20261201.md"],
             }
@@ -113,6 +127,7 @@ class BuyReviewTest(unittest.TestCase):
                        for i in payload["items"]}
             self.assertEqual(results, {"H": "pass", "A": "pending"})
             markdown = run.report_paths.latest.read_text()
+            self.assertIn("首笔买入（11.00–13.00）", markdown)
             self.assertIn("已满足 · 通过 2/2", markdown)
             self.assertIn("毛利率 ≥ 30%（实绩 30%）", markdown)
             self.assertIn(r"现金流 &gt; 0 \| 未核实 &lt;script&gt;", markdown)

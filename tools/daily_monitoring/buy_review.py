@@ -51,7 +51,9 @@ def validate_buy_review(zone: dict[str, Any]) -> None:
     review = zone["buy_review"]
     if zone.get("dir") == "above" or not isinstance(review, dict):
         raise ValueError("只允许在下行区间登记买入核验对象")
-    extra = review.keys() - {"scope", "as_of", "valid_until", "checks", "entry_high", "evidence_report"}
+    extra = review.keys() - {
+        "scope", "as_of", "valid_until", "checks", "entry_low", "entry_high", "evidence_report",
+    }
     if extra:
         raise ValueError(f"未知核验字段 {sorted(extra)}")
     if "evidence_report" in review and not valid_evidence_path(review["evidence_report"]):
@@ -68,12 +70,16 @@ def validate_buy_review(zone: dict[str, Any]) -> None:
             raise ValueError(f"{field} 必须是 YYYY-MM-DD")
     if review["valid_until"] < review["as_of"]:
         raise ValueError("valid_until 不能早于 as_of")
-    if "entry_high" in review:
-        limit = review["entry_high"]
+    for key in ("entry_low", "entry_high"):
+        if key not in review:
+            continue
+        limit = review[key]
         if (review["scope"] != "entry" or not _number(limit) or limit <= 0
                 or not _number(zone.get("high")) or limit > zone["high"]
                 or (_number(zone.get("low")) and limit < zone["low"])):
-            raise ValueError("entry_high 必须是首笔评估区间内的正数")
+            raise ValueError(f"{key} 必须是首笔评估区间内的正数")
+    if "entry_low" in review and "entry_high" in review and review["entry_low"] > review["entry_high"]:
+        raise ValueError("entry_low 不能高于 entry_high")
     checks = review.get("checks")
     if not isinstance(checks, list) or not checks:
         raise ValueError("checks 必须是非空数组")
@@ -156,8 +162,9 @@ def evaluate_buy_review(
 
     # Copy only inputs. A stored verdict must never override the daily calculation.
     result.update({key: review[key] for key in ("scope", "as_of", "valid_until")})
-    if "entry_high" in review:
-        result["entry_high"] = review["entry_high"]
+    for key in ("entry_low", "entry_high"):
+        if key in review:
+            result[key] = review[key]
     if evidence:
         result["evidence_link"] = evidence[0]
     issue = review_date_issue(
@@ -180,7 +187,10 @@ def evaluate_buy_review(
     if in_band:
         if review["scope"] != "entry":
             result["result"] = review["scope"]
-        elif "entry_high" in review and item.metadata["price"] > review["entry_high"]:
+        elif (
+            ("entry_low" in review and item.metadata["price"] < review["entry_low"])
+            or ("entry_high" in review and item.metadata["price"] > review["entry_high"])
+        ):
             result["result"] = "review"
         else:
             result["result"] = result["conditions_status"]

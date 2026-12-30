@@ -46,10 +46,11 @@ def _check_revision(previous: dict, review: dict, replace_rules: bool) -> None:
         raise ValueError("不能仅延长有效期，请逐项复核并更新证据")
     if not replace_rules and (
         previous["scope"] != review["scope"]
+        or previous.get("entry_low") != review.get("entry_low")
         or previous.get("entry_high") != review.get("entry_high")
         or not _rules(previous).items() <= _rules(review).items()
     ):
-        raise ValueError("适用范围、首笔上限或原门槛发生变化，需核对定稿后使用 --replace-rules")
+        raise ValueError("适用范围、首笔边界或原门槛发生变化，需核对定稿后使用 --replace-rules")
 
 
 def sync_reviews(root: Path, target_id: str, report: str, today: date, *,
