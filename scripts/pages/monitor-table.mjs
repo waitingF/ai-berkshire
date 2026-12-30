@@ -27,7 +27,8 @@ export function matchesDashboardMarket(row, market, otherMarket = "") {
 export function matchesDashboardFilters(row, priority, terms) {
   if (!terms.every((term) => row.text.includes(term))) return false;
   if (priority === "price") return row.priceMatch;
-  if (priority === "ready") return row.priceMatch && row.buyResult === "已满足";
+  if (priority === "ready") return !row.verificationOpen && row.priceMatch && row.buyResult === "已满足";
+  if (priority === "verifying") return Boolean(row.verificationOpen);
   return priority === "all" || row.priority === priority;
 }
 
@@ -39,6 +40,7 @@ function initDashboard(dashboard) {
     const { market, priority, researchDate, monitorAliases, monitorStatus, priceMatch, buyResult } = row.dataset;
     const text = normalize(`${row.textContent} ${monitorAliases} ${market} ${marketNames[market] || ""} ${monitorStatus}`);
     return { row, index, market, priority, text, priceMatch: priceMatch === "true", buyResult,
+      verificationOpen: row.dataset.verificationOpen === "true",
       date: /^\d{4}-\d{2}-\d{2}$/.test(researchDate) ? researchDate : "" };
   });
   const markets = ["all", ...mainMarkets, "other"];
@@ -90,6 +92,8 @@ function initDashboard(dashboard) {
         ${table.hasAttribute("data-monitor-reviews") ? `
           <button type="button" data-priority-filter="price">价格符合 <span data-count></span></button>
           <button type="button" data-priority-filter="ready">全部满足 <span data-count></span></button>` : ""}
+        ${rows.some((entry) => entry.verificationOpen) ? `
+          <button type="button" data-priority-filter="verifying">核验未完成 <span data-count></span></button>` : ""}
         <button type="button" data-priority-filter="P0">P0 <span class="monitor-filter-label">价格复核</span> <span data-count></span></button>
         <button type="button" data-priority-filter="P1">P1 <span class="monitor-filter-label">需关注</span> <span data-count></span></button>
       </div>

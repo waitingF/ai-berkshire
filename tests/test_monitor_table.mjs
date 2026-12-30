@@ -80,3 +80,11 @@ test("price eligibility excludes a broken floor and readiness requires all entry
   assert.deepEqual(matches("ready", ["现金流"]), [4]);
   assert.deepEqual(matches("ready", ["其他"]), []);
 });
+
+test("open verification is visible at any price and cannot appear as ready", () => {
+  const row = { text: "季度业绩", priceMatch: true, buyResult: "已满足", verificationOpen: true };
+  assert.equal(matchesDashboardFilters(row, "ready", []), false);
+  assert.equal(matchesDashboardFilters(row, "price", []), true);
+  assert.equal(matchesDashboardFilters({ ...row, priceMatch: false }, "verifying", ["业绩"]), true);
+  assert.equal(matchesDashboardFilters({ ...row, verificationOpen: false }, "verifying", []), false);
+});

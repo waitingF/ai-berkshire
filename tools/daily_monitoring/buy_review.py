@@ -9,6 +9,7 @@ from decimal import Decimal
 from pathlib import PurePosixPath
 from typing import Any
 
+from .earnings import STAGES
 from .models import MonitorItem
 
 
@@ -132,11 +133,12 @@ def _price_status(item: MonitorItem) -> str:
 
 
 def review_date_issue(
-    review: dict, research_date: str | None, evidence_date: date | None, today: date
+    review: dict, research_date: str | None, evidence_date: date | None, today: date,
+    *, check_expiry: bool = True,
 ) -> str | None:
     if today.isoformat() < review["as_of"]:
         return "核验日期晚于监控日"
-    if today.isoformat() > review["valid_until"]:
+    if check_expiry and today.isoformat() > review["valid_until"]:
         return "核验已过期"
     if "evidence_report" in review:
         if not evidence_date or evidence_date.isoformat() != review["as_of"]:
@@ -151,6 +153,7 @@ def review_date_issue(
 def evaluate_buy_review(
     item: MonitorItem, review: dict | None, today: date,
     *, evidence: tuple[str, date | None] | None = None,
+    verification: dict | None = None,
 ) -> dict[str, Any]:
     """Only an explicit entry checklist with current evidence can pass."""
     price = _price_status(item)
@@ -168,16 +171,35 @@ def evaluate_buy_review(
     if evidence:
         result["evidence_link"] = evidence[0]
     issue = review_date_issue(
-        review, item.metadata.get("research_date"), evidence[1] if evidence else None, today
+        review, item.metadata.get("research_date"), evidence[1] if evidence else None, today,
+        check_expiry=not verification,
     )
+    updates = {}
+    if verification:
+        updates = verification["updates"]
+        event = verification["event"]
+        result["event"] = event
+        result["outstanding"] = verification["outstanding"]
+        if event["stage"] == "stale":
+            issue = "研究版本已变化，需重新核验"
+        elif event["stage"] != "completed":
+            issue = STAGES[event["stage"]]
     if issue:
         result["reason"] = issue
 
-    current = "reason" not in result
-    result["checks"] = [
-        {**check, "status": check_status(check) if current else "pending"}
-        for check in review["checks"]
-    ]
+    for rule in review["checks"]:
+        check = {**rule, **updates.get(rule["label"], {})}
+        if verification:
+            check.setdefault("as_of", review["as_of"])
+            check.setdefault("valid_until", review["valid_until"])
+            if today.isoformat() > check["valid_until"]:
+                check["expired"] = True
+        check["status"] = "pending" if issue or check.get("expired") else check_status(check)
+        result["checks"].append(check)
+    if verification:
+        result["research_as_of"] = review["as_of"]
+        result["as_of"] = max(c["as_of"] for c in result["checks"])
+        result["valid_until"] = min(c["valid_until"] for c in result["checks"])
     states = {check["status"] for check in result["checks"]}
     if "fail" in states:
         result["conditions_status"] = "fail"

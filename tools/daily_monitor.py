@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.daily_monitoring.config import load_targets
+from tools.daily_monitoring.earnings import load_events
 from tools.daily_monitoring.runner import (
     MonitorOptions,
     MonitorServices,
@@ -76,6 +77,7 @@ def _offline_services(fixtures: Path) -> MonitorServices:
 
 def _check_configuration(state_file: Path) -> int:
     targets = load_targets(DEFAULT_TRIGGERS)
+    events = load_events(ROOT, targets, datetime.now(ZoneInfo("Asia/Shanghai")).date())
     state = load_state(state_file)
     zones = [zone for target in targets for zone in target.get("zones") or []
              if zone.get("dir", "range") != "above"]
@@ -83,6 +85,7 @@ def _check_configuration(state_file: Path) -> int:
     print(
         f"配置校验通过：{len(targets)} 个标的；"
         f"已登记逐项核验 {reviewed}/{len(zones)} 个下行区间；"
+        f"专项核验事件 {sum(map(len, events.values()))} 条；"
         f"monitoring-state schema={state['schema']}。"
     )
     return 0

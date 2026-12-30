@@ -13,6 +13,7 @@ from typing import Any, Callable
 from .buy_review import evaluate_buy_review
 from .config import load_targets
 from .context import primary_research_report, review_evidence_report
+from .earnings import load_events, market_evidence
 from .models import MonitorItem, RunResult, SourceHealth
 from .report import write_reports
 from .state import load_state, save_state_atomic
@@ -93,11 +94,9 @@ def _service_item(
 
 
 def run_monitor(options: MonitorOptions, services: MonitorServices) -> RunResult:
-    targets = [
-        target
-        for target in load_targets(options.triggers_file)
-        if _watched(target, options.watch)
-    ]
+    registered = load_targets(options.triggers_file)
+    events = load_events(options.root, registered)
+    targets = [target for target in registered if _watched(target, options.watch)]
     zones_by_target = {
         target["id"]: [zone for zone in target.get("zones") or []
                        if zone.get("dir", "range") != "above"]
@@ -215,7 +214,10 @@ def run_monitor(options: MonitorOptions, services: MonitorServices) -> RunResult
                     options.root, options.report_dir, source
                 ) if source else None
                 enriched.metadata["buy_review"] = evaluate_buy_review(
-                    enriched, review, options.today, evidence=evidence
+                    enriched, review, options.today, evidence=evidence,
+                    verification=market_evidence(
+                        target, zone["market"], events.get(target["id"], []), options.today
+                    ) if review else None,
                 )
                 items.append(enriched)
             state["price_states"][key] = {

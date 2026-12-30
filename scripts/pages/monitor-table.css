@@ -331,6 +331,9 @@ body:has(.monitor-page) .site-header { position: relative; }
 .monitor-review [data-check-status="已满足"] { color: #206044; }
 .monitor-review [data-check-status="未满足"] { color: #97342b; }
 .monitor-review [data-check-status="待核实"] { color: #805212; }
+[data-verification-open] .monitor-review summary { color: #805212; white-space: normal; }
+.monitor-review [data-check-status="核验中"] { color: #225e86; }
+.monitor-review [data-check-status="核验失败"] { color: #97342b; }
 .monitor-buy-label { color: var(--muted); font-size: 13px; white-space: nowrap; }
 [data-buy-result="已满足"] { background: #f0f7f2; }
 [data-buy-result="已满足"] .monitor-buy-label {

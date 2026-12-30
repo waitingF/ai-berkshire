@@ -153,6 +153,24 @@ class BuildGitHubPagesTest(unittest.TestCase):
         self.assertIn('data-monitor-dashboard=""', rendered)
         self.assertIn('data-monitor-no-records=""', rendered)
 
+    def test_verification_queue_marks_all_open_stages_but_not_missing_evidence(self):
+        builder = load_builder_module()
+        stages = ["待核验", "核验中", "核验完成待同步", "核验失败", "需重新核验", "待核实 · 通过 1/2"]
+        source = (
+            "# 每日监控\n\n"
+            "| 优先级 | 标的 | 最新研究报告日期 | 市场 | 监控区间 | 条件 | 现价 | 距边界 | 状态 | 币种 | 价格位置 | 经营等条件 | 买入条件 | 核验明细 |\n"
+            + "|" + "---|" * 14 + "\n"
+            + "".join(f"| P0 | 甲 | 2026-12-01 | A | 首笔 | ≤10 | 9 | 10% | TRIGGERED | CNY | 符合上限 | {s} | 待核实 | [公告](https://example.org/filing) |\n" for s in stages)
+        )
+        html = builder.render_markdown(source, monitor_tables=True, monitor_dashboard=True)
+        rows = ElementTree.fromstring(html).findall(".//tbody/tr")
+        self.assertEqual(len(rows), len(stages))
+        for row in rows[:-1]:
+            self.assertEqual(row.get("data-verification-open"), "true")
+            self.assertEqual(row.get("data-price-match"), "true")
+            self.assertEqual(row.find(".//details//a").get("href"), "https://example.org/filing")
+        self.assertIsNone(rows[-1].get("data-verification-open"))
+
     def test_registered_monitor_names_use_chinese_for_ah_and_english_elsewhere(self):
         builder = load_builder_module()
         root = SCRIPT_PATH.parents[1]

@@ -272,8 +272,11 @@ def render_monitor_row(row: Element, columns: list[str]) -> Element:
         review = SubElement(result, "td", {"class": "monitor-review", "role": "cell"})
         summary = values["经营等条件"]
         if summary != "-":
+            label = summary.split()[0]
+            if label in {"待核验", "核验中", "核验完成待同步", "核验失败", "需重新核验"}:
+                result.set("data-verification-open", "true")
             details = SubElement(review, "details")
-            toggle = SubElement(details, "summary", {"data-check-status": summary.split()[0]})
+            toggle = SubElement(details, "summary", {"data-check-status": label})
             SubElement(toggle, "span", {"class": "monitor-mobile-label"}).text = "经营等条件"
             SubElement(toggle, "span").text = summary
             panel = SubElement(details, "div", {"class": "monitor-review-panel"})
@@ -352,7 +355,7 @@ def render_monitor_dashboard(root: Element, source: Element, columns: list[str])
         table_attrib["data-monitor-reviews"] = ""
         SubElement(dashboard, "p", {"class": "monitor-guide"}).text = (
             "点击「经营等条件」查看逐项依据。「全部满足」只含首笔价格和经营等条件均通过的标的。"
-            "经营数据按研究报告更新。"
+            "新公告核验未完成时，暂停沿用原结论。"
         )
     if previous_section is not None and previous_section.get("id"):
         table_attrib["id"] = previous_section.get("id")

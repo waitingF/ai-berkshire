@@ -11,9 +11,11 @@ from dataclasses import asdict, replace
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from .buy_review import CHECK_LABELS, PRICE_LABELS, RESULT_LABELS, SCOPE_LABELS
+from .earnings import STAGES
 from .models import MonitorItem, ReportPaths, RunResult
 from .transitions import PRIORITY_RANK
 
@@ -155,7 +157,20 @@ def _review_cells(item: MonitorItem) -> tuple[str, str, str, str]:
     summary = CHECK_LABELS[review["conditions_status"]]
     details = []
     if checks:
-        summary += f" · 通过 {passed}/{len(checks)}"
+        event = review.get("event")
+        if event:
+            stage = STAGES.get(event["stage"], "需重新核验")
+            link = quote(event["source_url"], safe=":/%?=&#,;@+~")
+            details.append(
+                f"**{stage}** [{event['published_on']} 公告]({link}) "
+                f"{_plain(event['title'])} · {_plain(event['period'])}"
+            )
+        if event and review.get("outstanding"):
+            summary = stage
+            if review["outstanding"] > 1:
+                summary += f" · {review['outstanding']} 项未完成"
+        else:
+            summary += f" · 通过 {passed}/{len(checks)}"
         scope = SCOPE_LABELS[review["scope"]]
         if "entry_low" in review and "entry_high" in review:
             scope += f"（{review['entry_low']:.2f}–{review['entry_high']:.2f}）"
@@ -165,10 +180,12 @@ def _review_cells(item: MonitorItem) -> tuple[str, str, str, str]:
             scope += f"（≤ {review['entry_high']:.2f}）"
         if reason := review.get("reason"):
             details.append(f"**待更新** {reason}，原结论暂停使用。")
-        basis = f"{review['as_of']} 研究"
+        original_date = review.get("research_as_of", review["as_of"])
+        basis = f"{original_date} 研究"
         if link := review.get("evidence_link"):
-            basis = f"[{review['as_of']} 经营核验报告]({link})"
-        details.append(f"**{scope}** 依据 {basis}，核验有效至 {review['valid_until']}")
+            basis = f"[{original_date} 经营核验报告]({link})"
+        validity = "逐项有效期见下方" if event else f"核验有效至 {review['valid_until']}"
+        details.append(f"**{scope}** 依据 {basis}，{validity}")
         for check in checks:
             label = _plain(check["label"])
             if "op" in check:
@@ -178,6 +195,16 @@ def _review_cells(item: MonitorItem) -> tuple[str, str, str, str]:
                 if check.get("actual") is not None:
                     label += f"（实绩 {check['actual']}{unit}）"
             evidence = _plain(check["evidence"])
+            if event:
+                if check.get("source_url"):
+                    link = quote(check["source_url"], safe=":/%?=&#,;@+~")
+                    evidence += f" · [原文]({link}) {_plain(check['locator'])} · {_plain(check['period'])}"
+                else:
+                    evidence += " · 沿用原研究"
+                if reason := check.get("unchanged"):
+                    evidence += f"（{_plain(reason)}）"
+                expiry = "已过期" if check.get("expired") else "有效至"
+                evidence += f" · {check['as_of']} 核验，{expiry} {check['valid_until']}"
             details.append(f"**{CHECK_LABELS[check['status']]}** {label} · {evidence}")
     else:
         details.append("**待核实** 尚未逐项登记核验结果。")
