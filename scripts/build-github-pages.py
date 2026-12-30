@@ -355,7 +355,7 @@ def render_monitor_dashboard(root: Element, source: Element, columns: list[str])
         table_attrib["data-monitor-reviews"] = ""
         SubElement(dashboard, "p", {"class": "monitor-guide"}).text = (
             "点击「经营等条件」查看逐项依据。「全部满足」只含首笔价格和经营等条件均通过的标的。"
-            "新公告核验未完成时，暂停沿用原结论。"
+            "新公告核验期间显示上次已发布的结果。"
         )
     if previous_section is not None and previous_section.get("id"):
         table_attrib["id"] = previous_section.get("id")

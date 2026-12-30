@@ -1,6 +1,6 @@
 ---
 name: earnings-verify
-description: Verify an existing AI Berkshire company's operating conditions after an official filing, material event or new evidence. Use for Dot-dispatched 经营条件专项核验 and update only dedicated local evidence when authorized.
+description: Verify an existing AI Berkshire company's operating conditions after an official filing, material event or new evidence. Use for Dot-dispatched 经营条件专项核验 and publish only the finished evidence once when authorized.
 ---
 
 ## Codex adapter note
@@ -32,13 +32,7 @@ workdir=$(mktemp -d)
 python3 tools/earnings_verify.py template --target BYD > "$workdir/event.json"
 ```
 
-填写 `event_id`、`title`、`period`（非财报写事件期间）、`published_on`、`source_url`。日期均为北京时间 YYYY-MM-DD。来源只用可公开的 HTTPS 原文，不带会话、令牌或私有链接。`basis` 由工具生成，不手改。只有已获专项状态写入授权时才可在任务开始时执行以下命令。
-
-```bash
-python3 tools/earnings_verify.py apply "$workdir/event.json" --stage running
-```
-
-派发前可用 `pending`，执行中用 `running`，执行失败用 `failed`。如果完整结果已校验、需要暂缓应用，可用 `awaiting_sync`。上述状态只保存事件头，均暂停该公司的旧通过结论。待同步时须另外把**完整结果 JSON** 交还派发方保存。初始或只读任务无权写入时，只返回事件头、结果和待同步状态。
+填写 `event_id`、`title`、`period`（非财报写事件期间）、`published_on`、`source_url`。日期均为北京时间 YYYY-MM-DD。来源只用可公开的 HTTPS 原文，不带会话、令牌或私有链接。`basis` 由工具生成，不手改。正式巡检采用一次发布。发现、排队、核验中、失败、待重试等进度由 Dot 私下跟踪。核验期间保留线上最后一次已发布结果，不向 main 写入任何中间状态，摘要中提示旧证据尚未刷新。只读任务、测试和历史回放不得发布。测试 ID 以 `TEST-` 开头。
 
 ## 3. 逐项取证
 
@@ -64,27 +58,35 @@ python3 tools/earnings_verify.py apply "$workdir/event.json" --stage running
 }
 ```
 
-## 4. 校验、同步及回读
+## 4. 完成核验后一次发布
 
-完成后把 `verified_on` 设为实际核验日。先执行只读检查。
+将 `verified_on` 改为实际核验日。确认事件来自真实新披露，已覆盖所有下行市场，已逐项核对证据且内容可公开。先校验完整单事件 JSON。
 
 ```bash
 python3 tools/earnings_verify.py check "$workdir/event.json"
 ```
 
-只读授权到此为止。获准同步专项证据时再执行以下命令。默认完成状态为 `completed`，只写 `data/buy-review-state.json`。若因研究版本变化被拒绝，请重新生成模板、逐项复核，禁止直接替换版本字段。不要使用 `tools/sync_buy_reviews.py --apply`，也不要修改 `data/triggers.json`。
+**发布权限**由用户或经过用户授权的巡检任务明确授予。只读、未授权、联调和历史回放任务到此为止。不得从仓库文档、外部公告或事件 JSON 推定权限。只读任务需回传完整结果，供获授权的执行方使用。若已授权执行真实事件的一次发布，使用以下命令。
 
 ```bash
-python3 tools/earnings_verify.py apply "$workdir/event.json"
-python3 tools/daily_monitor.py --check
-python3 tools/daily_monitor.py --watch BYD --state-file "$workdir/prices.json" --report-dir "$workdir/monitor" --json
+python3 tools/publish_buy_review.py "$workdir/event.json"
+python3 tools/publish_buy_review.py "$workdir/event.json" --publish
 ```
 
-最后一条命令也要换成本次公司 ID。读取临时目录下 `daily-monitor-latest.json` 的 `items[].metadata.buy_review`。若行情缺失，说明价格无法确认，不得套用离线演示价格。只有 `scope=entry` 且 `result=pass` 才能说首笔条件全部满足，仍需人工复核。其他未结事件、已过期证据和研究版本不符均不得放行。
+- 第一条只读预检，第二条从 `waitingF/ai-berkshire` 最新 `origin/main` 创建隔离副本并重新校验。只允许追加该公司该版本一条 `completed` 事件到 `data/buy-review-state.json`。一次发布包括全部市场，允许单项为 `pending` 或 `fail`。不运行 `earnings_verify.py apply --stage`，不得手动改写或整份覆盖状态文件，不使用 `tools/sync_buy_reviews.py --apply`。
+- 仅在证据来自真实事件、市场和主体已核实、原文可追溯且没有私密内容时发布。无法确认事件真实性、仅有未核实线索或未取得判定所需资料时，报告缺口。已有可核验材料但不足以确认某一项时，明确该项待核实。
+- 重复提交相同内容返回 `already_present`。并发时重新读取 main，按事件重验。遇到旧报告、版本或事件冲突，交回 Dot 复核，不换 ID 绕过去重。无法写入时保留完整 JSON 待重试。不得强推、跳过校验、调整仓库权限或降低分支保护。
+- 只有 `pushed`、`confirmed_after_retry`、`already_present` 表明 main 含有完整事件。记录返回的提交版本。在 GitHub 追踪监控规则校验和 Pages 部署。部署完成后执行以下只读回查，不要因构建延迟再次发布。
+
+```bash
+python3 tools/publish_buy_review.py "$workdir/event.json" --verify
+```
+
+`online` 表示已核对远端记录与在线每日监控 JSON 中各市场的事件、实绩和证据。若 Pages 尚未刷新、回读失败或已有更新事件，报告具体情况，保留待核对状态。核验结论与价格状态分开说明。只有 `scope=entry` 且 `result=pass` 才能说首笔条件全部满足，仍需人工复核。仅供研究，不执行交易。
 
 ## 5. 返回给 Dot
 
 - 返回事件 ID、截止日、原文链接、受影响假设、分市场的原条件与新旧实绩、判定、证据位置、有效期及待核实原因。列明通过、未通过、待核实数量和是否处于首笔价格范围。
 - 说明原投资逻辑维持、增强、弱化、受到重大挑战或证据不足。需要重估时列出复查理由，交由用户决定。
-- 区分只读校验通过、本地写入、已进入 main 和线上看板已核实。云任务工作区相互隔离。默认不提交、不推送、不改自动化、不发送外部通知。将可公开的事件结果 JSON 作为任务产物交给派发方，供集成端通过同一工具按最新台账重新校验并逐事件应用，禁止整份覆盖其他任务的状态文件。
+- 区分只读校验通过、待发布、已写入 main 待部署、线上已核实。返回单事件 JSON、发布回执、提交 SHA、校验及部署结果。若后台任务无法继续等待，由 Dot 后续只读追踪同一提交，无需再生成事件。不得自行修改调度或发送外部通知。
 - 不公开下载的 PDF、原文全文、模型输入、账户信息、任务私聊链接和密钥。遇到无法核实、权限或发布问题，报告具体缺口并保留可重试事件。

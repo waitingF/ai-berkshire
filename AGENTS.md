@@ -81,9 +81,11 @@ DeepSeek Harness users.
   (zones/events; see `skills/trigger-monitor.md`). **Unregistered price zones are not
   monitored; registered events are retained for manual review only.**
 - For a filing or material-event verification dispatched by Dot, follow
-  `skills/earnings-verify.md`. Use `tools/earnings_verify.py` for evidence-only
-  updates to `data/buy-review-state.json` when authorized. Do not change
-  the ledger, rules, prices or research reports during this task.
+  `skills/earnings-verify.md`. For authorized live events only, validate with
+  `tools/earnings_verify.py check`, then use `tools/publish_buy_review.py`
+  to publish the completed evidence once and verify it after deployment.
+  Only `data/buy-review-state.json` may change. Keep intermediate states
+  private to Dot. Never publish tests, replays, prices or rule changes.
 - At research, earnings and thesis sign-off, follow `skills/trigger-monitor.md`
   to apply and verify each target’s downside `zones[].buy_review` with
   `tools/sync_buy_reviews.py`, even when prices stay unchanged. Preserve pricing

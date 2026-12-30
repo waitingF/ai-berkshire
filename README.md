@@ -398,7 +398,7 @@ $investment-research 腾讯
 
 公司研究、投资决策、财报精读和投资逻辑复检定稿后，相关 Skill 会按[研究同步流程](skills/trigger-monitor.md#价带的经营等条件buy_review)逐市场核对买入前提。行业研究和筛选只处理有明确价位或已核实公司级条件的标的。价格不变时，经营证据可以单独引用新报告，保留旧定价链接。
 
-研究者按定稿整理证据，用 `tools/sync_buy_reviews.py` 写入并回查。新财报和重大公告可通过 [earnings-verify 专项核验](skills/earnings-verify.md) 逐项补充证据，独立保存在 `data/buy-review-state.json`。每日监控不抓取财报，按原规则和有效证据重算。「核验未完成」列出已登记但尚未处理完的事项。过期条件须有新证据才可恢复通过。
+研究者按定稿整理证据，用 `tools/sync_buy_reviews.py` 写入并回查。新财报和重大公告可通过 [earnings-verify 专项核验](skills/earnings-verify.md) 逐项补充证据，独立保存在 `data/buy-review-state.json`。每日监控不抓取财报，按原规则和有效证据重算。真实事件核验期间，线上保留上次已发布的结论。经授权的核验任务在完成后用 `tools/publish_buy_review.py` 一次发布全部市场的证据，部署后回读确认。过期条件须有新证据才可恢复通过。
 
 A股、港股、美股、韩股和日股沿用腾讯行情；法国、英国、瑞典、荷兰、德国、澳大利亚和台湾接入 Yahoo Finance 本地市场行情。页面显示币种、行情时间和来源，GBp 为便士，行情可能延迟；不自动换汇。代码登记方式见 [行情市场与计价](skills/daily-monitor.md#行情市场与计价)。
 
