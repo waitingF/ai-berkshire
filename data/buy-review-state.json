@@ -1,4 +1,39 @@
 {
   "schema": 1,
-  "events": []
+  "events": [
+    {
+      "target_id": "Chemring",
+      "basis": "7bd287c3a26a472e72a7ab627bb74e34c1cf703d078285aeafc32edeb7348856",
+      "event_id": "LSE-CHG-RNS-2687G-v1",
+      "title": "Results for the year ended 31 October 2026",
+      "published_on": "2026-12-08",
+      "period": "FY2026",
+      "source_url": "https://www.chemring.com/~/media/Files/C/chemring/corp/docs/full-year-results-2026-presentation.pdf",
+      "verified_on": "2026-12-31",
+      "markets": {
+        "UK": {
+          "FY2026可比调整营业利润": {
+            "actual": 79.6,
+            "evidence": "沿用11月初值所含美国传感器业务。持续经营78.3加美国S&I调整1.3，合计79.6百万英镑。仅看新持续经营范围低于79，须保留这项差异。",
+            "locator": "第33页 Impact of discontinued operations，Total Operations 一栏",
+            "valid_until": "2027-03-31"
+          },
+          "净负债与调整EBITDA之比": {
+            "actual": 1.36,
+            "evidence": "按公司定义，净债143.8除以调整后EBITDA 106.0为1.3566倍，披露为1.36倍。含租赁的第三方总债减现金不能直接替换。",
+            "locator": "第35–36页 EBITDA 与净债对账，年报 Financial review",
+            "valid_until": "2027-03-31"
+          },
+          "资本开支回落且补助前自由现金改善": {
+            "status": "fail",
+            "evidence": "经营现金62.9减有形82.6、无形4.7和资本化利息5.5，补助前自由现金流为−29.9百万英镑，上年−14.4。资本支出降至92.8，但现金反而恶化，FY27预算约130也不支持持续回落。",
+            "locator": "年报第92页 Consolidated cash flow statement 及 Outlook，业绩演示第20页",
+            "valid_until": "2027-02-28",
+            "source_url": "https://www.chemring.com/~/media/Files/C/chemring/corp/docs/chemring-annual-report-and-accounts-2026.pdf"
+          }
+        }
+      },
+      "stage": "completed"
+    }
+  ]
 }
