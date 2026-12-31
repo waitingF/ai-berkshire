@@ -717,6 +717,36 @@
         }
       },
       "stage": "completed"
+    },
+    {
+      "target_id": "UFO",
+      "basis": "1a5d9e5733e40c489c7b64f63f0415206e1c8d3d6d58691cbfada83a3c3e186e",
+      "event_id": "PROCURE-UFO-JP-HOLDINGS-20261230-v1",
+      "title": "Procure Space ETF — daily holdings",
+      "published_on": "2026-12-30",
+      "period": "2026-12-30 持仓",
+      "source_url": "https://procureetfs.com/wp-content/uploads/2026/12/UFO-JP-Holdings-Dec-30-2026.csv",
+      "verified_on": "2026-12-31",
+      "markets": {
+        "US": {
+          "完整持仓与集中敞口已核": {
+            "status": "pending",
+            "evidence": "共66行含现金及外汇，披露权重合计100.00%。SPCX 15.90%、RKLB 7.83%、ASTS 4.01%，前十58.51%。市值列合计比净资产少14,749.30美元，SPCX太空与AI业务穿透仍缺。",
+            "locator": "CSV 全部行及 Weightings、MarketValue、NetAssets 列",
+            "valid_until": "2026-12-31"
+          },
+          "规模流动性满足交易要求": {
+            "status": "pending",
+            "evidence": "净资产约4.107亿美元，缺同日可交易深度和买卖价差，规模不能替代流动性。",
+            "locator": "CSV 全部行及 Weightings、MarketValue、NetAssets 列",
+            "valid_until": "2026-12-31"
+          },
+          "指数规则和费用可核": {
+            "unchanged": "日持仓表不含重构细则与费率变更，不改变「指数规则和费用可核」的原有证据与期限。"
+          }
+        }
+      },
+      "stage": "completed"
     }
   ]
 }
