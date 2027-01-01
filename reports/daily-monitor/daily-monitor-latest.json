@@ -3,7 +3,7 @@
   "date": "2027-01-01",
   "timezone": "Asia/Shanghai",
   "status": "OK",
-  "summary": "P0 1 · P1 2 · 新增价格 3 · 异常 0",
+  "summary": "P0 0 · P1 0 · 新增价格 0 · 异常 0",
   "items": [
     {
       "fingerprint": "67f0439aeb28e63c477340f457b7761c282db57e6bc914b952dd9597c53676c8",
@@ -486,7 +486,7 @@
       "target_id": "TransUnion",
       "name": "TransUnion",
       "title": "三年维度分批评估带：TRIGGERED",
-      "why_now": "现价 69.79 ≤ 区间上界 75.00（区间内或以下）",
+      "why_now": "现价 69.76 ≤ 区间上界 75.00（区间内或以下）",
       "status": "TRIGGERED",
       "verified_facts": [],
       "source_urls": [],
@@ -498,7 +498,7 @@
       "metadata": {
         "previous_status": "TRIGGERED",
         "current_status": "TRIGGERED",
-        "price": 69.79,
+        "price": 69.76,
         "market": "US",
         "zone_label": "三年维度分批评估带",
         "low": 70,
@@ -547,7 +547,7 @@
           "valid_until": "2027-02-18"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -795,7 +795,7 @@
           "valid_until": "2027-02-14"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -865,7 +865,7 @@
       "target_id": "Salesforce",
       "name": "Salesforce",
       "title": "条件分批评估带：TRIGGERED",
-      "why_now": "现价 152.59 ≤ 区间上界 160.00（区间内或以下）",
+      "why_now": "现价 152.53 ≤ 区间上界 160.00（区间内或以下）",
       "status": "TRIGGERED",
       "verified_facts": [],
       "source_urls": [],
@@ -877,7 +877,7 @@
       "metadata": {
         "previous_status": "TRIGGERED",
         "current_status": "TRIGGERED",
-        "price": 152.59,
+        "price": 152.53,
         "market": "US",
         "zone_label": "条件分批评估带",
         "low": 145,
@@ -917,7 +917,7 @@
           "valid_until": "2027-03-06"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -982,7 +982,7 @@
       "target_id": "ServiceNow",
       "name": "ServiceNow",
       "title": "现金流改善后的条件研究带：TRIGGERED",
-      "why_now": "现价 81.64 ≤ 区间上界 85.00（区间内或以下）",
+      "why_now": "现价 81.63 ≤ 区间上界 85.00（区间内或以下）",
       "status": "TRIGGERED",
       "verified_facts": [],
       "source_urls": [],
@@ -994,7 +994,7 @@
       "metadata": {
         "previous_status": "TRIGGERED",
         "current_status": "TRIGGERED",
-        "price": 81.64,
+        "price": 81.63,
         "market": "US",
         "zone_label": "现金流改善后的条件研究带",
         "low": 75,
@@ -1030,7 +1030,7 @@
           "valid_until": "2027-02-14"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -1228,10 +1228,10 @@
       "next_workflow": null,
       "needs_human_review": false,
       "limitations": [],
-      "notify": true,
+      "notify": false,
       "resolved": false,
       "metadata": {
-        "previous_status": "NEAR",
+        "previous_status": "TRIGGERED",
         "current_status": "TRIGGERED",
         "price": 83.77,
         "market": "US",
@@ -1565,7 +1565,7 @@
           "valid_until": "2027-03-06"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -2122,10 +2122,10 @@
       "next_workflow": null,
       "needs_human_review": false,
       "limitations": [],
-      "notify": true,
+      "notify": false,
       "resolved": false,
       "metadata": {
-        "previous_status": "FAR",
+        "previous_status": "NEAR",
         "current_status": "NEAR",
         "price": 245.11,
         "market": "US",
@@ -2216,10 +2216,10 @@
       "next_workflow": null,
       "needs_human_review": false,
       "limitations": [],
-      "notify": true,
+      "notify": false,
       "resolved": false,
       "metadata": {
-        "previous_status": "FAR",
+        "previous_status": "NEAR",
         "current_status": "NEAR",
         "price": 54.48,
         "market": "US",
@@ -2340,7 +2340,7 @@
       "target_id": "Equifax",
       "name": "Equifax",
       "title": "条件式分批评估：FAR",
-      "why_now": "现价 169.62，触发线 160.00",
+      "why_now": "现价 169.60，触发线 160.00",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -2352,7 +2352,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 169.62,
+        "price": 169.6,
         "market": "US",
         "zone_label": "条件式分批评估",
         "low": null,
@@ -2406,7 +2406,7 @@
           "evidence_link": "../Equifax/Equifax-research-20261129.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -2697,7 +2697,7 @@
       "target_id": "Realty Income",
       "name": "Realty Income",
       "title": "条件分批评估带：FAR",
-      "why_now": "现价 57.69，区间 [49.00, 54.00]",
+      "why_now": "现价 57.68，区间 [49.00, 54.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -2709,7 +2709,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 57.69,
+        "price": 57.68,
         "market": "US",
         "zone_label": "条件分批评估带",
         "low": 49,
@@ -2750,7 +2750,7 @@
           "evidence_link": "../%E5%85%A8%E7%90%83%E9%AB%98%E8%82%A1%E6%81%AF/%E5%85%A8%E7%90%83%E9%AB%98%E8%82%A1%E6%81%AF%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261206.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -3058,7 +3058,7 @@
       "target_id": "Enbridge",
       "name": "Enbridge",
       "title": "条件分批评估带：FAR",
-      "why_now": "现价 48.63，区间 [42.00, 45.00]",
+      "why_now": "现价 48.62，区间 [42.00, 45.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -3070,7 +3070,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 48.63,
+        "price": 48.62,
         "market": "US",
         "zone_label": "条件分批评估带",
         "low": 42,
@@ -3111,7 +3111,7 @@
           "evidence_link": "../%E5%85%A8%E7%90%83%E9%AB%98%E8%82%A1%E6%81%AF/%E5%85%A8%E7%90%83%E9%AB%98%E8%82%A1%E6%81%AF%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261206.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -3190,7 +3190,7 @@
       "target_id": "Eaton",
       "name": "伊顿",
       "title": "条件分批评估带：FAR",
-      "why_now": "现价 324.51，区间 [260.00, 300.00]",
+      "why_now": "现价 324.49，区间 [260.00, 300.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -3202,7 +3202,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 324.51,
+        "price": 324.49,
         "market": "US",
         "zone_label": "条件分批评估带",
         "low": 260,
@@ -3243,7 +3243,7 @@
           "evidence_link": "../Eaton/Eaton-research-20261209.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -3647,7 +3647,7 @@
           "evidence_link": "../%E9%A3%9E%E5%88%A9%E6%B5%A6/%E9%A3%9E%E5%88%A9%E6%B5%A6-research-20261130.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -3945,6 +3945,8 @@
         "note": "H股23.50–24.00港元以下评估小仓，20.50–21.00港元以下另审核心仓。盈利门槛以人民币计。加仓还须金属价格接近成本支撑、卡莫阿复产超预期且C1低于2.2美元/磅、资本开支回落、分红率35%–40%及无新增权益稀释。",
         "research_link": "../%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A/%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A-%E7%BB%8F%E8%90%A5%E6%9D%A1%E4%BB%B6%E5%A4%8D%E6%A0%B8-20270101.md",
         "research_date": "2027-01-01",
+        "pricing_link": "../%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A/%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A-investment-research-20261219.md",
+        "pricing_date": "2026-12-19",
         "action": "核对经营条件及港股折价后评估小仓",
         "buy_review": {
           "price_status": "above_limit",
@@ -3983,63 +3985,6 @@
         },
         "currency": "HKD",
         "quote_time": "2026-12-31 11:59:59",
-        "quote_source": "腾讯",
-        "pricing_link": "../%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A/%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A-investment-research-20261219.md",
-        "pricing_date": "2026-12-19"
-      }
-    },
-    {
-      "fingerprint": "8ff96123d71a37e3ee604cb780ea2f729affc96d4128df44019875d4452f203f",
-      "section": "price",
-      "priority": "P2",
-      "target_id": "礼来",
-      "name": "礼来",
-      "title": "有条件的低位研究评估：FAR",
-      "why_now": "现价 1326.08，触发线 1200.00",
-      "status": "FAR",
-      "verified_facts": [],
-      "source_urls": [],
-      "next_workflow": null,
-      "needs_human_review": false,
-      "limitations": [],
-      "notify": false,
-      "resolved": false,
-      "metadata": {
-        "previous_status": "FAR",
-        "current_status": "FAR",
-        "price": 1326.08,
-        "market": "US",
-        "zone_label": "有条件的低位研究评估",
-        "low": null,
-        "high": 1200,
-        "direction": "below",
-        "note": "美元。用量增长覆盖净价压力后，核剔除一次性里程碑以及考虑扩产和收购后的每股现金。",
-        "research_link": "../%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF/%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261211.md",
-        "research_date": "2026-12-11",
-        "action": "满足经营条件后研究分批",
-        "buy_review": {
-          "price_status": "above_limit",
-          "conditions_status": "pending",
-          "checks": [
-            {
-              "label": "用量增长覆盖净价压力",
-              "evidence": "三季度收入同比增38.61%，待量价拆分",
-              "status": "pending"
-            },
-            {
-              "label": "剔一次性里程碑及扩产收购后每股现金可持续",
-              "evidence": "前三季经营现金274.20亿美元，资本开支84.37亿美元，尚需扣交易支出",
-              "status": "pending"
-            }
-          ],
-          "result": "above_limit",
-          "scope": "review",
-          "as_of": "2026-12-11",
-          "valid_until": "2027-03-11",
-          "evidence_link": "../%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF/%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261211.md"
-        },
-        "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
         "quote_source": "腾讯"
       }
     },
@@ -4142,6 +4087,61 @@
       }
     },
     {
+      "fingerprint": "8ff96123d71a37e3ee604cb780ea2f729affc96d4128df44019875d4452f203f",
+      "section": "price",
+      "priority": "P2",
+      "target_id": "礼来",
+      "name": "礼来",
+      "title": "有条件的低位研究评估：FAR",
+      "why_now": "现价 1326.73，触发线 1200.00",
+      "status": "FAR",
+      "verified_facts": [],
+      "source_urls": [],
+      "next_workflow": null,
+      "needs_human_review": false,
+      "limitations": [],
+      "notify": false,
+      "resolved": false,
+      "metadata": {
+        "previous_status": "FAR",
+        "current_status": "FAR",
+        "price": 1326.73,
+        "market": "US",
+        "zone_label": "有条件的低位研究评估",
+        "low": null,
+        "high": 1200,
+        "direction": "below",
+        "note": "美元。用量增长覆盖净价压力后，核剔除一次性里程碑以及考虑扩产和收购后的每股现金。",
+        "research_link": "../%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF/%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261211.md",
+        "research_date": "2026-12-11",
+        "action": "满足经营条件后研究分批",
+        "buy_review": {
+          "price_status": "above_limit",
+          "conditions_status": "pending",
+          "checks": [
+            {
+              "label": "用量增长覆盖净价压力",
+              "evidence": "三季度收入同比增38.61%，待量价拆分",
+              "status": "pending"
+            },
+            {
+              "label": "剔一次性里程碑及扩产收购后每股现金可持续",
+              "evidence": "前三季经营现金274.20亿美元，资本开支84.37亿美元，尚需扣交易支出",
+              "status": "pending"
+            }
+          ],
+          "result": "above_limit",
+          "scope": "review",
+          "as_of": "2026-12-11",
+          "valid_until": "2027-03-11",
+          "evidence_link": "../%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF/%E7%94%9F%E7%89%A9%E5%8C%BB%E8%8D%AF%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261211.md"
+        },
+        "currency": "USD",
+        "quote_time": "2027-01-01 05:04:41",
+        "quote_source": "腾讯"
+      }
+    },
+    {
       "fingerprint": "41e1dcbd3acc89f0da2699b96b26eddc95a21e9fff2940183daeeaa0569ed8fb",
       "section": "price",
       "priority": "P2",
@@ -4225,7 +4225,7 @@
       "target_id": "James_Hardie",
       "name": "James Hardie",
       "title": "条件买入评估：FAR",
-      "why_now": "现价 23.34，触发线 21.00",
+      "why_now": "现价 23.35，触发线 21.00",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -4237,7 +4237,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 23.34,
+        "price": 23.35,
         "market": "US",
         "zone_label": "条件买入评估",
         "low": null,
@@ -4296,7 +4296,7 @@
           "research_as_of": "2026-11-29"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -4441,7 +4441,7 @@
       "target_id": "Tyler科技",
       "name": "Tyler Technologies（Tyler科技，NYSE: TYL）",
       "title": "条件首仓评估带（330–370 美元）：FAR",
-      "why_now": "现价 415.84，区间 [330.00, 370.00]",
+      "why_now": "现价 415.72，区间 [330.00, 370.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -4453,7 +4453,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 415.84,
+        "price": 415.72,
         "market": "US",
         "zone_label": "条件首仓评估带（330–370 美元）",
         "low": 330,
@@ -4498,7 +4498,7 @@
           "evidence_link": "../Tyler%20Technologies/Tyler%20Technologies-research-20261130.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -4627,7 +4627,7 @@
       "target_id": "Zoetis",
       "name": "硕腾（Zoetis）",
       "title": "73/66/60 三档下行评估带：FAR",
-      "why_now": "现价 82.13，区间 [58.00, 73.00]",
+      "why_now": "现价 82.14，区间 [58.00, 73.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -4639,7 +4639,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 82.13,
+        "price": 82.14,
         "market": "US",
         "zone_label": "73/66/60 三档下行评估带",
         "low": 58,
@@ -4719,7 +4719,7 @@
           "research_as_of": "2026-11-30"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -5148,7 +5148,7 @@
           "evidence_link": "../SAP/SAP-research-20261130.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -5395,7 +5395,7 @@
       "target_id": "康宁",
       "name": "康宁",
       "title": "80–90美元条件研究带：FAR",
-      "why_now": "现价 102.46，区间 [80.00, 90.00]",
+      "why_now": "现价 102.44，区间 [80.00, 90.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -5407,7 +5407,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 102.46,
+        "price": 102.44,
         "market": "US",
         "zone_label": "80–90美元条件研究带",
         "low": 80,
@@ -5444,7 +5444,7 @@
           "evidence_link": "../%E5%BA%B7%E5%AE%81/%E5%BA%B7%E5%AE%81-research-20261130.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -6642,7 +6642,7 @@
           "evidence_link": "../BlackSky%20Technology/BlackSky%20Technology-research-20261219.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -6653,7 +6653,7 @@
       "target_id": "Broadridge",
       "name": "Broadridge",
       "title": "条件式研究分批带：FAR",
-      "why_now": "现价 196.19，区间 [145.00, 165.00]",
+      "why_now": "现价 196.21，区间 [145.00, 165.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -6665,7 +6665,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 196.19,
+        "price": 196.21,
         "market": "US",
         "zone_label": "条件式研究分批带",
         "low": 145,
@@ -6720,7 +6720,62 @@
           "evidence_link": "../%E6%99%A8%E6%98%9F%E6%B7%B1%E5%BA%A6%E4%BD%8E%E4%BC%B0/Broadridge-%E5%AE%BD%E6%8A%A4%E5%9F%8E%E6%B2%B3-%E4%BD%8E%E4%BC%B069%25/Broadridge-research-20261226.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
+        "quote_source": "腾讯"
+      }
+    },
+    {
+      "fingerprint": "44eb48f6b011def43dd07ec3559ddf9254a2acf3479a8df0c0c749c8ce648160",
+      "section": "price",
+      "priority": "P2",
+      "target_id": "百胜中国",
+      "name": "百胜中国",
+      "title": "买入区：45 美元以下分批建仓：FAR",
+      "why_now": "现价 53.52，触发线 45.00",
+      "status": "FAR",
+      "verified_facts": [],
+      "source_urls": [],
+      "next_workflow": null,
+      "needs_human_review": false,
+      "limitations": [],
+      "notify": false,
+      "resolved": false,
+      "metadata": {
+        "previous_status": "FAR",
+        "current_status": "FAR",
+        "price": 53.52,
+        "market": "US",
+        "zone_label": "买入区：45 美元以下分批建仓",
+        "low": null,
+        "high": 45,
+        "direction": "below",
+        "note": "USD。对应 2027E PE 约 13.7x、自由现金流收益率约 6.6%、三年 IRR ≥15%、十年 IRR 约 9.4%。两条独立路径（三年中性目标价 67.9 按 15% 折现三年 = 44.7；10 亿美元 FCF 按 6.9% 收益率 = 43）收敛到 43—45。触价不自动买入：若同店跌幅连续两季超 5% 或餐厅利润率同比下降，先查经营再决定。",
+        "research_link": "../%E7%99%BE%E8%83%9C%E4%B8%AD%E5%9B%BD/%E7%99%BE%E8%83%9C%E4%B8%AD%E5%9B%BD-research-20261130.md",
+        "research_date": "2026-11-30",
+        "action": "分批建仓（首笔不超过目标仓位 1/3，每跌 8% 加 1/3），仓位上限 3%",
+        "buy_review": {
+          "price_status": "above_limit",
+          "conditions_status": "pass",
+          "checks": [
+            {
+              "label": "未连续两季同店跌幅超过5%",
+              "evidence": "三季度同比下降3%，未触及红线",
+              "status": "pass"
+            },
+            {
+              "label": "餐厅利润率同比未下降",
+              "evidence": "Q3为17.8%，同比提升0.5个百分点",
+              "status": "pass"
+            }
+          ],
+          "result": "above_limit",
+          "scope": "entry",
+          "as_of": "2026-11-30",
+          "valid_until": "2027-02-28",
+          "evidence_link": "../%E7%99%BE%E8%83%9C%E4%B8%AD%E5%9B%BD/%E7%99%BE%E8%83%9C%E4%B8%AD%E5%9B%BD-research-20261130.md"
+        },
+        "currency": "USD",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -6781,61 +6836,6 @@
         },
         "currency": "CNY",
         "quote_time": "2026-12-31 16:14:47",
-        "quote_source": "腾讯"
-      }
-    },
-    {
-      "fingerprint": "44eb48f6b011def43dd07ec3559ddf9254a2acf3479a8df0c0c749c8ce648160",
-      "section": "price",
-      "priority": "P2",
-      "target_id": "百胜中国",
-      "name": "百胜中国",
-      "title": "买入区：45 美元以下分批建仓：FAR",
-      "why_now": "现价 53.53，触发线 45.00",
-      "status": "FAR",
-      "verified_facts": [],
-      "source_urls": [],
-      "next_workflow": null,
-      "needs_human_review": false,
-      "limitations": [],
-      "notify": false,
-      "resolved": false,
-      "metadata": {
-        "previous_status": "FAR",
-        "current_status": "FAR",
-        "price": 53.53,
-        "market": "US",
-        "zone_label": "买入区：45 美元以下分批建仓",
-        "low": null,
-        "high": 45,
-        "direction": "below",
-        "note": "USD。对应 2027E PE 约 13.7x、自由现金流收益率约 6.6%、三年 IRR ≥15%、十年 IRR 约 9.4%。两条独立路径（三年中性目标价 67.9 按 15% 折现三年 = 44.7；10 亿美元 FCF 按 6.9% 收益率 = 43）收敛到 43—45。触价不自动买入：若同店跌幅连续两季超 5% 或餐厅利润率同比下降，先查经营再决定。",
-        "research_link": "../%E7%99%BE%E8%83%9C%E4%B8%AD%E5%9B%BD/%E7%99%BE%E8%83%9C%E4%B8%AD%E5%9B%BD-research-20261130.md",
-        "research_date": "2026-11-30",
-        "action": "分批建仓（首笔不超过目标仓位 1/3，每跌 8% 加 1/3），仓位上限 3%",
-        "buy_review": {
-          "price_status": "above_limit",
-          "conditions_status": "pass",
-          "checks": [
-            {
-              "label": "未连续两季同店跌幅超过5%",
-              "evidence": "三季度同比下降3%，未触及红线",
-              "status": "pass"
-            },
-            {
-              "label": "餐厅利润率同比未下降",
-              "evidence": "Q3为17.8%，同比提升0.5个百分点",
-              "status": "pass"
-            }
-          ],
-          "result": "above_limit",
-          "scope": "entry",
-          "as_of": "2026-11-30",
-          "valid_until": "2027-02-28",
-          "evidence_link": "../%E7%99%BE%E8%83%9C%E4%B8%AD%E5%9B%BD/%E7%99%BE%E8%83%9C%E4%B8%AD%E5%9B%BD-research-20261130.md"
-        },
-        "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
         "quote_source": "腾讯"
       }
     },
@@ -6979,7 +6979,7 @@
       "target_id": "高乐氏",
       "name": "高乐氏（The Clorox Company, NYSE: CLX）",
       "title": "研究建仓带（基准情景十年IRR约6.5%—10%）：FAR",
-      "why_now": "现价 101.60，区间 [69.00, 85.00]",
+      "why_now": "现价 101.58，区间 [69.00, 85.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -6991,7 +6991,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 101.6,
+        "price": 101.58,
         "market": "US",
         "zone_label": "研究建仓带（基准情景十年IRR约6.5%—10%）",
         "low": 69,
@@ -7042,7 +7042,7 @@
           "evidence_link": "../Clorox/Clorox-research-20261130.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -7456,7 +7456,7 @@
       "target_id": "Veeva",
       "name": "Veeva Systems（VEEV）",
       "title": "230美元及以下条件首仓复核：FAR",
-      "why_now": "现价 277.39，触发线 230.00",
+      "why_now": "现价 277.59，触发线 230.00",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -7468,7 +7468,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 277.39,
+        "price": 277.59,
         "market": "US",
         "zone_label": "230美元及以下条件首仓复核",
         "low": null,
@@ -7513,7 +7513,7 @@
           "evidence_link": "../Veeva/Veeva-research-20261209.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -7836,7 +7836,7 @@
       "target_id": "Zimmer_Biomet",
       "name": "Zimmer Biomet",
       "title": "条件式分批评估带：FAR",
-      "why_now": "现价 103.15，区间 [75.00, 85.00]",
+      "why_now": "现价 103.13，区间 [75.00, 85.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -7848,7 +7848,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 103.15,
+        "price": 103.13,
         "market": "US",
         "zone_label": "条件式分批评估带",
         "low": 75,
@@ -7889,7 +7889,7 @@
           "evidence_link": "../Zimmer%20Biomet/Zimmer%20Biomet-research-20261201.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -8006,7 +8006,7 @@
       "target_id": "Vertiv",
       "name": "维谛技术（NYSE:VRT）",
       "title": "条件分批评估带：FAR",
-      "why_now": "现价 176.17，区间 [125.00, 145.00]",
+      "why_now": "现价 176.13，区间 [125.00, 145.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -8018,7 +8018,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 176.17,
+        "price": 176.13,
         "market": "US",
         "zone_label": "条件分批评估带",
         "low": 125,
@@ -8050,7 +8050,7 @@
           "evidence_link": "../Vertiv/Vertiv-research-20261209.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -8459,6 +8459,78 @@
       }
     },
     {
+      "fingerprint": "a408cc420ce22b8f34957420c42c8799045e5543564e012bf0d8cb0bc1526e23",
+      "section": "price",
+      "priority": "P2",
+      "target_id": "安费诺",
+      "name": "安费诺",
+      "title": "62美元以下分批建仓研究带（50以下为条件补足带）：FAR",
+      "why_now": "现价 76.04，触发线 62.00",
+      "status": "FAR",
+      "verified_facts": [],
+      "source_urls": [],
+      "next_workflow": null,
+      "needs_human_review": false,
+      "limitations": [],
+      "notify": false,
+      "resolved": false,
+      "metadata": {
+        "previous_status": "FAR",
+        "current_status": "FAR",
+        "price": 76.04,
+        "market": "US",
+        "zone_label": "62美元以下分批建仓研究带（50以下为条件补足带）",
+        "low": null,
+        "high": 62,
+        "direction": "below",
+        "note": "USD。62对应2027年一致预期EPS 3.65美元约17倍、三年加权期望回报约15%/年的入场价；须同时确认book-to-bill≥1、毛利率≥37%、IT datacom有机增速≥30%，价格与经营条件同时满足才分批。50以下评估补足至单股3%上限，但先排除AI需求断崖与商誉减值。触价不自动买；十年压力测试未通过，仓位上限维持3%。",
+        "research_link": "../%E5%AE%89%E8%B4%B9%E8%AF%BA/%E5%AE%89%E8%B4%B9%E8%AF%BA-research-20261130.md",
+        "research_date": "2026-11-30",
+        "action": "观望转研究分批；首笔不超过目标仓位一半",
+        "buy_review": {
+          "price_status": "above_limit",
+          "conditions_status": "pass",
+          "checks": [
+            {
+              "label": "订单出货比",
+              "evidence": "季度订单口径",
+              "op": ">=",
+              "threshold": 1,
+              "unit": "倍",
+              "actual": 1.19,
+              "status": "pass"
+            },
+            {
+              "label": "毛利率",
+              "evidence": "滚动十二个月",
+              "op": ">=",
+              "threshold": 37,
+              "unit": "%",
+              "actual": 38.8,
+              "status": "pass"
+            },
+            {
+              "label": "IT数据通信有机增长",
+              "evidence": "季度有机增速，列报同比100%",
+              "op": ">=",
+              "threshold": 30,
+              "unit": "%",
+              "actual": 77,
+              "status": "pass"
+            }
+          ],
+          "result": "above_limit",
+          "scope": "entry",
+          "as_of": "2026-11-30",
+          "valid_until": "2027-01-28",
+          "evidence_link": "../%E5%AE%89%E8%B4%B9%E8%AF%BA/%E5%AE%89%E8%B4%B9%E8%AF%BA-research-20261130.md"
+        },
+        "currency": "USD",
+        "quote_time": "2027-01-01 05:04:41",
+        "quote_source": "腾讯"
+      }
+    },
+    {
       "fingerprint": "5013810169257e78e11a0937f724f8f848eb2dc449aecd72e9806c07c0069e99",
       "section": "price",
       "priority": "P2",
@@ -8507,78 +8579,6 @@
           "as_of": "2026-12-09",
           "valid_until": "2027-02-15",
           "evidence_link": "../AI%E4%BA%A7%E4%B8%9A%E7%A0%94%E7%A9%B6/%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E4%BE%9B%E9%85%8D%E7%94%B5-funnel-20261209.md"
-        },
-        "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
-        "quote_source": "腾讯"
-      }
-    },
-    {
-      "fingerprint": "a408cc420ce22b8f34957420c42c8799045e5543564e012bf0d8cb0bc1526e23",
-      "section": "price",
-      "priority": "P2",
-      "target_id": "安费诺",
-      "name": "安费诺",
-      "title": "62美元以下分批建仓研究带（50以下为条件补足带）：FAR",
-      "why_now": "现价 76.07，触发线 62.00",
-      "status": "FAR",
-      "verified_facts": [],
-      "source_urls": [],
-      "next_workflow": null,
-      "needs_human_review": false,
-      "limitations": [],
-      "notify": false,
-      "resolved": false,
-      "metadata": {
-        "previous_status": "FAR",
-        "current_status": "FAR",
-        "price": 76.07,
-        "market": "US",
-        "zone_label": "62美元以下分批建仓研究带（50以下为条件补足带）",
-        "low": null,
-        "high": 62,
-        "direction": "below",
-        "note": "USD。62对应2027年一致预期EPS 3.65美元约17倍、三年加权期望回报约15%/年的入场价；须同时确认book-to-bill≥1、毛利率≥37%、IT datacom有机增速≥30%，价格与经营条件同时满足才分批。50以下评估补足至单股3%上限，但先排除AI需求断崖与商誉减值。触价不自动买；十年压力测试未通过，仓位上限维持3%。",
-        "research_link": "../%E5%AE%89%E8%B4%B9%E8%AF%BA/%E5%AE%89%E8%B4%B9%E8%AF%BA-research-20261130.md",
-        "research_date": "2026-11-30",
-        "action": "观望转研究分批；首笔不超过目标仓位一半",
-        "buy_review": {
-          "price_status": "above_limit",
-          "conditions_status": "pass",
-          "checks": [
-            {
-              "label": "订单出货比",
-              "evidence": "季度订单口径",
-              "op": ">=",
-              "threshold": 1,
-              "unit": "倍",
-              "actual": 1.19,
-              "status": "pass"
-            },
-            {
-              "label": "毛利率",
-              "evidence": "滚动十二个月",
-              "op": ">=",
-              "threshold": 37,
-              "unit": "%",
-              "actual": 38.8,
-              "status": "pass"
-            },
-            {
-              "label": "IT数据通信有机增长",
-              "evidence": "季度有机增速，列报同比100%",
-              "op": ">=",
-              "threshold": 30,
-              "unit": "%",
-              "actual": 77,
-              "status": "pass"
-            }
-          ],
-          "result": "above_limit",
-          "scope": "entry",
-          "as_of": "2026-11-30",
-          "valid_until": "2027-01-28",
-          "evidence_link": "../%E5%AE%89%E8%B4%B9%E8%AF%BA/%E5%AE%89%E8%B4%B9%E8%AF%BA-research-20261130.md"
         },
         "currency": "USD",
         "quote_time": "2027-01-01 05:00:01",
@@ -8763,7 +8763,7 @@
       "target_id": "Visa",
       "name": "Visa（维萨，NYSE:V）",
       "title": "条件分批评估带：FAR",
-      "why_now": "现价 434.08，区间 [325.00, 350.00]",
+      "why_now": "现价 434.24，区间 [325.00, 350.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -8775,7 +8775,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 434.08,
+        "price": 434.24,
         "market": "US",
         "zone_label": "条件分批评估带",
         "low": 325,
@@ -8812,7 +8812,7 @@
           "evidence_link": "../%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81/%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261206.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -9144,7 +9144,7 @@
       "target_id": "ALB",
       "name": "Albemarle",
       "title": "经营条件满足后的研究性分批复核带：FAR",
-      "why_now": "现价 81.11，区间 [55.00, 65.00]",
+      "why_now": "现价 81.12，区间 [55.00, 65.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -9156,7 +9156,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 81.11,
+        "price": 81.12,
         "market": "US",
         "zone_label": "经营条件满足后的研究性分批复核带",
         "low": 55,
@@ -9193,7 +9193,7 @@
           "evidence_link": "../Albemarle/Albemarle-research-20261214.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -9490,7 +9490,7 @@
       "target_id": "Archrock",
       "name": "Archrock",
       "title": "有条件分批研究带：FAR",
-      "why_now": "现价 27.71，区间 [20.00, 22.00]",
+      "why_now": "现价 27.72，区间 [20.00, 22.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -9502,7 +9502,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 27.71,
+        "price": 27.72,
         "market": "US",
         "zone_label": "有条件分批研究带",
         "low": 20,
@@ -9577,7 +9577,7 @@
           "research_as_of": "2026-11-18"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -9991,71 +9991,6 @@
       }
     },
     {
-      "fingerprint": "2d0935911eea8af46f3982eabc1ee6b0746b371b53bde599384178d44d40a0a7",
-      "section": "price",
-      "priority": "P2",
-      "target_id": "DIDIY",
-      "name": "DiDi Global",
-      "title": "条件研究带：FAR",
-      "why_now": "现价 2.55，区间 [1.80, 2.00]",
-      "status": "FAR",
-      "verified_facts": [],
-      "source_urls": [],
-      "next_workflow": null,
-      "needs_human_review": false,
-      "limitations": [],
-      "notify": false,
-      "resolved": false,
-      "metadata": {
-        "previous_status": "FAR",
-        "current_status": "FAR",
-        "price": 2.55,
-        "market": "US",
-        "zone_label": "条件研究带",
-        "low": 1.8,
-        "high": 2.0,
-        "direction": "range",
-        "note": "美元/ADS。低于1.80先复查永久损失。连续两次正式披露确认国内出行调整后EBITA/GTV≥3.8%、国际单季调整后EBITA亏损≤20亿元且同比收窄、剔除已明确一次性诉讼付款的滚动经营现金扣现金购建和租赁本金后为正，且无实质交易、存托或现金上划限制。",
-        "research_link": "../%E6%BB%B4%E6%BB%B4/%E6%BB%B4%E6%BB%B4-research-20261227.md",
-        "research_date": "2026-12-27",
-        "action": "观望，满足条件后启动研究",
-        "buy_review": {
-          "price_status": "above_limit",
-          "conditions_status": "fail",
-          "checks": [
-            {
-              "label": "连续两次国内调整EBITA占GTV至少3.8%",
-              "evidence": "Q3为3.90%，待连续确认",
-              "status": "pending"
-            },
-            {
-              "label": "国际季度亏损不超20亿元且同比收窄",
-              "evidence": "Q3亏28.96亿元，同比扩大",
-              "status": "fail"
-            },
-            {
-              "label": "剔诉讼后滚动现金覆盖购建与租赁本金",
-              "evidence": "扣购建前经营现金已约负14.98亿元",
-              "status": "fail"
-            },
-            {
-              "label": "交易、存托及现金上划不受实质限制",
-              "evidence": "待核对应期间现金流量表与实际支付明细",
-              "status": "pending"
-            }
-          ],
-          "result": "above_limit",
-          "scope": "entry",
-          "as_of": "2026-12-27",
-          "valid_until": "2027-03-27",
-          "evidence_link": "../%E6%BB%B4%E6%BB%B4/%E6%BB%B4%E6%BB%B4-research-20261227.md"
-        },
-        "currency": "USD",
-        "quote_time": "2027-01-01 04:56:57",
-        "quote_source": "腾讯"
-      }
-    },
-    {
       "fingerprint": "5bd5bc58b244bb48c271c2d1169f4d3a7bec46513178e37929ac775170a1bbe5",
       "section": "price",
       "priority": "P2",
@@ -10216,7 +10151,7 @@
       "target_id": "丹纳赫",
       "name": "丹纳赫",
       "title": "三年中性目标价折价19%的分批买入上沿：FAR",
-      "why_now": "现价 236.31，区间 [165.00, 185.00]",
+      "why_now": "现价 236.33，区间 [165.00, 185.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -10228,7 +10163,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 236.31,
+        "price": 236.33,
         "market": "US",
         "zone_label": "三年中性目标价折价19%的分批买入上沿",
         "low": 165.0,
@@ -10282,7 +10217,7 @@
           "evidence_link": "../Danaher/Danaher-research-20261130.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -10342,6 +10277,61 @@
         },
         "currency": "CNY",
         "quote_time": "2026-12-31 16:14:45",
+        "quote_source": "腾讯"
+      }
+    },
+    {
+      "fingerprint": "d2e0b7dc02c5e3cfbd4eccee7f64069f47715bce3162980c6f7a9e8f4c0be33f",
+      "section": "price",
+      "priority": "P2",
+      "target_id": "NovoNordisk",
+      "name": "Novo Nordisk",
+      "title": "经营条件满足后的研究复核带：FAR",
+      "why_now": "现价 39.70，区间 [28.00, 31.00]",
+      "status": "FAR",
+      "verified_facts": [],
+      "source_urls": [],
+      "next_workflow": null,
+      "needs_human_review": false,
+      "limitations": [],
+      "notify": false,
+      "resolved": false,
+      "metadata": {
+        "previous_status": "FAR",
+        "current_status": "FAR",
+        "price": 39.7,
+        "market": "US",
+        "zone_label": "经营条件满足后的研究复核带",
+        "low": 28,
+        "high": 31,
+        "direction": "range",
+        "note": "31 美元上沿较三年含息加权现值 38.96 美元折价约 20%。须美国 GLP-1 净销售、调整毛利率和现金兑现不再同步恶化，且新品经济性可解释，才评估约 1% 首笔仓位。已达 5% 仓位先复估总仓，低于 28 美元先查永久性损失。",
+        "research_link": "../Novo%20Nordisk/%E8%AF%BA%E5%92%8C%E8%AF%BA%E5%BE%B7-research-20261219.md",
+        "research_date": "2026-12-19",
+        "action": "存量持有，新增观望；条件满足后评估首笔小仓",
+        "buy_review": {
+          "price_status": "above_limit",
+          "conditions_status": "pending",
+          "checks": [
+            {
+              "label": "美国GLP-1净销售、调整毛利及现金不再同步恶化",
+              "evidence": "Q3美国净销售持平，待核其余两项",
+              "status": "pending"
+            },
+            {
+              "label": "新品经济性可解释",
+              "evidence": "获批后仍需验证单位回报",
+              "status": "pending"
+            }
+          ],
+          "result": "above_limit",
+          "scope": "entry",
+          "as_of": "2026-12-19",
+          "valid_until": "2027-01-15",
+          "evidence_link": "../Novo%20Nordisk/%E8%AF%BA%E5%92%8C%E8%AF%BA%E5%BE%B7-research-20261219.md"
+        },
+        "currency": "USD",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -10406,13 +10396,13 @@
       }
     },
     {
-      "fingerprint": "d2e0b7dc02c5e3cfbd4eccee7f64069f47715bce3162980c6f7a9e8f4c0be33f",
+      "fingerprint": "2d0935911eea8af46f3982eabc1ee6b0746b371b53bde599384178d44d40a0a7",
       "section": "price",
       "priority": "P2",
-      "target_id": "NovoNordisk",
-      "name": "Novo Nordisk",
-      "title": "经营条件满足后的研究复核带：FAR",
-      "why_now": "现价 39.72，区间 [28.00, 31.00]",
+      "target_id": "DIDIY",
+      "name": "DiDi Global",
+      "title": "条件研究带：FAR",
+      "why_now": "现价 2.57，区间 [1.80, 2.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -10424,39 +10414,49 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 39.72,
+        "price": 2.57,
         "market": "US",
-        "zone_label": "经营条件满足后的研究复核带",
-        "low": 28,
-        "high": 31,
+        "zone_label": "条件研究带",
+        "low": 1.8,
+        "high": 2.0,
         "direction": "range",
-        "note": "31 美元上沿较三年含息加权现值 38.96 美元折价约 20%。须美国 GLP-1 净销售、调整毛利率和现金兑现不再同步恶化，且新品经济性可解释，才评估约 1% 首笔仓位。已达 5% 仓位先复估总仓，低于 28 美元先查永久性损失。",
-        "research_link": "../Novo%20Nordisk/%E8%AF%BA%E5%92%8C%E8%AF%BA%E5%BE%B7-research-20261219.md",
-        "research_date": "2026-12-19",
-        "action": "存量持有，新增观望；条件满足后评估首笔小仓",
+        "note": "美元/ADS。低于1.80先复查永久损失。连续两次正式披露确认国内出行调整后EBITA/GTV≥3.8%、国际单季调整后EBITA亏损≤20亿元且同比收窄、剔除已明确一次性诉讼付款的滚动经营现金扣现金购建和租赁本金后为正，且无实质交易、存托或现金上划限制。",
+        "research_link": "../%E6%BB%B4%E6%BB%B4/%E6%BB%B4%E6%BB%B4-research-20261227.md",
+        "research_date": "2026-12-27",
+        "action": "观望，满足条件后启动研究",
         "buy_review": {
           "price_status": "above_limit",
-          "conditions_status": "pending",
+          "conditions_status": "fail",
           "checks": [
             {
-              "label": "美国GLP-1净销售、调整毛利及现金不再同步恶化",
-              "evidence": "Q3美国净销售持平，待核其余两项",
+              "label": "连续两次国内调整EBITA占GTV至少3.8%",
+              "evidence": "Q3为3.90%，待连续确认",
               "status": "pending"
             },
             {
-              "label": "新品经济性可解释",
-              "evidence": "获批后仍需验证单位回报",
+              "label": "国际季度亏损不超20亿元且同比收窄",
+              "evidence": "Q3亏28.96亿元，同比扩大",
+              "status": "fail"
+            },
+            {
+              "label": "剔诉讼后滚动现金覆盖购建与租赁本金",
+              "evidence": "扣购建前经营现金已约负14.98亿元",
+              "status": "fail"
+            },
+            {
+              "label": "交易、存托及现金上划不受实质限制",
+              "evidence": "待核对应期间现金流量表与实际支付明细",
               "status": "pending"
             }
           ],
           "result": "above_limit",
           "scope": "entry",
-          "as_of": "2026-12-19",
-          "valid_until": "2027-01-15",
-          "evidence_link": "../Novo%20Nordisk/%E8%AF%BA%E5%92%8C%E8%AF%BA%E5%BE%B7-research-20261219.md"
+          "as_of": "2026-12-27",
+          "valid_until": "2027-03-27",
+          "evidence_link": "../%E6%BB%B4%E6%BB%B4/%E6%BB%B4%E6%BB%B4-research-20261227.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 04:59:59",
         "quote_source": "腾讯"
       }
     },
@@ -10910,7 +10910,7 @@
           "research_as_of": "2026-12-27"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -11026,7 +11026,7 @@
           "evidence_link": "../%E6%B1%BD%E8%BD%A6%E4%B9%8B%E5%AE%B6/%E6%B1%BD%E8%BD%A6%E4%B9%8B%E5%AE%B6-research-20261218.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -11678,6 +11678,8 @@
         "note": "A股20.50元以下复核，18元以下另审加仓。加仓还须金属价格接近成本支撑、卡莫阿复产超预期且C1低于2.2美元/磅、资本开支回落、分红率35%–40%及无新增权益稀释。",
         "research_link": "../%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A/%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A-%E7%BB%8F%E8%90%A5%E6%9D%A1%E4%BB%B6%E5%A4%8D%E6%A0%B8-20270101.md",
         "research_date": "2027-01-01",
+        "pricing_link": "../%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A/%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A-investment-research-20261219.md",
+        "pricing_date": "2026-12-19",
         "action": "复核正常化盈利、现金与矿山风险后评估底仓",
         "buy_review": {
           "price_status": "above_limit",
@@ -11716,9 +11718,7 @@
         },
         "currency": "CNY",
         "quote_time": "2026-12-31 16:14:51",
-        "quote_source": "腾讯",
-        "pricing_link": "../%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A/%E7%B4%AB%E9%87%91%E7%9F%BF%E4%B8%9A-investment-research-20261219.md",
-        "pricing_date": "2026-12-19"
+        "quote_source": "腾讯"
       }
     },
     {
@@ -12058,6 +12058,8 @@
         "note": "按风险偏好分别复核，主提醒用最先触及的上限。较高风险偏好 ≤ 1,181.84元人民币需节后批价企稳且渠道主动补货。中等风险偏好 ≤ 1,050.52元人民币需销售回款连续两季快于收入。较低风险偏好 ≤ 919.21元人民币需直销占比上升时毛利和渠道利润同步企稳。报告按除息前估值。12月18日每股除息25.60元，触价时先重算，不能重复计息。",
         "research_link": "../%E8%8C%85%E5%8F%B0/%E8%B4%B5%E5%B7%9E%E8%8C%85%E5%8F%B0-%E7%BB%8F%E8%90%A5%E6%9D%A1%E4%BB%B6%E5%A4%8D%E6%A0%B8-20270101.md",
         "research_date": "2027-01-01",
+        "pricing_link": "../%E8%8C%85%E5%8F%B0/%E8%B4%B5%E5%B7%9E%E8%8C%85%E5%8F%B0-investment-team-20261212.md",
+        "pricing_date": "2026-12-12",
         "action": "仅触发研究复核，按对应风险档核对经营证据",
         "buy_review": {
           "price_status": "above_limit",
@@ -12097,9 +12099,7 @@
         },
         "currency": "CNY",
         "quote_time": "2026-12-31 16:14:59",
-        "quote_source": "腾讯",
-        "pricing_link": "../%E8%8C%85%E5%8F%B0/%E8%B4%B5%E5%B7%9E%E8%8C%85%E5%8F%B0-investment-team-20261212.md",
-        "pricing_date": "2026-12-12"
+        "quote_source": "腾讯"
       }
     },
     {
@@ -12192,7 +12192,7 @@
       "target_id": "Mastercard",
       "name": "Mastercard Incorporated（万事达，NYSE:MA）",
       "title": "500美元以下完整复核（450—500为条件小仓研究带）：FAR",
-      "why_now": "现价 663.79，触发线 500.00",
+      "why_now": "现价 663.60，触发线 500.00",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -12204,7 +12204,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 663.79,
+        "price": 663.6,
         "market": "US",
         "zone_label": "500美元以下完整复核（450—500为条件小仓研究带）",
         "low": null,
@@ -12258,7 +12258,7 @@
           "reason": "核验已过期"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -12269,7 +12269,7 @@
       "target_id": "IBM",
       "name": "IBM",
       "title": "条件分批评估带：FAR",
-      "why_now": "现价 279.20，区间 [190.00, 210.00]",
+      "why_now": "现价 279.22，区间 [190.00, 210.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -12281,7 +12281,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 279.2,
+        "price": 279.22,
         "market": "US",
         "zone_label": "条件分批评估带",
         "low": 190,
@@ -12322,7 +12322,7 @@
           "evidence_link": "../IBM/IBM-research-20261204.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -13116,7 +13116,7 @@
           "evidence_link": "../%E8%85%BE%E8%AE%AF%E9%9F%B3%E4%B9%90/%E8%85%BE%E8%AE%AF%E9%9F%B3%E4%B9%90-research-20261118.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -13780,7 +13780,7 @@
       "target_id": "Guidewire",
       "name": "Guidewire",
       "title": "条件首仓复核（80–93美元，低于80先排查）：FAR",
-      "why_now": "现价 131.46，区间 [80.00, 93.00]",
+      "why_now": "现价 131.48，区间 [80.00, 93.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -13792,7 +13792,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 131.46,
+        "price": 131.48,
         "market": "US",
         "zone_label": "条件首仓复核（80–93美元，低于80先排查）",
         "low": 80,
@@ -13867,7 +13867,7 @@
           "research_as_of": "2026-12-09"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -13878,7 +13878,7 @@
       "target_id": "nVent",
       "name": "nVent Electric",
       "title": "条件式研究评估带：FAR",
-      "why_now": "现价 115.92，区间 [72.00, 82.00]",
+      "why_now": "现价 115.95，区间 [72.00, 82.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -13890,7 +13890,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 115.92,
+        "price": 115.95,
         "market": "US",
         "zone_label": "条件式研究评估带",
         "low": 72,
@@ -13932,7 +13932,7 @@
           "evidence_link": "../nVent/nVent-research-20261209.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -14070,72 +14070,6 @@
       }
     },
     {
-      "fingerprint": "85d1897629005d476eb2d6a0f87b6794bf15c45b910063b80fb5f15a88ed7617",
-      "section": "price",
-      "priority": "P2",
-      "target_id": "Progressive",
-      "name": "Progressive",
-      "title": "有条件研究性分批评估带：FAR",
-      "why_now": "现价 230.13，区间 [145.00, 160.00]",
-      "status": "FAR",
-      "verified_facts": [],
-      "source_urls": [],
-      "next_workflow": null,
-      "needs_human_review": false,
-      "limitations": [],
-      "notify": false,
-      "resolved": false,
-      "metadata": {
-        "previous_status": "FAR",
-        "current_status": "FAR",
-        "price": 230.13,
-        "market": "US",
-        "zone_label": "有条件研究性分批评估带",
-        "low": 145,
-        "high": 160,
-        "direction": "range",
-        "note": "除息后145–160美元，1/7前人工核对含息约155.19–170.19美元。后续两次月报事故年损失率趋稳，净签单保费与保单未同步转负，完整财报支持正常EPS约13以上并解释获客、资本及Fetch，才评估首笔约0.5%、总参考≤2%。除息后低于145先查永久损失。",
-        "research_link": "../Progressive/Progressive-research-20261226.md",
-        "research_date": "2026-12-26",
-        "action": "核验经营与资本后研究性分批",
-        "buy_review": {
-          "price_status": "above_limit",
-          "conditions_status": "pending",
-          "checks": [
-            {
-              "label": "除息价格已对齐",
-              "evidence": "1月7日前需核含息约155.19至170.19美元",
-              "status": "pending"
-            },
-            {
-              "label": "后两次月报事故年损失率趋稳",
-              "evidence": "须用后续连续披露核对，单期表现不足以确认",
-              "status": "pending"
-            },
-            {
-              "label": "净签单保费与保单未同步转负",
-              "evidence": "11月净签单保费65.57亿美元，须核后续两次保费与保单同比",
-              "status": "pending"
-            },
-            {
-              "label": "正常EPS约13美元以上且获客资本与Fetch可解释",
-              "evidence": "待完整财报",
-              "status": "pending"
-            }
-          ],
-          "result": "above_limit",
-          "scope": "entry",
-          "as_of": "2026-12-26",
-          "valid_until": "2026-12-31",
-          "evidence_link": "../Progressive/Progressive-research-20261226.md",
-          "reason": "核验已过期"
-        },
-        "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
-        "quote_source": "腾讯"
-      }
-    },
-    {
       "fingerprint": "e13bd5427062c394bdabc613cd8bd4ad8c0bc8d6ac54c8b8d624d9c638d06814",
       "section": "price",
       "priority": "P2",
@@ -14218,6 +14152,72 @@
       }
     },
     {
+      "fingerprint": "85d1897629005d476eb2d6a0f87b6794bf15c45b910063b80fb5f15a88ed7617",
+      "section": "price",
+      "priority": "P2",
+      "target_id": "Progressive",
+      "name": "Progressive",
+      "title": "有条件研究性分批评估带：FAR",
+      "why_now": "现价 230.18，区间 [145.00, 160.00]",
+      "status": "FAR",
+      "verified_facts": [],
+      "source_urls": [],
+      "next_workflow": null,
+      "needs_human_review": false,
+      "limitations": [],
+      "notify": false,
+      "resolved": false,
+      "metadata": {
+        "previous_status": "FAR",
+        "current_status": "FAR",
+        "price": 230.18,
+        "market": "US",
+        "zone_label": "有条件研究性分批评估带",
+        "low": 145,
+        "high": 160,
+        "direction": "range",
+        "note": "除息后145–160美元，1/7前人工核对含息约155.19–170.19美元。后续两次月报事故年损失率趋稳，净签单保费与保单未同步转负，完整财报支持正常EPS约13以上并解释获客、资本及Fetch，才评估首笔约0.5%、总参考≤2%。除息后低于145先查永久损失。",
+        "research_link": "../Progressive/Progressive-research-20261226.md",
+        "research_date": "2026-12-26",
+        "action": "核验经营与资本后研究性分批",
+        "buy_review": {
+          "price_status": "above_limit",
+          "conditions_status": "pending",
+          "checks": [
+            {
+              "label": "除息价格已对齐",
+              "evidence": "1月7日前需核含息约155.19至170.19美元",
+              "status": "pending"
+            },
+            {
+              "label": "后两次月报事故年损失率趋稳",
+              "evidence": "须用后续连续披露核对，单期表现不足以确认",
+              "status": "pending"
+            },
+            {
+              "label": "净签单保费与保单未同步转负",
+              "evidence": "11月净签单保费65.57亿美元，须核后续两次保费与保单同比",
+              "status": "pending"
+            },
+            {
+              "label": "正常EPS约13美元以上且获客资本与Fetch可解释",
+              "evidence": "待完整财报",
+              "status": "pending"
+            }
+          ],
+          "result": "above_limit",
+          "scope": "entry",
+          "as_of": "2026-12-26",
+          "valid_until": "2026-12-31",
+          "evidence_link": "../Progressive/Progressive-research-20261226.md",
+          "reason": "核验已过期"
+        },
+        "currency": "USD",
+        "quote_time": "2027-01-01 05:04:41",
+        "quote_source": "腾讯"
+      }
+    },
+    {
       "fingerprint": "a8295c79c2471c3a3e8e08735eefd73b5c36b6753ba1ba346c66955e9543ff61",
       "section": "price",
       "priority": "P2",
@@ -14276,7 +14276,7 @@
           "evidence_link": "../%E5%94%AF%E5%93%81%E4%BC%9A/%E5%94%AF%E5%93%81%E4%BC%9A-research-20261205.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -14402,7 +14402,7 @@
           "reason": "核验已过期"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -15202,7 +15202,7 @@
       "target_id": "Reddit",
       "name": "Reddit",
       "title": "经营条件满足后的研究复核带：FAR",
-      "why_now": "现价 104.90，区间 [60.00, 70.00]",
+      "why_now": "现价 104.87，区间 [60.00, 70.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -15214,7 +15214,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 104.9,
+        "price": 104.87,
         "market": "US",
         "zone_label": "经营条件满足后的研究复核带",
         "low": 60,
@@ -15251,7 +15251,7 @@
           "evidence_link": "../Reddit/Reddit-decision-20261219.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -15398,13 +15398,13 @@
       }
     },
     {
-      "fingerprint": "30d60c57af41dab72f713cc0b2e6fc20ea16dd1886fc4fd5ceb61a348883d863",
+      "fingerprint": "39530c00cdfd97cd904ae2a4d5b30ef7f1f447cb5dfac3ea094c323d45b876a7",
       "section": "price",
       "priority": "P2",
-      "target_id": "GE Vernova",
-      "name": "GE Vernova",
-      "title": "条件首笔复核带：FAR",
-      "why_now": "现价 796.18，区间 [500.00, 530.00]",
+      "target_id": "NOC",
+      "name": "Northrop Grumman",
+      "title": "研究性分批评估带：FAR",
+      "why_now": "现价 586.22，区间 [360.00, 390.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -15416,7 +15416,72 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 796.18,
+        "price": 586.22,
+        "market": "US",
+        "zone_label": "研究性分批评估带",
+        "low": 360,
+        "high": 390,
+        "direction": "range",
+        "note": "2026-11-25完整研究：无新增重大项目损失、最新滚动简单FCF约不低于30亿美元、净债及拨款/交付可核才研究首笔约0.5%；下一正式披露确认持续现金及合同/扩产回报后再加，研究总参考≤1.5%。低于360先核永久损失；替代旧430—470带，非自动买入。",
+        "research_link": "../Northrop%20Grumman/Northrop-Grumman-research-20261125.md",
+        "research_date": "2026-11-25",
+        "action": "观望；条件满足后分批评估",
+        "buy_review": {
+          "price_status": "above_limit",
+          "conditions_status": "pending",
+          "checks": [
+            {
+              "label": "无新增重大项目损失",
+              "evidence": "须核最新项目预计完工成本及亏损合同计提",
+              "status": "pending"
+            },
+            {
+              "label": "滚动简单FCF",
+              "evidence": "年度加当期减上年同期，不含设备出售",
+              "op": ">=",
+              "threshold": 30,
+              "unit": "亿美元",
+              "actual": 38.29,
+              "status": "pending"
+            },
+            {
+              "label": "净债可控且拨款与交付可核",
+              "evidence": "需对照最新债务余额、期限及可动用资金",
+              "status": "pending"
+            }
+          ],
+          "result": "above_limit",
+          "scope": "entry",
+          "as_of": "2026-11-25",
+          "valid_until": "2026-12-31",
+          "evidence_link": "../Northrop%20Grumman/Northrop-Grumman-research-20261125.md",
+          "reason": "核验已过期"
+        },
+        "currency": "USD",
+        "quote_time": "2027-01-01 05:04:41",
+        "quote_source": "腾讯"
+      }
+    },
+    {
+      "fingerprint": "30d60c57af41dab72f713cc0b2e6fc20ea16dd1886fc4fd5ceb61a348883d863",
+      "section": "price",
+      "priority": "P2",
+      "target_id": "GE Vernova",
+      "name": "GE Vernova",
+      "title": "条件首笔复核带：FAR",
+      "why_now": "现价 796.68，区间 [500.00, 530.00]",
+      "status": "FAR",
+      "verified_facts": [],
+      "source_urls": [],
+      "next_workflow": null,
+      "needs_human_review": false,
+      "limitations": [],
+      "notify": false,
+      "resolved": false,
+      "metadata": {
+        "previous_status": "FAR",
+        "current_status": "FAR",
+        "price": 796.68,
         "market": "US",
         "zone_label": "条件首笔复核带",
         "low": 500,
@@ -15471,72 +15536,7 @@
           "evidence_link": "../GE%20Vernova/GEV-research-20261203.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
-        "quote_source": "腾讯"
-      }
-    },
-    {
-      "fingerprint": "39530c00cdfd97cd904ae2a4d5b30ef7f1f447cb5dfac3ea094c323d45b876a7",
-      "section": "price",
-      "priority": "P2",
-      "target_id": "NOC",
-      "name": "Northrop Grumman",
-      "title": "研究性分批评估带：FAR",
-      "why_now": "现价 586.23，区间 [360.00, 390.00]",
-      "status": "FAR",
-      "verified_facts": [],
-      "source_urls": [],
-      "next_workflow": null,
-      "needs_human_review": false,
-      "limitations": [],
-      "notify": false,
-      "resolved": false,
-      "metadata": {
-        "previous_status": "FAR",
-        "current_status": "FAR",
-        "price": 586.23,
-        "market": "US",
-        "zone_label": "研究性分批评估带",
-        "low": 360,
-        "high": 390,
-        "direction": "range",
-        "note": "2026-11-25完整研究：无新增重大项目损失、最新滚动简单FCF约不低于30亿美元、净债及拨款/交付可核才研究首笔约0.5%；下一正式披露确认持续现金及合同/扩产回报后再加，研究总参考≤1.5%。低于360先核永久损失；替代旧430—470带，非自动买入。",
-        "research_link": "../Northrop%20Grumman/Northrop-Grumman-research-20261125.md",
-        "research_date": "2026-11-25",
-        "action": "观望；条件满足后分批评估",
-        "buy_review": {
-          "price_status": "above_limit",
-          "conditions_status": "pending",
-          "checks": [
-            {
-              "label": "无新增重大项目损失",
-              "evidence": "须核最新项目预计完工成本及亏损合同计提",
-              "status": "pending"
-            },
-            {
-              "label": "滚动简单FCF",
-              "evidence": "年度加当期减上年同期，不含设备出售",
-              "op": ">=",
-              "threshold": 30,
-              "unit": "亿美元",
-              "actual": 38.29,
-              "status": "pending"
-            },
-            {
-              "label": "净债可控且拨款与交付可核",
-              "evidence": "需对照最新债务余额、期限及可动用资金",
-              "status": "pending"
-            }
-          ],
-          "result": "above_limit",
-          "scope": "entry",
-          "as_of": "2026-11-25",
-          "valid_until": "2026-12-31",
-          "evidence_link": "../Northrop%20Grumman/Northrop-Grumman-research-20261125.md",
-          "reason": "核验已过期"
-        },
-        "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -16198,7 +16198,7 @@
       "target_id": "AZZ",
       "name": "AZZ Inc.",
       "title": "现金和资本义务验证后的条件研究带：FAR",
-      "why_now": "现价 122.10，区间 [70.00, 80.00]",
+      "why_now": "现价 122.12，区间 [70.00, 80.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -16210,7 +16210,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 122.1,
+        "price": 122.12,
         "market": "US",
         "zone_label": "现金和资本义务验证后的条件研究带",
         "low": 70,
@@ -16247,7 +16247,7 @@
           "evidence_link": "../AZZ/AZZ-research-20261031.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -16477,7 +16477,7 @@
       "target_id": "Accenture",
       "name": "Accenture",
       "title": "有条件小额分批评估带：FAR",
-      "why_now": "现价 234.00，区间 [135.00, 150.00]",
+      "why_now": "现价 234.04，区间 [135.00, 150.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -16489,7 +16489,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 234.0,
+        "price": 234.04,
         "market": "US",
         "zone_label": "有条件小额分批评估带",
         "low": 135,
@@ -16535,7 +16535,7 @@
           "evidence_link": "../Accenture/Accenture-research-20261221.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -17316,7 +17316,7 @@
       "target_id": "NuScale",
       "name": "NuScale Power",
       "title": "条件买入评估带：FAR",
-      "why_now": "现价 2.87，触发线 1.75",
+      "why_now": "现价 2.86，触发线 1.75",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -17328,7 +17328,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 2.87,
+        "price": 2.86,
         "market": "US",
         "zone_label": "条件买入评估带",
         "low": null,
@@ -17365,67 +17365,7 @@
           "evidence_link": "../NuScale/NuScale-research-20261130.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
-        "quote_source": "腾讯"
-      }
-    },
-    {
-      "fingerprint": "fa0d7813b9559837836cc91aad145e0fb55dc13737be72db5d374b10bc598978",
-      "section": "price",
-      "priority": "P2",
-      "target_id": "Circle Internet Group",
-      "name": "Circle Internet Group（NYSE:CRCL）",
-      "title": "条件分批评估带：FAR",
-      "why_now": "现价 43.88，区间 [20.00, 26.00]",
-      "status": "FAR",
-      "verified_facts": [],
-      "source_urls": [],
-      "next_workflow": null,
-      "needs_human_review": false,
-      "limitations": [],
-      "notify": false,
-      "resolved": false,
-      "metadata": {
-        "previous_status": "FAR",
-        "current_status": "FAR",
-        "price": 43.88,
-        "market": "US",
-        "zone_label": "条件分批评估带",
-        "low": 20,
-        "high": 26,
-        "direction": "range",
-        "note": "剔除ARC代币预售后经常性账目支持约1.30美元常态EPS，兑回和储备核对通过，渠道分成未进一步侵蚀留存。",
-        "research_link": "../%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81/%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261206.md",
-        "research_date": "2026-12-06",
-        "action": "触价且核实经营条件后再评估，跌破下端先查原因",
-        "buy_review": {
-          "price_status": "above_limit",
-          "conditions_status": "pending",
-          "checks": [
-            {
-              "label": "剔ARC预售后常态EPS支持1.30美元",
-              "evidence": "Q3剔预售后留存口径约40%，须核经常利润",
-              "status": "pending"
-            },
-            {
-              "label": "储备对账及兑回通过",
-              "evidence": "需核最近储备证明、兑回到账和资产期限",
-              "status": "pending"
-            },
-            {
-              "label": "渠道分成未继续侵蚀留存",
-              "evidence": "缺可比期间的经营分项验证",
-              "status": "pending"
-            }
-          ],
-          "result": "above_limit",
-          "scope": "entry",
-          "as_of": "2026-12-06",
-          "valid_until": "2027-01-18",
-          "evidence_link": "../%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81/%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261206.md"
-        },
-        "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -17495,6 +17435,66 @@
         },
         "currency": "USD",
         "quote_time": "2027-01-01 05:00:01",
+        "quote_source": "腾讯"
+      }
+    },
+    {
+      "fingerprint": "fa0d7813b9559837836cc91aad145e0fb55dc13737be72db5d374b10bc598978",
+      "section": "price",
+      "priority": "P2",
+      "target_id": "Circle Internet Group",
+      "name": "Circle Internet Group（NYSE:CRCL）",
+      "title": "条件分批评估带：FAR",
+      "why_now": "现价 43.89，区间 [20.00, 26.00]",
+      "status": "FAR",
+      "verified_facts": [],
+      "source_urls": [],
+      "next_workflow": null,
+      "needs_human_review": false,
+      "limitations": [],
+      "notify": false,
+      "resolved": false,
+      "metadata": {
+        "previous_status": "FAR",
+        "current_status": "FAR",
+        "price": 43.89,
+        "market": "US",
+        "zone_label": "条件分批评估带",
+        "low": 20,
+        "high": 26,
+        "direction": "range",
+        "note": "剔除ARC代币预售后经常性账目支持约1.30美元常态EPS，兑回和储备核对通过，渠道分成未进一步侵蚀留存。",
+        "research_link": "../%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81/%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261206.md",
+        "research_date": "2026-12-06",
+        "action": "触价且核实经营条件后再评估，跌破下端先查原因",
+        "buy_review": {
+          "price_status": "above_limit",
+          "conditions_status": "pending",
+          "checks": [
+            {
+              "label": "剔ARC预售后常态EPS支持1.30美元",
+              "evidence": "Q3剔预售后留存口径约40%，须核经常利润",
+              "status": "pending"
+            },
+            {
+              "label": "储备对账及兑回通过",
+              "evidence": "需核最近储备证明、兑回到账和资产期限",
+              "status": "pending"
+            },
+            {
+              "label": "渠道分成未继续侵蚀留存",
+              "evidence": "缺可比期间的经营分项验证",
+              "status": "pending"
+            }
+          ],
+          "result": "above_limit",
+          "scope": "entry",
+          "as_of": "2026-12-06",
+          "valid_until": "2027-01-18",
+          "evidence_link": "../%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81/%E6%95%B0%E5%AD%97%E8%B4%A7%E5%B8%81%E5%92%8C%E5%8A%A0%E5%AF%86%E8%B4%A7%E5%B8%81%E4%BA%A7%E4%B8%9A%E9%93%BE%E6%8A%95%E8%B5%84%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A-20261206.md"
+        },
+        "currency": "USD",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -19333,7 +19333,7 @@
       "target_id": "LOAR",
       "name": "Loar Holdings",
       "title": "条件建仓复核带：FAR",
-      "why_now": "现价 75.67，区间 [32.00, 39.00]",
+      "why_now": "现价 75.80，区间 [32.00, 39.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -19345,7 +19345,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 75.67,
+        "price": 75.8,
         "market": "US",
         "zone_label": "条件建仓复核带",
         "low": 32,
@@ -19386,7 +19386,7 @@
           "evidence_link": "../Loar%20Holdings/Loar%20Holdings-research-20261219.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -19964,7 +19964,7 @@
       "target_id": "SE",
       "name": "Sea Limited",
       "title": "资本与现金核验后的条件研究带：FAR",
-      "why_now": "现价 74.66，区间 [30.00, 35.00]",
+      "why_now": "现价 74.67，区间 [30.00, 35.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -19976,7 +19976,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 74.66,
+        "price": 74.67,
         "market": "US",
         "zone_label": "资本与现金核验后的条件研究带",
         "low": 30,
@@ -20040,7 +20040,7 @@
           "evidence_link": "../SE/SE-research-20261210.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -20111,7 +20111,7 @@
       "target_id": "PL",
       "name": "Planet Labs PBC",
       "title": "经营及股本核实后的研究带：FAR",
-      "why_now": "现价 11.52，区间 [4.00, 5.00]",
+      "why_now": "现价 11.53，区间 [4.00, 5.00]",
       "status": "FAR",
       "verified_facts": [],
       "source_urls": [],
@@ -20123,7 +20123,7 @@
       "metadata": {
         "previous_status": "FAR",
         "current_status": "FAR",
-        "price": 11.52,
+        "price": 11.53,
         "market": "US",
         "zone_label": "经营及股本核实后的研究带",
         "low": 4,
@@ -20169,7 +20169,7 @@
           "evidence_link": "../Planet%20Labs/Planet%20Labs-research-20261227.md"
         },
         "currency": "USD",
-        "quote_time": "2027-01-01 05:00:01",
+        "quote_time": "2027-01-01 05:04:41",
         "quote_source": "腾讯"
       }
     },
@@ -22618,11 +22618,7 @@
       }
     }
   ],
-  "notification_items": [
-    "8e788bf61e79890f811a30a73586dcf2b1bcb28437423d38c1b9c219e9e8d180",
-    "22362741dfb6ffd4d3a4207b709c1929136957afea32c044ff5d3ddf030193df",
-    "e473970bcc59920f5cc77f4551e18ac442a26a1a8c6bb70ede1a5f9fe6421bde"
-  ],
+  "notification_items": [],
   "source_health": [
     {
       "source": "quotes",
