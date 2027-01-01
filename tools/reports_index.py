@@ -99,23 +99,30 @@ def read_git_blobs(entries):
 
 
 def git_dates():
-    """一次遍历拿到每个文件的最近提交日期。"""
-    out = {}
+    """一次遍历拿到每个文件的最近提交日期与首次入库时间戳。"""
+    out, first_ts = {}, {}
     try:
+        # 合并提交生成前也读取另一侧的历史，避免上游报告被当作今天首次提交。
+        merging = subprocess.run(["git", "rev-parse", "--verify", "-q", "MERGE_HEAD"],
+                                 cwd=ROOT, stdout=subprocess.DEVNULL).returncode == 0
         raw = subprocess.check_output(
-            ["git", "-c", "core.quotePath=false", "log",
-             "--pretty=format:__D__%ad", "--date=short", "--name-only"],
+            ["git", "-c", "core.quotePath=false", "log", "HEAD", *(["MERGE_HEAD"] if merging else []),
+             "--pretty=format:__D__%ad|%ct", "--date=short", "--name-only"],
             cwd=ROOT, stderr=subprocess.DEVNULL,
         ).decode("utf-8", "replace")
-    except Exception:
-        return out
-    cur = None
+    except (OSError, subprocess.CalledProcessError):
+        return out, first_ts
+    cur_d, cur_ts = None, 0
     for line in raw.splitlines():
         if line.startswith("__D__"):
-            cur = line[5:].strip()
-        elif line.strip() and cur and line not in out:
-            out[line] = cur
-    return out
+            parts = line[5:].strip().split("|", 1)
+            cur_d = parts[0]
+            cur_ts = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 0
+        elif line.strip() and cur_d:
+            if line not in out:
+                out[line] = cur_d
+            first_ts[line] = cur_ts
+    return out, first_ts
 
 
 def parse_front_matter(lines):
@@ -247,7 +254,8 @@ def prepare_research_reports(cfg, inputs, target):
     return paths, sorted(added_groups)
 
 
-def collect(cfg, gitmap, staged_paths, read_blob):
+def collect(cfg, git_info, staged_paths, read_blob):
+    gitmap, first_ts = git_info
     items = []
     unknown_dirs = set()
     known = (set(cfg["themes"]) | set(cfg["masters"]) | set(cfg["screens"])
@@ -294,7 +302,8 @@ def collect(cfg, gitmap, staged_paths, read_blob):
             ("date_source", dsrc),
             ("ticker", cfg["tickers"].get(group, "")),
         ]))
-    items.sort(key=lambda x: (x["date"], x["path"]), reverse=True)
+    # 同一天内先列尚未提交的报告，再按首次入库时间倒序。
+    items.sort(key=lambda x: (x["date"], first_ts.get(x["path"], float("inf")), x["path"]), reverse=True)
     return items, sorted(unknown_dirs)
 
 
@@ -379,7 +388,7 @@ def render(items, cfg):
             L.append("")
         order = sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))
         for name, lst in order:
-            lst = sorted(lst, key=lambda x: (x["date"], x["title"]), reverse=True)
+            # 分组已保留 collect 的入库顺序。
             last = lst[0]["date"] or "—"
             # Python-Markdown 仅在显式标记后才会渲染 HTML 折叠块中的 Markdown；
             # 否则 Pages 上的报告列表会成为不可点击的纯文本。

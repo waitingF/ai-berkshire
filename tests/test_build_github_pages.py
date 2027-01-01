@@ -185,6 +185,30 @@ class BuildGitHubPagesTest(unittest.TestCase):
                 self.assertTrue(code)
                 self.assertNotIn("（", short_name)
 
+    def test_upstream_formula_and_tracked_screen_work_on_fork_pages(self):
+        builder = load_builder_module()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            (root / "reports").mkdir()
+            screen = root / builder.SCREEN
+            screen.parent.mkdir(parents=True)
+            screen.write_text("<html>筛选</html>")
+            screen.with_name("shortlist.csv").write_text("code")
+            screen.with_name("other.html").write_text("unreviewed")
+            subprocess.run(["git", "add", "assets"], cwd=root, check=True)
+            screen.with_name("private.png").write_bytes(b"private")
+            (root / "reports/example.md").write_text(
+                "# 筛选\n\n[查询](" + builder.SCREEN_URL + ")\n\n"
+                r"$x^2$ 和 $100。代码 `$x^2$`")
+            builder.build_site(root / "reports", root / "site")
+            result = (root / "site/reports/example.html").read_text()
+            self.assertIn('href="../' + builder.SCREEN.as_posix() + '"', result)
+            self.assertIn("x<sup>2</sup> 和 $100", result)
+            self.assertIn("<code>$x^2$</code>", result)
+            self.assertEqual({f.name for f in (root / "site" / builder.SCREEN).parent.iterdir()},
+                             {"screen.html", "shortlist.csv"})
+
     def test_build_site_renders_markdown_index_and_static_assets(self):
         builder = load_builder_module()
 

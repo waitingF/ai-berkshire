@@ -9,6 +9,7 @@ This skill is generated from `skills/daily-monitor.md` so Claude Code and Codex 
 
 - Treat `$ARGUMENTS` as the user's request in the current Codex thread.
 - When the source mentions Claude-only surfaces such as Task, Agent, WebSearch, Bash, Read, or Write, use the closest Codex capability available in this session: subagents when available, web search when needed, shell commands for local tools, and normal file edits for workspace files.
+- If the source uses Claude Code team orchestration (TeamCreate, TaskCreate, TaskUpdate, SendMessage, TeamDelete) and this client has no equivalent, run each role as an independent parallel subagent (or sequentially if subagents are unavailable), collect each role's full report directly, and skip team creation, messaging, shutdown and cleanup steps. Keep every role's research requirements unchanged.
 - Use shared project tools from `tools/` in this repository. Prefer running commands from the repository root with paths like `python3 tools/financial_rigor.py ...`; if the current thread starts outside the repo, locate the actual checkout path first instead of assuming a fixed home-directory path.
 - Before starting research, run the `date` command to confirm today's date; treat it as the baseline for "latest" data and state the data cutoff date in the report header. Never assume the current date from training data.
 - Preserve the research quality rules from `AGENTS.md`: cross-check financial data, use exact arithmetic tools for valuation/math, and clearly label uncertainty and source gaps.
@@ -30,6 +31,7 @@ This skill is generated from `skills/daily-monitor.md` so Claude Code and Codex 
 - 先筛「价格符合」，查看现价在闭区间内或不高于单边上限的标的。P0 也包含跌破下沿的标的，这些记录要先复核，不进入「价格符合」。
 - 展开「经营等条件」查看已通过项数、逐项结果、实绩、依据及有效期。经营等数据来自 [触发点登记](trigger-monitor.md) 的 `zones[].buy_review`，每日按原规则重算已登记数据和已同步的专项证据，不自动拉取财报。没有清单的旧价带保留原备注并显示待核实。
 - 「全部满足」要求在首笔范围内（包括较窄的 `entry_low`、`entry_high`）、核验日期与依据报告一致且不早于定价报告、核验未过期且所有必要条件通过。仅作研究复核或仅适用于加仓的条件不会进入该筛选。行情异常、经营条件待核实或过期时不能作通过判断。
+- 标的链接按研究日期比较已登记报告与 `reports/index.json` 中公司分组与标的 ID 或名称一致的成品。只取明确日期或文件名日期，同日优先保留登记链接。定价与展示不同时，核验明细另列定价依据，核验仍按定价报告和经营证据计算。
 - 经营核验可单独引用财报或复检定稿 `evidence_report`，不改变价格依据。没有单列报告时，沿用定价报告日期。发现缺口请在研究定稿时按 `skills/trigger-monitor.md` 同步，日报不回写清单。
 - JSON 逐条查看 `metadata.buy_review` 下的 `price_status`、`checks`、`conditions_status` 和 `result`，只有 `result=pass` 表示首笔条件全部满足。条件变化不会产生新的价格通知。
 

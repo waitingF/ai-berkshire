@@ -23,6 +23,11 @@ from urllib.parse import quote
 import markdown
 from pypinyin import Style, lazy_pinyin
 
+if __package__:
+    from .report_math import render_math
+else:
+    from report_math import render_math
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/xbtlin/ai-berkshire"
 SITE_URL = "https://xbtlin.github.io/ai-berkshire/"
@@ -174,10 +179,12 @@ def collect():
         date = "%s-%s-%s" % dm.groups() if dm else git_date(p)
         items.append({"title": m.group(1).strip() if m else name, "path": p, "bucket": "实盘记录",
                       "group": "实盘记录", "series": "", "type": "实盘", "date": date})
+    ts_map = git_added_ts()
     for it in items:
         it["id"] = page_id(it["path"])
         it["url"] = "r/%s.html" % it["id"]
-    items.sort(key=lambda x: (x["date"] or "0000"), reverse=True)
+        it["_ts"] = ts_map.get(it["path"], 99999999999)
+    items.sort(key=lambda x: (x["date"] or "0000", x["_ts"], x["path"]), reverse=True)
     return items
 
 
@@ -286,6 +293,23 @@ def git_date(path):
         return ""
 
 
+def git_added_ts():
+    """一次遍历拿到每个文件首次入库的提交时间戳，使同日报告严格按入库时间倒排。"""
+    first_ts = {}
+    try:
+        raw = sh(["git", "-c", "core.quotePath=false", "log", "--pretty=format:__T__%ct", "--name-only"])
+    except subprocess.CalledProcessError:
+        return first_ts
+    cur = 0
+    for line in raw.splitlines():
+        if line.startswith("__T__"):
+            s = line[5:].strip()
+            cur = int(s) if s.isdigit() else 0
+        elif line.strip():
+            first_ts[line] = cur
+    return first_ts
+
+
 # ---------- HTML 外壳 ----------
 
 CSS = """
@@ -340,6 +364,7 @@ th,td{border-bottom:1px solid var(--line);padding:.45rem .7rem;vertical-align:to
 th{background:var(--th);font-weight:600;white-space:nowrap}
 tbody tr:nth-child(even){background:color-mix(in srgb,var(--th) 45%,transparent)}
 blockquote{border-left:3px solid var(--accent);margin:1.2rem 0;padding:.2rem 1rem;color:var(--muted);background:var(--card)}
+.math{overflow-x:auto;margin:1rem 0;padding:.6rem .9rem;background:var(--code);border-radius:8px;font-size:.95rem;text-align:center}
 pre{overflow-x:auto;background:var(--code);border-radius:8px;padding:.8rem;font-size:.82rem;line-height:1.5}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--code);padding:.1em .3em;border-radius:4px}
 pre code{background:none;padding:0}
@@ -374,6 +399,10 @@ border:1px solid var(--line);border-radius:var(--radius)}.wx img{width:92px;heig
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:11}
 footer{max-width:72rem;margin:3rem auto 0;padding:1.2rem 1rem 2rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
 footer a{color:var(--muted);text-decoration:underline}
+.memorial{max-width:72rem;margin:1rem auto 0;padding:1rem 1.2rem;border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);background:var(--card);text-align:center}
+.memorial strong{font-size:1.15rem;letter-spacing:.12em}.memorial p{max-width:46rem;margin:.35rem auto}
+.memorial span{font-size:.82rem;color:var(--muted)}
 input.q{font:inherit;font-size:1.05rem;width:100%;padding:.7rem 1rem;border:1px solid var(--line);border-radius:var(--radius);
 background:var(--card);color:var(--fg);outline:none}input.q:focus{border-color:var(--accent)}
 @media (max-width:640px){html{font-size:16px}h1{font-size:1.45rem}.bar{gap:.5rem;padding:0 .6rem}.brand{display:none}
@@ -483,6 +512,22 @@ NAV = [("index.html", "首页"), ("companies/index.html", "公司"), ("topics/in
        ("search.html", "搜索"), ("about.html", "关于")]
 
 
+# 悼念周：2026-12-02 00:00 至 2026-12-09 00:00（北京时间，结束时刻不含在内）。
+MEMORIAL_HTML = (
+    '<aside class="memorial" id="buffett-memorial" aria-label="悼念沃伦·巴菲特" hidden>'
+    '<strong>悼念沃伦·巴菲特</strong>'
+    '<p>感谢你用一生证明，理性、正直与长期主义能够穿越周期；感谢你留下的思想、文字与榜样。</p>'
+    '<span>AI Berkshire 因你的理念而受益，谨致哀思与谢意。 · 悼念周：2026年12月2日至12月8日</span>'
+    '</aside>'
+)
+
+MEMORIAL_JS = """
+(function(){var n=document.getElementById('buffett-memorial');if(!n)return;
+var now=Date.now(),start=Date.parse('2026-12-02T00:00:00+08:00'),end=Date.parse('2026-12-09T00:00:00+08:00');
+if(now>=start&&now<end)n.hidden=false;else n.remove()})();
+"""
+
+
 def analytics_tag():
     """统计脚本：本机打开任意页面网址加 #notrack 后不再加载任何统计脚本，#track 恢复。"""
     if not (GOATCOUNTER or BAIDU_TONGJI):
@@ -517,10 +562,10 @@ def shell(title, body, depth, crumb="", section="", main_class="", progress=Fals
         '<meta name="theme-color" content="#fbfbf9">'
         '<title>%s · %s</title><link rel="stylesheet" href="%sstyle.css">'
         '<link rel="alternate" type="application/rss+xml" title="%s" href="%sfeed.xml">'
-        '<script>%s</script>' + analytics_tag() + '</head><body data-root="%s" data-page="%s" data-title="%s">%s%s<main class="%s">%s%s</main>'
+        '<script>%s</script>' + analytics_tag() + '</head><body data-root="%s" data-page="%s" data-title="%s">%s%s%s<script>%s</script><main class="%s">%s%s</main>'
         '<footer>%s ｜ <a href="%sabout.html">关于本站</a> ｜ 公众号「复利炼丹炉」 ｜ <a href="%s">GitHub 仓库</a> ｜ <a href="%sfeed.xml">RSS 订阅</a> ｜ 生成于 %s</footer></body></html>'
     ) % (html.escape(title), SITE_NAME, rel, SITE_NAME, rel, PREF_JS + READ_JS, rel, page, html.escape(title, quote=True),
-         '<div class="progress"></div>' if progress else "", head, main_class, crumb_html, body,
+         '<div class="progress"></div>' if progress else "", head, MEMORIAL_HTML, MEMORIAL_JS, main_class, crumb_html, body,
          SITE_NAME, rel, REPO_URL, rel, datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"))
 
 
@@ -533,8 +578,11 @@ def li(it, depth, show_group=True):
         bits.append(it["type"])
     if it.get("status"):
         bits.append(it["status"])
+    meta = " · ".join(html.escape(b) for b in bits)
+    if depth == 0 and it.get("interactive"):
+        meta += ' · <a href="%s">交互查询</a>' % it["interactive"]
     return '<li><a href="%s%s">%s</a><div class="meta">%s</div></li>' % (
-        rel, it["url"], html.escape(it["title"]), " · ".join(html.escape(b) for b in bits))
+        rel, it["url"], html.escape(it["title"]), meta)
 
 
 def ul(items, depth, show_group=True, limit=None):
@@ -552,6 +600,7 @@ def convert(it, by_path, out_dir):
     m1 = H1.search(text)
     if m1 and (m1.start() < 1500 or m1.group(1).strip() == it["title"]):
         text = text[:m1.start()] + text[m1.end():]
+    text = render_math(text)
     md = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "toc"],
                            extension_configs={"toc": {"toc_depth": "2-3"}})
     body = md.convert(text)
@@ -560,6 +609,12 @@ def convert(it, by_path, out_dir):
 
     def fix(m):
         attr, url = m.group(1), m.group(2)
+        # GitHub 原文使用阅读站完整网址。建站时只复制已入库的站内交互页。
+        if attr == "href" and url.startswith(SITE_URL + "files/assets/") and url.endswith(".html"):
+            asset = url[len(SITE_URL + "files/"):]
+            if asset in tracked("assets/"):
+                it["interactive"] = "files/" + quote(asset)
+                url = os.path.relpath(asset, base).replace("\\", "/")
         if re.match(r"^(https?:|mailto:|#|data:)", url):
             return m.group(0)
         clean = url.split("#")[0].split("?")[0]
@@ -649,7 +704,7 @@ def build(out_dir):
             companies[hit].append(it)
             it["_also"] = hit
     for c in companies:
-        companies[c].sort(key=lambda x: x["date"] or "", reverse=True)
+        companies[c].sort(key=lambda x: (x["date"] or "", x.get("_ts", 0), x["path"]), reverse=True)
 
     # 专题显示名：优先用目录 README 的标题
     tname = {}
@@ -804,7 +859,7 @@ def build(out_dir):
         write(out_dir, "types/%s.html" % slug(t), shell(t, body, 1, '<a href="../index.html">首页</a> › <a href="index.html">类型</a>'))
 
     # 公众号发表
-    wrows = sorted((r for rows in wechat.values() for r in rows), key=lambda r: r["date"], reverse=True)
+    wrows = sorted((r for rows in wechat.values() for r in rows), key=lambda r: (r["date"], r.get("_ts", 0)), reverse=True)
     ready = [r for r in wrows if r.get("status") == "待发布"]
     published = [r for r in wrows if r.get("status") != "待发布"]
     body = "<h1>公众号文章</h1><div class=\"meta\">已发表 %d 篇，待发布定稿 %d 篇</div>" % (len(published), len(ready))
@@ -814,7 +869,12 @@ def build(out_dir):
     write(out_dir, "wechat/index.html", shell("公众号", body, 1, section="公众号"))
 
     # 搜索
-    sdata = [{"t": i["title"], "g": i["group"], "k": i["type"], "d": i["date"], "u": i["url"]} for i in items]
+    sdata = []
+    for i in items:
+        sdata.append({"t": i["title"], "g": i["group"], "k": i["type"], "d": i["date"], "u": i["url"]})
+        if i.get("interactive"):
+            sdata.append({"t": i["title"] + " · 交互查询", "g": i["group"], "k": i["type"],
+                          "d": i["date"], "u": i["interactive"]})
     write(out_dir, "search.json", json.dumps(sdata, ensure_ascii=False, separators=(",", ":")))
     body = ("<h1>搜索</h1><p>输入公司名、关键词或日期（如 2026-09），按标题、公司、类型匹配。</p>"
             '<input class="q" id="q" type="search" placeholder="例如：拼多多 财报" autofocus>'

@@ -12,7 +12,7 @@ from typing import Any, Callable
 
 from .buy_review import evaluate_buy_review
 from .config import load_targets
-from .context import primary_research_report, review_evidence_report
+from .context import indexed_company_reports, monitor_research, review_evidence_report
 from .earnings import load_events, market_evidence
 from .models import MonitorItem, RunResult, SourceHealth
 from .report import write_reports
@@ -164,14 +164,9 @@ def run_monitor(options: MonitorOptions, services: MonitorServices) -> RunResult
                 )
             )
 
+    groups = indexed_company_reports(options.root)
     for target in targets:
-        selected = primary_research_report(options.root, options.report_dir, target)
-        research = {}
-        if selected:
-            research = {
-                "research_link": selected[0],
-                "research_date": selected[1].isoformat() if selected[1] else None,
-            }
+        research = monitor_research(options.root, options.report_dir, target, groups, options.today)
         zones = zones_by_target[target["id"]]
         if not zones:
             quote_gap = target.get("quote_unavailable_reason") if not target.get("codes") else None

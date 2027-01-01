@@ -208,6 +208,8 @@ def _review_cells(item: MonitorItem) -> tuple[str, str, str, str]:
             details.append(f"**{CHECK_LABELS[check['status']]}** {label} · {evidence}")
     else:
         details.append("**待核实** 尚未逐项登记核验结果。")
+    if link := meta.get("pricing_link"):
+        details.append(f"**定价依据** [{meta.get('pricing_date') or '原报告'}]({link})")
     if note := meta.get("note"):
         details.append(f"**研究备注** {_plain(note)}")
     if action := meta.get("action"):
@@ -231,7 +233,7 @@ def _render_price_table(items: Iterable[MonitorItem]) -> list[str]:
         "> 排序：P0 → P1 → P2 → 未评级；P0 按距边界百分比从大到小，P1/P2 从小到大，让接近价格区间的标的优先显示。距离=|现价−触发边界|÷触发边界，区间条件取上界。缺失距离排同级末尾，同一标的多个价格区间分别展示。优先级只表示复核紧迫度，不代表交易信号。",
         "> 买入条件仅在现价落入首笔评估范围且全部经营等条件在有效期内通过时显示已满足。P0 包含跌破下沿的记录。仅复核、仅加仓不作为首笔买入。",
         "> 经营等条件显示通过数 / 总数，按已登记的研究证据核验，不实时抓取财报。有明确不达标项即未满足，其余证据不足、过期或未登记的情况为待核实。",
-        "> 最新研究报告日期仅比较标的已登记的本地报告；优先取报告中的日期标注，其次取文件名，无法判定显示 -。",
+        "> 标的链接显示已登记报告与公司索引成品中研究日期最新的一份，同日优先已登记报告。价带和经营核验另按登记依据计算。",
         "> 价格以本地市场币种展示，GBp 为英镑便士（100 GBp = 1 GBP）。Yahoo Finance 行情可能延迟。",
         "",
     ]

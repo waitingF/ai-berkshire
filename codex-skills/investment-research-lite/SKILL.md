@@ -9,6 +9,7 @@ This skill is generated from `skills/investment-research-lite.md` so Claude Code
 
 - Treat `$ARGUMENTS` as the user's request in the current Codex thread.
 - When the source mentions Claude-only surfaces such as Task, Agent, WebSearch, Bash, Read, or Write, use the closest Codex capability available in this session: subagents when available, web search when needed, shell commands for local tools, and normal file edits for workspace files.
+- If the source uses Claude Code team orchestration (TeamCreate, TaskCreate, TaskUpdate, SendMessage, TeamDelete) and this client has no equivalent, run each role as an independent parallel subagent (or sequentially if subagents are unavailable), collect each role's full report directly, and skip team creation, messaging, shutdown and cleanup steps. Keep every role's research requirements unchanged.
 - Use shared project tools from `tools/` in this repository. Prefer running commands from the repository root with paths like `python3 tools/financial_rigor.py ...`; if the current thread starts outside the repo, locate the actual checkout path first instead of assuming a fixed home-directory path.
 - Before starting research, run the `date` command to confirm today's date; treat it as the baseline for "latest" data and state the data cutoff date in the report header. Never assume the current date from training data.
 - Preserve the research quality rules from `AGENTS.md`: cross-check financial data, use exact arithmetic tools for valuation/math, and clearly label uncertainty and source gaps.
@@ -143,6 +144,8 @@ python3 tools/financial_rigor.py verify-valuation --price {股价} --eps {EPS} -
 python3 tools/financial_rigor.py three-scenario --price {股价} --eps {EPS} --shares {总股本亿} \
   --growth {乐观} {中性} {悲观} --pe {乐观PE} {中性PE} {悲观PE} --years 3 --currency {币种}
 ```
+- **悲观锚定纪律**：悲观情景须锚定绝对基本面数量（先写 3 年后悲观绝对利润及推导链再倒推增速；悲观 PE 须附同口径历史大底或可比样本依据；未盈利公司改锚收入路径与现金消耗），禁止用“比当前低 N 档”等锚定现价的相对表述，并标注参数属推演假设。
+- **乐观上限核验**：设定乐观增速前，核验 3 年后隐含收入与第六步「环节 TAM × 合理份额上限」的比值；若超过天花板 80%，须下调乐观增速或压缩乐观退出 PE。
 
 **对比**：与自身历史分位、与同行对比。
 

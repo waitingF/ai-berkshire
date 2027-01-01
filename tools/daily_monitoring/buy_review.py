@@ -171,7 +171,8 @@ def evaluate_buy_review(
     if evidence:
         result["evidence_link"] = evidence[0]
     issue = review_date_issue(
-        review, item.metadata.get("research_date"), evidence[1] if evidence else None, today,
+        review, item.metadata.get("pricing_date", item.metadata.get("research_date")),
+        evidence[1] if evidence else None, today,
         check_expiry=not verification,
     )
     updates = {}

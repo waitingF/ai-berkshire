@@ -9,6 +9,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote, urlsplit, urlunsplit
@@ -19,6 +20,16 @@ from markdown.extensions import Extension
 from markdown.extensions.toc import slugify_unicode
 from markdown.treeprocessors import Treeprocessor
 
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.report_math import render_math
+
+# Only this reviewed interactive HTML entry is published as executable content.
+SCREEN = Path("assets/buffett-screen-20261230/screen.html")
+SCREEN_URL = "https://xbtlin.github.io/ai-berkshire/files/" + SCREEN.as_posix()
 
 MARKDOWN_EXTENSIONS = [
     "extra",
@@ -505,6 +516,10 @@ def render_report(
     root_prefix = "../" * (len(output_path.relative_to(output_dir).parents) - 1)
     current_nav = source_relative.as_posix()
     is_latest_monitor = current_nav == DAILY_MONITOR_LATEST
+    if SCREEN_URL in markdown_text and (output_dir / SCREEN).is_file():
+        markdown_text = markdown_text.replace(SCREEN_URL, root_prefix + SCREEN.as_posix())
+    if "$" in markdown_text and source_relative.parent != Path("daily-monitor"):
+        markdown_text = render_math(markdown_text)
     content_html = render_markdown(
         markdown_text,
         monitor_tables=source_relative.parent == Path("daily-monitor"),
@@ -542,6 +557,23 @@ def tracked_report_files(reports_dir: Path) -> set[Path]:
         return set()
     return {Path(path.decode("utf-8", errors="surrogateescape"))
             for path in set(tracked.split(b"\0")) - set(intent_to_add.split(b"\0")) if path}
+
+
+def copy_research_assets(root: Path, output: Path) -> None:
+    """Keep repository-relative chart and shortlist links working on Pages."""
+    assets = root / "assets"
+    if not assets.is_dir() or assets.is_symlink():
+        return
+    for rel in tracked_report_files(assets):
+        path = Path("assets") / rel
+        if path != SCREEN and rel.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp", ".csv"}:
+            continue
+        source = root / path
+        if not source.is_file() or source.resolve() != source:
+            continue
+        dest = output / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, dest)
 
 
 def copy_static_assets(reports_dir: Path, output_reports_dir: Path) -> list[tuple[Path, Path]]:
@@ -928,6 +960,7 @@ def write_styles(output_dir: Path) -> None:
     assets_dir = output_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
     (assets_dir / "site.css").write_text(
+        ".report-article .math{overflow-x:auto;text-align:center;padding:.6rem}\n"
         """* {
   box-sizing: border-box;
 }
@@ -1953,6 +1986,7 @@ def build_site(reports_dir: Path | str, output_dir: Path | str) -> None:
     output_dir.mkdir(parents=True)
     (output_dir / ".nojekyll").write_text("", encoding="utf-8")
 
+    copy_research_assets(reports_dir.parent, output_dir)
     report_links: list[tuple[Path, Path]] = []
     markdown_paths = sorted(reports_dir.rglob("*.md"))
     for markdown_path in markdown_paths:

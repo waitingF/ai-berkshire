@@ -153,6 +153,15 @@ class ReportsIndexTest(unittest.TestCase):
         self.assertIn("无法读取 Git 暂存区", result.stderr)
         self.assertEqual(before, (self.repo / "reports/index.json").read_bytes())
 
+    def test_same_day_order_uses_first_commit_without_losing_staged_content(self):
+        self.write("reports/茅台/新报告-20260930.md", "# 新报告\n")
+        self.git("add", "reports/茅台/新报告-20260930.md")
+        self.write("reports/茅台/新报告-20260930.md", "# 未暂存\n")
+        self.run_index()
+        self.assertEqual([item["title"] for item in self.items()], ["新报告", "历史报告"])
+        readme = (self.repo / "reports/README.md").read_text().split("## 按公司")[-1]
+        self.assertLess(readme.index("新报告"), readme.index("历史报告"))
+
     def test_chinese_git_date_is_independent_of_quote_path_config(self):
         self.run_index()
         self.assertEqual(self.items()[0]["date"], "2026-09-30")

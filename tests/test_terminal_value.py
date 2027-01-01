@@ -209,5 +209,79 @@ class TestCoreRegression(unittest.TestCase):
         self.assertIn('退出 PE', proc.stdout)
 
 
+class TestPayoutGuard(unittest.TestCase):
+    """g >= ROIC 时留存率 >= 100%、派息率 <= 0，退出 PE 无意义，必须判失效。"""
+
+    _AUDIT = ['audit', '--currency', 'CNY', '--r', '0.08',
+              '--discrete-risks', '退市:尾部档']
+
+    def test_exit_pe_rejects_non_positive_payout(self):
+        pe, retention, numerator, _ = TV.exit_pe(0.015, 0.02, 0.08)
+        self.assertIsNone(pe)
+        self.assertGreater(retention, 1.0)
+        self.assertLess(numerator, 0.0)
+        self.assertIsNone(TV.exit_pe(0.02, 0.02, 0.08)[0])   # ROIC == g：派息率 0
+
+    def test_exit_pe_zero_roic_does_not_raise(self):
+        self.assertIsNone(TV.exit_pe(0.0, 0.02, 0.08)[0])
+
+    def test_exit_pe_valid_inputs_unchanged(self):
+        self.assertAlmostEqual(TV.exit_pe(0.20, 0.02, 0.06)[0], 0.9 / 0.04)
+
+    def test_audit_rejects_g_above_roic(self):
+        proc = _run(self._AUDIT + ['--roic', '0.015', '--g', '0.005,0.02,0.025'])
+        self.assertEqual(proc.returncode, 1, proc.stdout[-600:])
+        self.assertIn('【打回】', proc.stdout)
+        self.assertIn('派息率', proc.stdout)
+
+    def test_audit_rejects_g_equal_roic(self):
+        proc = _run(self._AUDIT + ['--roic', '0.02', '--g', '0.005,0.02,0.025'])
+        self.assertEqual(proc.returncode, 1, proc.stdout[-600:])
+        self.assertIn('【打回】', proc.stdout)
+
+    def test_audit_still_passes_valid_roic(self):
+        proc = _run(self._AUDIT + ['--roic', '0.25', '--g', '0.005,0.015,0.025'])
+        self.assertEqual(proc.returncode, 0, proc.stdout[-600:])
+        self.assertIn('【准出】', proc.stdout)
+
+    def test_pe_cli_rejects_g_above_roic(self):
+        proc = _run(['pe', '--roic', '0.015', '--g', '0.02', '--r', '0.08'])
+        self.assertEqual(proc.returncode, 1, proc.stdout[-400:])
+        self.assertIn('派息率', proc.stdout)
+
+
+class TestSpreadBoundary(unittest.TestCase):
+    """r-g 恰好 5pct 应通过 C2；0.09-0.04 在二进制浮点里是 0.04999…，不能因此误判为"窄"。"""
+
+    def test_exact_5pct_spread_not_narrow(self):
+        for r, g in ((0.09, 0.04), (0.06, 0.01), (0.12, 0.07), (0.115, 0.065)):
+            _, _, _, spread = TV.exit_pe(0.20, g, r)
+            self.assertGreaterEqual(spread, TV.MIN_SPREAD, (r, g, spread))
+            self.assertEqual(TV.warn_spread(spread), '', (r, g))
+
+    def test_audit_passes_usd_exact_5pct(self):
+        proc = _run(['audit', '--currency', 'USD', '--r', '0.09', '--roic', '0.20',
+                     '--g', '0.025,0.03,0.04', '--discrete-risks', '退市:尾部档'])
+        self.assertEqual(proc.returncode, 0, proc.stdout[-600:])
+        self.assertIn('【准出】', proc.stdout)
+
+    def test_audit_passes_cny_exact_5pct(self):
+        proc = _run(['audit', '--currency', 'CNY', '--r', '0.06', '--roic', '0.20',
+                     '--g', '0,0.005,0.01', '--discrete-risks', '退市:尾部档'])
+        self.assertEqual(proc.returncode, 0, proc.stdout[-600:])
+        self.assertIn('【准出】', proc.stdout)
+
+    def test_audit_still_rejects_spread_below_5pct(self):
+        proc = _run(['audit', '--currency', 'USD', '--r', '0.09', '--roic', '0.20',
+                     '--g', '0.03,0.04,0.045', '--discrete-risks', '退市:尾部档'])
+        self.assertEqual(proc.returncode, 1, proc.stdout[-600:])
+        self.assertIn('分母不足', proc.stdout)
+
+    def test_pe_cli_no_warning_at_exact_5pct(self):
+        proc = _run(['pe', '--roic', '0.20', '--g', '0.04', '--r', '0.09'])
+        self.assertEqual(proc.returncode, 0, proc.stderr[-400:])
+        self.assertNotIn('低于', proc.stdout)
+
+
 if __name__ == '__main__':
     unittest.main()

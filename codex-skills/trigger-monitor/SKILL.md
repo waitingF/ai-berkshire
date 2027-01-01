@@ -9,6 +9,7 @@ This skill is generated from `skills/trigger-monitor.md` so Claude Code and Code
 
 - Treat `$ARGUMENTS` as the user's request in the current Codex thread.
 - When the source mentions Claude-only surfaces such as Task, Agent, WebSearch, Bash, Read, or Write, use the closest Codex capability available in this session: subagents when available, web search when needed, shell commands for local tools, and normal file edits for workspace files.
+- If the source uses Claude Code team orchestration (TeamCreate, TaskCreate, TaskUpdate, SendMessage, TeamDelete) and this client has no equivalent, run each role as an independent parallel subagent (or sequentially if subagents are unavailable), collect each role's full report directly, and skip team creation, messaging, shutdown and cleanup steps. Keep every role's research requirements unchanged.
 - Use shared project tools from `tools/` in this repository. Prefer running commands from the repository root with paths like `python3 tools/financial_rigor.py ...`; if the current thread starts outside the repo, locate the actual checkout path first instead of assuming a fixed home-directory path.
 - Before starting research, run the `date` command to confirm today's date; treat it as the baseline for "latest" data and state the data cutoff date in the report header. Never assume the current date from training data.
 - Preserve the research quality rules from `AGENTS.md`: cross-check financial data, use exact arithmetic tools for valuation/math, and clearly label uncertainty and source gaps.
@@ -22,7 +23,7 @@ This skill is generated from `skills/trigger-monitor.md` so Claude Code and Code
 ## 价带与监控主索引同源
 
 - 切换监控主报告时，同时核对并更新该标的的 `zones`、`action`、`note` 和上行警戒线，使日报链接与实际监控条件一致。`source` 写明价格依据报告、日期及替代关系。
-- 主索引采用最新包含明确价带的公司研究或财报精读。无新价带的财报、Checklist、复检等只更新经营证据时，把路径放在 `buy_review.evidence_report`，保留定价用的 `links`、`source`、价格与动作。
+- 每日监控的标的链接可展示公司索引中日期更新的研究，独立于定价依据。定价主索引采用最新包含明确价带的公司研究或财报精读。无新价带的财报、Checklist、复检等只更新经营证据时，把路径放在 `buy_review.evidence_report`，保留定价用的 `links`、`source`、价格与动作。
 - 最新财报若明确延续原方案或要求进入其引用的原研究带，可以继承该区间；`links` 保留被引用报告，`source` 和 `note` 交代数值出处及最新经营前提。
 - 定稿明确撤销原定价方案且没有替代或继承区间时，保留报告和人工复核记录，令 `zones` 为空。PE/PS 条件只记入说明，不猜测静态价格。
 - 上行警戒采用报告明确给出的价格复核阈值；旧线没有新报告依据时停用，不能把模型乐观目标价临时改成卖出线。

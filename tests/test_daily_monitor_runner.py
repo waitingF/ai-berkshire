@@ -373,6 +373,52 @@ class DailyMonitorRunnerTest(unittest.TestCase):
             price = next(row for row in payload["items"] if row["section"] == "price")
             self.assertEqual(price["metadata"]["research_date"], "2026-08-25")
 
+    def test_index_updates_display_not_pricing_or_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            pricing = "reports/样例公司/原价带-20260820.md"
+            triggers = write_triggers(root, with_zone=True, links=[pricing])
+            data = json.loads(triggers.read_text())
+            data["targets"][0]["zones"][0]["buy_review"] = {
+                "scope": "entry", "as_of": "2026-08-20", "valid_until": "2026-09-20",
+                "checks": [{"label": "回款", "status": "pass", "evidence": "中报"}],
+            }
+            triggers.write_text(json.dumps(data))
+            (root / pricing).parent.mkdir(parents=True)
+            (root / pricing).write_text("# 定价")
+            rows = []
+            for name, changes in [
+                ("同日-20260820", {}), ("旧-20260819", {}), ("其他公司-20260825", {"group": "样例公司B"}),
+                ("底稿-20260825", {"type": "底稿"}), ("横评-20260825", {"bucket": "专题"}),
+                ("将来-20260826", {}), ("无日期", {"date_source": "git", "date": "2026-08-25"}),
+            ]:
+                path = "reports/样例公司/" + name + ".md"
+                (root / path).write_text("# 测试")
+                rows.append({"bucket": "公司", "group": "样例公司", "type": "研究",
+                             "path": path, **changes})
+            index = root / "reports/index.json"
+            index.write_text(json.dumps({"reports": rows}))
+            initial = run_monitor(options(root, triggers), services()).items[0]
+            self.assertEqual(initial.metadata["research_date"], "2026-08-20")
+            self.assertNotIn("pricing_link", initial.metadata)
+            latest = "reports/样例公司/new.md"
+            (root / latest).write_text("---\ndate: 2026-08-24\n---\n# 新研究")
+            rows.append({"bucket": "公司", "group": "EXAMPLE CO", "type": "研究",
+                         "date_source": "front-matter", "date": "2026-08-24", "path": latest})
+            index.write_text(json.dumps({"reports": rows}))
+            run = run_monitor(options(root, triggers), services())
+            meta = run.items[0].metadata
+            self.assertTrue(meta["research_link"].endswith("/new.md"))
+            self.assertEqual(meta["research_date"], "2026-08-24")
+            self.assertEqual(meta["pricing_date"], "2026-08-20")
+            self.assertEqual(meta["pricing_link"], initial.metadata["research_link"])
+            self.assertEqual(meta["buy_review"], initial.metadata["buy_review"])
+            self.assertEqual(meta["buy_review"]["result"], "pass")
+            self.assertIn("定价依据", run.report_paths.latest.read_text())
+            (root / latest).unlink()
+            self.assertEqual(run_monitor(options(root, triggers), services()).items[0].metadata["research_date"],
+                             "2026-08-20")
+
     def test_watch_scans_every_backfilled_ledger_target_code(self):
         """Deleting a backfilled target must remove at least one watched quote."""
         captured_codes = []

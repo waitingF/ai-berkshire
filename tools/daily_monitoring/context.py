@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import re
 from dataclasses import dataclass
@@ -181,6 +182,59 @@ def primary_research_report(
     relative = os.path.relpath(best_path, start=Path(report_dir).resolve())
     link = quote(Path(relative).as_posix(), safe="/-._~")
     return link, (best_recency if best_recency != date.min else None)
+
+
+def indexed_company_reports(root: Path) -> dict[str, list[dict]]:
+    """Group published company reports once per run. Pricing works without an index."""
+    try:
+        index = json.loads((root / "reports/index.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    rows = index.get("reports") if isinstance(index, dict) else None
+    groups: dict[str, list[dict]] = {}
+    for row in rows if isinstance(rows, list) else ():
+        if (not isinstance(row, dict) or row.get("bucket") != "公司"
+                or row.get("type") == "底稿" or not valid_evidence_path(row.get("path"))):
+            continue
+        group = str(row.get("group") or "").strip().casefold()
+        if group:
+            groups.setdefault(group, []).append(row)
+    return groups
+
+
+def monitor_research(
+    root: Path, report_dir: Path, target: dict, groups: dict[str, list[dict]], today: date,
+) -> dict:
+    """Display the newest same-company report without changing the registered price basis."""
+    pricing = primary_research_report(root, report_dir, target)
+    selected = pricing
+    names = dict.fromkeys(str(target.get(k) or "").strip().casefold() for k in ("id", "name"))
+    for name in names:
+        for row in groups.get(name, ()):
+            path, error = _safe_local_path(root, row["path"])
+            if error or not path or not path.is_file():
+                continue
+            # The index may fall back to a Git commit or a date mentioned in passing.
+            # Only a declared report date or the dated file itself can displace pricing.
+            if row.get("date_source") == "front-matter":
+                try:
+                    day = date.fromisoformat(row["date"])
+                except (ValueError, TypeError, KeyError):
+                    continue
+            else:
+                day = _report_recency(path)
+            if day > today or day <= ((selected and selected[1]) or date.min):
+                continue
+            link = quote(Path(os.path.relpath(path, report_dir)).as_posix(), safe="/-._~")
+            selected = (link, day)
+    if not selected:
+        return {}
+    metadata = {"research_link": selected[0],
+                "research_date": selected[1].isoformat() if selected[1] else None}
+    if selected != pricing:
+        metadata["pricing_link"] = pricing[0] if pricing else None
+        metadata["pricing_date"] = pricing[1].isoformat() if pricing and pricing[1] else None
+    return metadata
 
 
 def review_evidence_report(
