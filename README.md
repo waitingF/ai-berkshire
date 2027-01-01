@@ -22,7 +22,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2479 份报告（含底稿）· 256 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2027-01-01。
+> 📊 全部 2481 份报告（含底稿）· 256 家公司 · 44 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2027-01-01。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -720,18 +720,18 @@ bash scripts/install-git-hooks.sh
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2479 份报告 · 256 家公司 · 44 个专题 · 更新至 2027-01-01
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2481 份报告 · 256 家公司 · 44 个专题 · 更新至 2027-01-01
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
+| 2027-01-01 | [贵州茅台经营复核｜分红已明确，补货和现金覆盖还缺什么？](reports/茅台/贵州茅台-经营条件复核-20270101.md) | 茅台 |
+| 2027-01-01 | [紫金矿业经营复核｜其他矿山补回了多少卡莫阿减量？](reports/紫金矿业/紫金矿业-经营条件复核-20270101.md) | 紫金矿业 |
 | 2027-01-01 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-20270101.md) | daily-monitor |
 | 2027-01-01 | [每日监控 · 价格监控](reports/daily-monitor/daily-monitor-latest.md) | daily-monitor |
 | 2026-12-30 | [鸣鸣很忙（港交所 01768）投资研究](reports/鸣鸣很忙/鸣鸣很忙-research-20261230.md) | 鸣鸣很忙 |
 | 2026-12-30 | [万辰集团（深交所 300972）投资研究](reports/万辰集团/万辰集团-research-20261230.md) | 万辰集团 |
-| 2026-12-30 | [巴菲特式选股｜从美股、港股和 A 股筛出 140 家公司](reports/巴菲特式选股-美股港股A股全市场筛选-20261230.md) | 综合与横评 |
-| 2026-12-30 | [比亚迪 A 股与 H 股投资研究](reports/BYD/比亚迪-research-20261230.md) | BYD |
 
 <!-- REPORTS-INDEX:END -->
 
